@@ -1,0 +1,31 @@
+{
+  "source_sha256": "a3552be6ec23fdca798838df04557a001aa78ce9254b8af82c2b623b1206f11a",
+  "years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021
+  ],
+  "rows": 1070,
+  "candidate_columns": 66,
+  "lasso_prediction_max_abs_diff": 5.551115123125783e-17,
+  "notes": [
+    "Descriptive associations, no IID p-values",
+    "Roster screen quality ok and uncensored windows",
+    "Era split pre-NIL",
+    "Seed expected wins from other development seasons, not chronological",
+    "Raw correlation pairwise available cases"
+  ]
+}

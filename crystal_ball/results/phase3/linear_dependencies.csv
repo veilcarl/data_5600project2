@@ -1,0 +1,5 @@
+relationship,max_abs_error
+AdjEM = AdjO - AdjD,0.00010000000001753051
+Roster minutes shares sum to 1,1.000000000139778e-06
+total_fg3a = fg3a,0.0
+losses = d1_losses,0.0
