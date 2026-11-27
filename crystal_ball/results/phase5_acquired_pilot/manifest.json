@@ -1,0 +1,25 @@
+{
+  "zip_sha256": "50f45b22b2fc4d09e77a4a68958512ba195c7dcef46379b342df896d60ee6095",
+  "rows": 1070,
+  "player_rows": 67878,
+  "ap_rows": 11062,
+  "week6_disagreements": 0,
+  "specifications": 48,
+  "player_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021
+  ],
+  "notes": [
+    "Exploratory fixed C=.3; AP full 16 seasons; player 7 seasons LOSO and 3 forward after 4-season warmup.",
+    "Starter-gated aggregated inputs; minute coverage proxy only, not independently verified game coverage.",
+    "Date-exclusive expected minutes, no strict recomputation of legacy ratings.",
+    "PQ shrinkage 200 minutes, same-season national observed minute-weighted mean, qualified >=20% of date-exclusive expected individual minutes.",
+    "Bench points per 200 observed team minutes, not actual game count.",
+    "No reserved outcomes used."
+  ]
+}
