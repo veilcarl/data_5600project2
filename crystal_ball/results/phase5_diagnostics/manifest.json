@@ -1,0 +1,43 @@
+{
+  "source_sha256": "a3552be6ec23fdca798838df04557a001aa78ce9254b8af82c2b623b1206f11a",
+  "games_sha256": "d3a4af81de3fe75440eee6cbb2fef72d7181607d1b9b57f6ebb30f917528e686",
+  "phase5a_sha256": "aeb08a553283c5dbd38710c63ab079e4eee5ba1918df951d0b4c904ea8b301c1",
+  "internal_sha256": "f4cd0d505204801eec7669a54493f21a27372e075e978fb258c29955872076f1",
+  "rows": 1070,
+  "years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021
+  ],
+  "fixed_specs": 232,
+  "nested_specs": 104,
+  "apfree_nested_specs": 38,
+  "grid": [
+    0.03,
+    0.3,
+    3.0
+  ],
+  "replay_error": 0.0,
+  "notes": [
+    "Exploratory fixed screens; nested pool informed by previous development outcomes",
+    "Normalized sigmoid ridge; fold-local medians/scaling",
+    "Venue fit national predictor-only same season, 5 ridge on team effects, unpenalized site; early neutral flags unavailable",
+    "LOO exact for fixed ridge game margin proxy, not MacFax ratings or pregame forecasting",
+    "Selection Sunday omission only removes games from aggregates, not stored ratings",
+    "AP encoding provisional; AP-free nested selection included",
+    "No reserved outcomes used"
+  ]
+}
