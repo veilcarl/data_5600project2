@@ -1,0 +1,586 @@
+Pager usage is off.
+Output format is csv.
+BEGIN
+SET
+=== Schema inventory ===
+table_name,column_name,data_type
+core_game,id,bigint
+core_game,season_year,integer
+core_game,game_date,date
+core_game,start_time_utc,timestamp with time zone
+core_game,neutral_site,boolean
+core_game,venue_name,character varying
+core_game,venue_city,character varying
+core_game,venue_state,character varying
+core_game,status,character varying
+core_game,home_score,integer
+core_game,away_score,integer
+core_game,source,character varying
+core_game,source_game_id,character varying
+core_game,period_count,integer
+core_game,went_to_ot,boolean
+core_game,raw_json,jsonb
+core_game,created_at,timestamp with time zone
+core_game,updated_at,timestamp with time zone
+core_game,away_team_id,bigint
+core_game,home_team_id,bigint
+core_game,game_insights,text
+core_game,elevation,integer
+core_missingplayergamestats,id,bigint
+core_missingplayergamestats,source,character varying
+core_missingplayergamestats,external_game_id,character varying
+core_missingplayergamestats,external_id,character varying
+core_missingplayergamestats,name,character varying
+core_missingplayergamestats,jersey,character varying
+core_missingplayergamestats,position,character varying
+core_missingplayergamestats,starter,boolean
+core_missingplayergamestats,minutes,double precision
+core_missingplayergamestats,points,integer
+core_missingplayergamestats,fg_made,integer
+core_missingplayergamestats,fg_attempted,integer
+core_missingplayergamestats,fg3_made,integer
+core_missingplayergamestats,fg3_attempted,integer
+core_missingplayergamestats,ft_made,integer
+core_missingplayergamestats,ft_attempted,integer
+core_missingplayergamestats,rebounds,integer
+core_missingplayergamestats,offensive_rebounds,integer
+core_missingplayergamestats,defensive_rebounds,integer
+core_missingplayergamestats,assists,integer
+core_missingplayergamestats,turnovers,integer
+core_missingplayergamestats,steals,integer
+core_missingplayergamestats,blocks,integer
+core_missingplayergamestats,fouls,integer
+core_missingplayergamestats,note,text
+core_missingplayergamestats,created_at,timestamp with time zone
+core_missingplayergamestats,game_id,bigint
+core_missingplayergamestats,player_id,bigint
+core_missingplayergamestats,team_id,bigint
+core_missingplayergamestats,espn_athlete_id,character varying
+core_player,id,bigint
+core_player,espn_athlete_id,character varying
+core_player,display_name,character varying
+core_player,short_name,character varying
+core_player,jersey,character varying
+core_player,position,character varying
+core_player,headshot_url,character varying
+core_player,created_at,timestamp with time zone
+core_player,updated_at,timestamp with time zone
+core_playergamestats,id,bigint
+core_playergamestats,starter,boolean
+core_playergamestats,did_not_play,boolean
+core_playergamestats,minutes,double precision
+core_playergamestats,points,integer
+core_playergamestats,fg_made,integer
+core_playergamestats,fg_attempted,integer
+core_playergamestats,fg3_made,integer
+core_playergamestats,fg3_attempted,integer
+core_playergamestats,ft_made,integer
+core_playergamestats,ft_attempted,integer
+core_playergamestats,rebounds,integer
+core_playergamestats,offensive_rebounds,integer
+core_playergamestats,defensive_rebounds,integer
+core_playergamestats,assists,integer
+core_playergamestats,turnovers,integer
+core_playergamestats,steals,integer
+core_playergamestats,blocks,integer
+core_playergamestats,fouls,integer
+core_playergamestats,created_at,timestamp with time zone
+core_playergamestats,game_id,bigint
+core_playergamestats,player_id,bigint
+core_playergamestats,team_id,bigint
+core_playergamestint,id,bigint
+core_playergamestint,stint_index,integer
+core_playergamestint,period,integer
+core_playergamestint,clock_start_secs,integer
+core_playergamestint,clock_end_secs,integer
+core_playergamestint,secs_on,integer
+core_playergamestint,pts_scored,integer
+core_playergamestint,pts_allowed,integer
+core_playergamestint,plus_minus,integer
+core_playergamestint,game_id,bigint
+core_playergamestint,player_id,bigint
+core_playergamestint,team_id,bigint
+core_playergamestint,team_fgm,smallint
+core_playergamestint,team_fga,smallint
+core_playergamestint,team_fg3m,smallint
+core_playergamestint,team_fta,smallint
+core_playergamestint,team_tov,smallint
+core_playergamestint,team_oreb,smallint
+core_playergamestint,team_dreb,smallint
+core_playergamestint,opp_fgm,smallint
+core_playergamestint,opp_fga,smallint
+core_playergamestint,opp_fg3m,smallint
+core_playergamestint,opp_fta,smallint
+core_playergamestint,opp_tov,smallint
+core_playergamestint,opp_oreb,smallint
+core_playergamestint,opp_dreb,smallint
+core_playerseasonstats,id,bigint
+core_playerseasonstats,gp,integer
+core_playerseasonstats,mpg,double precision
+core_playerseasonstats,pts,double precision
+core_playerseasonstats,reb,double precision
+core_playerseasonstats,ast,double precision
+core_playerseasonstats,stl,double precision
+core_playerseasonstats,blk,double precision
+core_playerseasonstats,tov,double precision
+core_playerseasonstats,pf,double precision
+core_playerseasonstats,fg_pct,double precision
+core_playerseasonstats,fg3_pct,double precision
+core_playerseasonstats,ft_pct,double precision
+core_playerseasonstats,fga_pg,double precision
+core_playerseasonstats,fg3a_pg,double precision
+core_playerseasonstats,updated_at,timestamp with time zone
+core_playerseasonstats,player_id,bigint
+core_playerseasonstats,season_id,bigint
+core_playerseasonstats,team_id,bigint
+core_playerseasonstats,on_court_def_pg,double precision
+core_playerseasonstats,on_court_drtg,double precision
+core_playerseasonstats,on_court_net,double precision
+core_playerseasonstats,on_court_net_pg,double precision
+core_playerseasonstats,on_court_ortg,double precision
+core_playerseasonstats,on_court_pts_pg,double precision
+core_playerseasonstats,on_court_secs_pg,double precision
+core_playerseasonstats,ftm_pg,double precision
+core_playerseasonstats,fta_pg,double precision
+core_playerseasonstats,oreb_pg,double precision
+core_playerseasonstats,dreb_pg,double precision
+core_playerseasonstats,efg_pct,double precision
+core_playerseasonstats,ts_pct,double precision
+core_playerseasonstats,ast_to,double precision
+core_playerseasonstats,on_court_efg_pct,double precision
+core_playerseasonstats,on_court_tov_pct,double precision
+core_playerseasonstats,on_court_orb_pct,double precision
+core_playerseasonstats,on_court_ftr,double precision
+core_playerseasonstats,on_court_opp_efg_pct,double precision
+core_playerseasonstats,on_court_opp_tov_pct,double precision
+core_playerseasonstats,on_court_drb_pct,double precision
+core_playerseasonstats,on_court_opp_ftr,double precision
+core_playerseasonstats,on_court_efg_margin,double precision
+core_playerseasonstats,on_court_tov_edge,double precision
+core_playerseasonstats,on_court_reb_edge,double precision
+core_playerseasonstats,on_court_ftr_margin,double precision
+core_playerseasonstats,on_court_ffi,double precision
+core_playerseasonstats,o_mpir,double precision
+core_playerseasonstats,d_mpir,double precision
+core_playerseasonstats,mpir,double precision
+core_playerseasonstats,bpr,double precision
+core_playerseasonstats,obpr,double precision
+core_playerseasonstats,dbpr,double precision
+core_playerseasonstats,box_bpr,double precision
+core_playerseasonstats,box_obpr,double precision
+core_playerseasonstats,box_dbpr,double precision
+core_playerseasonstats,preseason_obpr,double precision
+core_playerseasonstats,preseason_dbpr,double precision
+core_playerseasonstats,prior_mean_obpr,double precision
+core_playerseasonstats,prior_mean_dbpr,double precision
+core_playerseasonstats,prior_sd_obpr,double precision
+core_playerseasonstats,prior_sd_dbpr,double precision
+core_playerseasonstats,off_poss,double precision
+core_playerseasonstats,def_poss,double precision
+core_playerseasonstats,adj_team_off_eff_on,double precision
+core_playerseasonstats,adj_team_def_eff_on,double precision
+core_playerseasonstats,bpr_model_version,character varying
+core_playerseasonstats,bpr_last_updated,timestamp with time zone
+core_playerseasonstats,baseline_obpr,double precision
+core_playerseasonstats,baseline_dbpr,double precision
+core_playerseasonstats,obpr_source,character varying
+core_playerseasonstats,dbpr_source,character varying
+core_playerseasonstats,bpr_source,character varying
+core_playerseasonstats,on_court_off_poss,double precision
+core_playerseasonstats,on_court_def_poss,double precision
+core_playerseasonstats,on_court_raw_oe,double precision
+core_playerseasonstats,on_court_raw_de,double precision
+core_playerseasonstats,on_court_adj_o,double precision
+core_playerseasonstats,on_court_adj_d,double precision
+core_playerseasonstats,on_court_adj_em,double precision
+core_playerseasonstats,off_efg_impact,double precision
+core_playerseasonstats,def_efg_impact,double precision
+core_playerseasonstats,off_tov_impact,double precision
+core_playerseasonstats,def_tov_impact,double precision
+core_playerseasonstats,off_orb_impact,double precision
+core_playerseasonstats,def_reb_impact,double precision
+core_playerseasonstats,off_ftr_impact,double precision
+core_playerseasonstats,def_ftr_impact,double precision
+core_playerseasonstats,efg_impact_margin,double precision
+core_playerseasonstats,tov_impact_margin,double precision
+core_playerseasonstats,reb_impact_margin,double precision
+core_playerseasonstats,ftr_impact_margin,double precision
+core_playerseasonstats,four_factor_impact_index,double precision
+core_playerseasonstats,usg_pct,double precision
+core_playerseasonstats,tov_pct,double precision
+core_playerseasonstats,orb_pct,double precision
+core_playerseasonstats,drb_pct,double precision
+core_playerseasonstats,fta_rate,double precision
+core_playerseasonstats,fg3_rate,double precision
+core_playerseasonstats,blk_pct,double precision
+core_playerseasonstats,stl_pct,double precision
+core_playerseasonstats,ast_usg,double precision
+core_scoringevent,id,bigint
+core_scoringevent,seq,integer
+core_scoringevent,period,integer
+core_scoringevent,clock,character varying
+core_scoringevent,points,integer
+core_scoringevent,home_score,integer
+core_scoringevent,away_score,integer
+core_scoringevent,raw_json,jsonb
+core_scoringevent,game_id,bigint
+core_scoringevent,scoring_team_id,bigint
+core_season,id,bigint
+core_season,year,integer
+core_season,display_name,character varying
+core_season,is_current,boolean
+core_season,created_at,timestamp with time zone
+core_season,selection_sunday_date,date
+core_teamgamestats,id,bigint
+core_teamgamestats,home_away,character varying
+core_teamgamestats,minutes,integer
+core_teamgamestats,pts,integer
+core_teamgamestats,fgm,integer
+core_teamgamestats,fga,integer
+core_teamgamestats,fg3m,integer
+core_teamgamestats,fg3a,integer
+core_teamgamestats,ftm,integer
+core_teamgamestats,fta,integer
+core_teamgamestats,oreb,integer
+core_teamgamestats,dreb,integer
+core_teamgamestats,reb,integer
+core_teamgamestats,ast,integer
+core_teamgamestats,stl,integer
+core_teamgamestats,blk,integer
+core_teamgamestats,tov,integer
+core_teamgamestats,pf,integer
+core_teamgamestats,raw_json,jsonb
+core_teamgamestats,created_at,timestamp with time zone
+core_teamgamestats,updated_at,timestamp with time zone
+core_teamgamestats,game_id,bigint
+core_teamgamestats,opponent_id,bigint
+core_teamgamestats,team_id,bigint
+core_teamgamestats,game_value,double precision
+core_teamrosterfit,id,bigint
+core_teamrosterfit,projected_season_year,integer
+core_teamrosterfit,n_players,integer
+core_teamrosterfit,overall_fit_score,double precision
+core_teamrosterfit,offensive_fit_score,double precision
+core_teamrosterfit,defensive_fit_score,double precision
+core_teamrosterfit,creation_fit,double precision
+core_teamrosterfit,shooting_fit,double precision
+core_teamrosterfit,ball_security_fit,double precision
+core_teamrosterfit,finishing_fit,double precision
+core_teamrosterfit,pressure_fit,double precision
+core_teamrosterfit,off_rebounding_fit,double precision
+core_teamrosterfit,role_balance_off_fit,double precision
+core_teamrosterfit,off_total_penalty,double precision
+core_teamrosterfit,rim_protection_fit,double precision
+core_teamrosterfit,def_rebounding_fit,double precision
+core_teamrosterfit,disruption_fit,double precision
+core_teamrosterfit,foul_discipline_fit,double precision
+core_teamrosterfit,perimeter_defense_fit,double precision
+core_teamrosterfit,size_coverage_fit,double precision
+core_teamrosterfit,mobility_fit,double precision
+core_teamrosterfit,role_balance_def_fit,double precision
+core_teamrosterfit,def_total_penalty,double precision
+core_teamrosterfit,off_penalties,jsonb
+core_teamrosterfit,def_penalties,jsonb
+core_teamrosterfit,offensive_strengths,jsonb
+core_teamrosterfit,offensive_weaknesses,jsonb
+core_teamrosterfit,defensive_strengths,jsonb
+core_teamrosterfit,defensive_weaknesses,jsonb
+core_teamrosterfit,fit_summary,jsonb
+core_teamrosterfit,computed_at,timestamp with time zone
+core_teamrosterfit,from_season_id,bigint
+core_teamrosterfit,team_id,bigint
+core_teamrosterfit,adjusted_def_fit,double precision
+core_teamrosterfit,adjusted_off_fit,double precision
+core_teamrosterfit,adjusted_overall_fit,double precision
+core_teamrosterfit,def_contextual_modifier,double precision
+core_teamrosterfit,def_scheme_alignment_score,double precision
+core_teamrosterfit,def_scheme_modifier,double precision
+core_teamrosterfit,has_team_style_data,boolean
+core_teamrosterfit,off_contextual_modifier,double precision
+core_teamrosterfit,off_scheme_alignment_score,double precision
+core_teamrosterfit,off_scheme_modifier,double precision
+core_teamrosterfit,pace_alignment_score,double precision
+core_teamrosterfit,pace_modifier,double precision
+core_teamseasonmetrics,id,bigint
+core_teamseasonmetrics,games,integer
+core_teamseasonmetrics,total_pts,integer
+core_teamseasonmetrics,total_pts_allowed,integer
+core_teamseasonmetrics,total_possessions,double precision
+core_teamseasonmetrics,total_opp_possessions,double precision
+core_teamseasonmetrics,total_fgm,integer
+core_teamseasonmetrics,total_fga,integer
+core_teamseasonmetrics,total_fg3m,integer
+core_teamseasonmetrics,total_fg3a,integer
+core_teamseasonmetrics,total_ftm,integer
+core_teamseasonmetrics,total_fta,integer
+core_teamseasonmetrics,total_oreb,integer
+core_teamseasonmetrics,total_dreb,integer
+core_teamseasonmetrics,total_reb,integer
+core_teamseasonmetrics,total_opp_dreb,integer
+core_teamseasonmetrics,total_ast,integer
+core_teamseasonmetrics,total_stl,integer
+core_teamseasonmetrics,total_blk,integer
+core_teamseasonmetrics,total_tov,integer
+core_teamseasonmetrics,total_pf,integer
+core_teamseasonmetrics,ppg,double precision
+core_teamseasonmetrics,papg,double precision
+core_teamseasonmetrics,pace,double precision
+core_teamseasonmetrics,ortg,double precision
+core_teamseasonmetrics,drtg,double precision
+core_teamseasonmetrics,net_rtg,double precision
+core_teamseasonmetrics,efg_pct,double precision
+core_teamseasonmetrics,tov_pct,double precision
+core_teamseasonmetrics,orb_pct,double precision
+core_teamseasonmetrics,ftr,double precision
+core_teamseasonmetrics,opp_efg_pct,double precision
+core_teamseasonmetrics,opp_tov_pct,double precision
+core_teamseasonmetrics,drb_pct,double precision
+core_teamseasonmetrics,opp_ftr,double precision
+core_teamseasonmetrics,efg_margin,double precision
+core_teamseasonmetrics,tov_edge,double precision
+core_teamseasonmetrics,reb_edge,double precision
+core_teamseasonmetrics,ftr_margin,double precision
+core_teamseasonmetrics,kill_shots_for,integer
+core_teamseasonmetrics,kill_shots_against,integer
+core_teamseasonmetrics,kill_shots_pg,double precision
+core_teamseasonmetrics,kill_shots_conceded_pg,double precision
+core_teamseasonmetrics,kill_shot_margin_pg,double precision
+core_teamseasonmetrics,ast_g,double precision
+core_teamseasonmetrics,ast_pct,double precision
+core_teamseasonmetrics,blk_g,double precision
+core_teamseasonmetrics,blk_pct,double precision
+core_teamseasonmetrics,dpf_g,double precision
+core_teamseasonmetrics,last_updated,timestamp with time zone
+core_teamseasonmetrics,season_id,bigint
+core_teamseasonmetrics,team_id,bigint
+core_teamseasonmetrics,opp_orb_pct,double precision
+core_teamseasonmetrics,conference_id,bigint
+core_teamseasonmetrics,is_pre_tournament,boolean
+core_teamseasonmetrics,box_games,integer
+core_teamseasonmetrics,opp_box_games,integer
+core_teamseasonmetrics,total_opp_pf,integer
+core_teamseasonratings,id,bigint
+core_teamseasonratings,adj_o,double precision
+core_teamseasonratings,adj_d,double precision
+core_teamseasonratings,adj_em,double precision
+core_teamseasonratings,adj_tempo,double precision
+core_teamseasonratings,rank_adj_o,integer
+core_teamseasonratings,rank_adj_d,integer
+core_teamseasonratings,rank_adj_em,integer
+core_teamseasonratings,games_played,integer
+core_teamseasonratings,total_possessions,double precision
+core_teamseasonratings,hca_estimate,double precision
+core_teamseasonratings,computed_at,timestamp with time zone
+core_teamseasonratings,season_id,bigint
+core_teamseasonratings,team_id,bigint
+core_teamseasonratings,adj_drb_pct,double precision
+core_teamseasonratings,adj_efg_margin,double precision
+core_teamseasonratings,adj_efg_pct,double precision
+core_teamseasonratings,adj_ftr,double precision
+core_teamseasonratings,adj_ftr_margin,double precision
+core_teamseasonratings,adj_opp_efg_pct,double precision
+core_teamseasonratings,adj_opp_ftr,double precision
+core_teamseasonratings,adj_opp_tov_pct,double precision
+core_teamseasonratings,adj_orb_pct,double precision
+core_teamseasonratings,adj_reb_edge,double precision
+core_teamseasonratings,adj_tov_edge,double precision
+core_teamseasonratings,adj_tov_pct,double precision
+core_teamseasonratings,ffi_adj,double precision
+core_teamseasonratings,ffi_raw,double precision
+core_teamseasonratings,adj_opp_orb_pct,double precision
+core_teamseasonratings,d1_games_played,integer
+core_teamseasonratings,losses,integer
+core_teamseasonratings,wins,integer
+core_teamseasonratings,wab,double precision
+core_teamseasonratings,net_rank,integer
+core_teamseasonratings,sor_rank,integer
+core_teamseasonratings,sos_rank,integer
+core_teamseasonratings,sos_win_pct,double precision
+core_teamseasonratings,ap_poll_week6,integer
+core_teamseasonratings,tournament_seed,integer
+core_teamseasonratings,tournament_region,character varying
+core_teamseasonratings,tournament_finish,character varying
+core_teamseasonratings,is_pre_tournament,boolean
+core_teamseasonratings,luck,double precision
+core_teamseasonratings,nc_sos_rank,integer
+core_teamseasonratings,nc_sos_win_pct,double precision
+core_teamseasonratings,opp_adj_d,double precision
+core_teamseasonratings,opp_adj_em,double precision
+core_teamseasonratings,opp_adj_o,double precision
+core_teamseasonstats,id,bigint
+core_teamseasonstats,games,integer
+core_teamseasonstats,wins,integer
+core_teamseasonstats,losses,integer
+core_teamseasonstats,rank,integer
+core_teamseasonstats,rank_adj_em,integer
+core_teamseasonstats,rank_adj_o,integer
+core_teamseasonstats,rank_adj_d,integer
+core_teamseasonstats,adj_em,double precision
+core_teamseasonstats,adj_o,double precision
+core_teamseasonstats,adj_d,double precision
+core_teamseasonstats,adj_tempo,double precision
+core_teamseasonstats,efg_pct,double precision
+core_teamseasonstats,tov_pct,double precision
+core_teamseasonstats,orb_pct,double precision
+core_teamseasonstats,ftr,double precision
+core_teamseasonstats,efg_pct_d,double precision
+core_teamseasonstats,tov_pct_d,double precision
+core_teamseasonstats,drb_pct,double precision
+core_teamseasonstats,ftr_d,double precision
+core_teamseasonstats,fg2_pct,double precision
+core_teamseasonstats,fg2_pct_d,double precision
+core_teamseasonstats,fg3_pct,double precision
+core_teamseasonstats,fg3_pct_d,double precision
+core_teamseasonstats,fg3_rate,double precision
+core_teamseasonstats,fg3_rate_d,double precision
+core_teamseasonstats,wab,double precision
+core_teamseasonstats,sor,double precision
+core_teamseasonstats,barthag,double precision
+core_teamseasonstats,luck,double precision
+core_teamseasonstats,sos_adj_em,double precision
+core_teamseasonstats,ncsos_adj_em,double precision
+core_teamseasonstats,efg_margin,double precision
+core_teamseasonstats,tov_edge,double precision
+core_teamseasonstats,reb_edge,double precision
+core_teamseasonstats,ftr_margin,double precision
+core_teamseasonstats,has_kenpom,boolean
+core_teamseasonstats,has_torvik,boolean
+core_teamseasonstats,has_cbb_analytics,boolean
+core_teamseasonstats,last_updated,timestamp with time zone
+core_teamseasonstats,created_at,timestamp with time zone
+core_teamseasonstats,conference_id,bigint
+core_teamseasonstats,season_id,bigint
+core_teamseasonstats,team_id,bigint
+core_teamseasonstats,adr,double precision
+core_teamseasonstats,adr_100,double precision
+core_teamseasonstats,aem,double precision
+core_teamseasonstats,aor,double precision
+core_teamseasonstats,aor_100,double precision
+core_teamseasonstats,net_100,double precision
+core_teamseasonstats,rank_adr,integer
+core_teamseasonstats,rank_aem,integer
+core_teamseasonstats,rank_aor,integer
+core_teamseasonstats,efg_margin_z,double precision
+core_teamseasonstats,four_factor_index_100,double precision
+core_teamseasonstats,four_factor_index_wz,double precision
+core_teamseasonstats,ftr_margin_z,double precision
+core_teamseasonstats,rank_four_factor_index_100,integer
+core_teamseasonstats,reb_edge_z,double precision
+core_teamseasonstats,tov_edge_z,double precision
+core_teamseasonstats,em_d_rate,double precision
+core_teamseasonstats,em_o_rate,double precision
+core_teamseasonstats,em_rating,double precision
+core_teamseasonstats,has_evan_miya,boolean
+core_teamseasonstats,rank_em,integer
+core_teamseasonstats,ap_poll_week6,integer
+core_teamseasonstats,ft_pct,double precision
+core_teamseasonstats,t_rank,integer
+core_teamseasonstats,cbb_ast_g,double precision
+core_teamseasonstats,cbb_ast_pct,double precision
+core_teamseasonstats,cbb_blk_g,double precision
+core_teamseasonstats,cbb_blk_pct,double precision
+core_teamseasonstats,cbb_dpf_g,double precision
+core_teamseasonstats,cbb_drb_g,double precision
+core_teamseasonstats,cbb_fg_pct,double precision
+core_teamseasonstats,cbb_hkm_pct,double precision
+core_teamseasonstats,cbb_opf_g,double precision
+core_teamseasonstats,cbb_pace_raw,double precision
+core_teamseasonstats,cbb_pf_g,double precision
+core_teamseasonstats,cbb_pts_g,double precision
+core_teamseasonstats,cbb_reb_g,double precision
+core_teamseasonstats,cbb_stl_g,double precision
+core_teamseasonstats,cbb_tov_g,double precision
+core_teamseasonstats,em_kill_shot_margin_pg,double precision
+core_teamseasonstats,em_kill_shots_conceded_pg,double precision
+core_teamseasonstats,em_kill_shots_pg,double precision
+core_teamseasonstats,is_first_year_coach,boolean
+nba_nbaprojectedrosterslot,id,bigint
+nba_nbaprojectedrosterslot,player_name,character varying
+nba_nbaprojectedrosterslot,position,character varying
+nba_nbaprojectedrosterslot,archetype,character varying
+nba_nbaprojectedrosterslot,age,integer
+nba_nbaprojectedrosterslot,acquisition_type,character varying
+nba_nbaprojectedrosterslot,projected_obpr,double precision
+nba_nbaprojectedrosterslot,projected_dbpr,double precision
+nba_nbaprojectedrosterslot,projected_bpr,double precision
+nba_nbaprojectedrosterslot,projected_minutes_share,double precision
+nba_nbaprojectedrosterslot,projected_wins_added,double precision
+nba_nbaprojectedrosterslot,confidence,character varying
+nba_nbaprojectedrosterslot,team_id,bigint
+nba_nbaprojectedrosterslot,season_id,bigint
+nba_nbaprojectedrosterslot,player_id,bigint
+nba_nbaprojectedrosterslot,prior_stats_id,bigint
+nba_nbaprojectedrosterslot,computed_at,timestamp with time zone
+nba_nbaprojectedrosterslot,pipeline_version,character varying
+nba_nbaprojectedrosterslot,rating_scale,character varying
+=== Preselection D1 game coverage ===
+season,d1_games,known_period_games,scoring_event_games,score_closed_games,two_box_games,two_player_sides_games,two_stint_sides_games
+2005,4696,4693,0,0,4109,4112,0
+2006,4752,4752,0,0,4537,4546,0
+2007,5040,5038,0,0,4844,4855,0
+2008,5009,5009,0,0,4986,4995,0
+2009,5249,5249,0,0,5222,5225,0
+2010,5264,5264,0,0,5248,5260,0
+2011,5246,5246,0,0,5243,5243,0
+2012,5192,5192,0,0,4603,4601,0
+2013,5270,5265,0,0,4590,4590,0
+2014,5362,5362,0,0,5346,5356,0
+2015,5354,5354,0,0,5349,5349,4704
+2016,5369,5369,0,0,5361,5333,4791
+2017,5395,5395,0,0,5383,5378,4865
+2018,5406,5405,0,0,5400,5375,4956
+2019,5463,5463,0,0,5455,5448,4907
+2021,3859,3855,0,0,3854,3854,3604
+=== Seeded teams preselection snapshot coverage ===
+season,seeded_teams,metrics_rows,nonzero_stored_kill_shot_rows,region_rows,ranked_week6_rows,season_stats_rows,true_first_year_flags
+2005,65,65,0,0,23,0,0
+2006,65,65,0,0,21,0,0
+2007,65,65,0,0,17,0,0
+2008,65,65,0,0,25,0,0
+2009,65,65,0,0,21,0,0
+2010,65,65,0,0,20,0,0
+2011,68,68,0,0,23,0,0
+2012,68,68,0,0,22,0,0
+2013,68,68,0,0,25,0,0
+2014,68,68,0,0,24,0,0
+2015,68,68,0,0,23,0,0
+2016,68,68,0,0,21,0,0
+2017,68,68,0,0,24,0,0
+2018,68,68,0,0,23,0,0
+2019,68,68,0,0,25,0,0
+2021,68,68,0,0,22,0,0
+=== Stored BPR provenance (NOT selection snapshots) ===
+season,bpr_source,model_version,player_rows,rated_rows,box_rated_rows
+2015,box_bpr,1.3,850,850,850
+2015,mixed,1.3,157,157,157
+2015,partial,1.3,1,1,0
+2015,rapm,1.3,1925,1925,1925
+2015,NULL,1.3,662,0,0
+2015,NULL,NULL,2374,0,0
+2016,box_bpr,1.3,792,792,792
+2016,mixed,1.3,173,173,173
+2016,partial,1.3,3,3,0
+2016,rapm,1.3,1918,1918,1914
+2016,NULL,1.3,657,0,0
+2016,NULL,NULL,2437,0,0
+2017,box_bpr,1.3,788,788,788
+2017,mixed,1.3,185,185,185
+2017,partial,1.3,1,1,0
+2017,rapm,1.3,1984,1984,1983
+2017,NULL,1.3,669,0,0
+2017,NULL,NULL,2515,0,0
+2018,box_bpr,1.3,810,810,810
+2018,mixed,1.3,171,171,171
+2018,rapm,1.3,1894,1894,1893
+2018,NULL,1.3,756,0,0
+2018,NULL,NULL,2692,0,0
+2019,box_bpr,1.5,776,776,776
+2019,mixed,1.5,157,157,157
+2019,rapm,1.5,1855,1855,1855
+2019,NULL,1.5,626,0,0
+2019,NULL,NULL,2711,0,0
+2021,box_bpr,1.5,221,221,221
+2021,rapm,1.5,2632,2632,2503
+2021,NULL,1.5,228,0,0
+2021,NULL,NULL,2441,0,0
+ROLLBACK
