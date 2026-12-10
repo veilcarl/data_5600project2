@@ -1,0 +1,403 @@
+---
+title: "NCAA Crystal Ball — Phase 7"
+subtitle: "Penalized logistic regression | private development research"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+jupyter: python3
+execute:
+  echo: true
+  warning: true
+  cache: false
+---
+
+This notebook combines the predictor audit, unpenalized diagnostic, ridge, LASSO, elastic net, nested validation, coefficient paths and paired uncertainty summaries. It uses the existing private Phase 5F/6 releases, not new downloads. Only the 16 development tournaments are used. The historical 2022–2026 seasons are not opened. The learned bracket title probabilities from Phase 6 are deliberately deferred; this notebook uses only fixed, outcome-independent bracket features. All reports and generated files must stay local unless their sharing is permitted.
+
+## 1. Load and validate pinned inputs
+
+```{python}
+import os
+for name in ['OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS']:
+    os.environ[name] = '1'
+from pathlib import Path
+import hashlib, json, warnings, time
+from functools import lru_cache
+import numpy as np
+import pandas as pd
+import scipy
+from scipy.optimize import minimize
+from scipy.special import expit, log_expit, logsumexp
+from sklearn.model_selection import GroupKFold
+import sklearn
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / 'crystal_ball').is_dir())
+raw = root / 'crystal_ball/data/raw'
+# Separate outputs from the earlier provisional notebook.
+out = raw / 'phase7_regularization_v1' / 'static_penalties_v1'
+out.mkdir(parents=True, exist_ok=True)
+keys = ['season', 'team_id']
+years = tuple(y for y in range(2005, 2022) if y != 2020)
+paths = {
+    'team': raw / 'phase5_integration_v1/development_predictors.csv',
+    'bracket': raw / 'phase6_bracket_v1/fixed_path_predictors.csv',
+    'labels': raw / 'phase5_integration_v1/evaluation_labels.csv',
+}
+expected_hashes = {
+    'team': '0835ddf719a30771fabf890d7ef69b8ee6a5bf32caee2707d21cf845db3751b5',
+    'bracket': 'f394a520c5936b9e9573d72031ec1bebf72c2ad1d5b790ba8b7851681324a1ef',
+    'labels': 'a66a5ff04fcf230f4c8e1c8c1503af6caa099d8d835aaf6f0726154b86d7d6aa',
+}
+for name, path in paths.items():
+    assert path.is_file(), f'Missing input: {path}'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == expected_hashes[name], f'Input changed: {path}'
+# Direct pandas CSV loading needs no PyArrow.
+team = pd.read_csv(paths['team'], low_memory=False)
+bracket = pd.read_csv(paths['bracket'], low_memory=False)
+for d in (team, bracket):
+    assert len(d) == 1070 and not d.duplicated(keys).any()
+    assert tuple(sorted(d.season.unique())) == years
+assert set(team.columns).intersection(bracket.columns) == set(keys)
+data = team.merge(bracket, on=keys, validate='one_to_one').sort_values(keys).reset_index(drop=True)
+assert data.shape == (1070, 494)
+assert not set(['y','f4','champion','rounds_won','tournament_finish']).intersection(data.columns)
+assert data.groupby('season').size().to_dict() == {y:65 if y<=2010 else 68 for y in years}
+print('Pinned input hashes and complete field checks passed:', data.shape)
+```
+
+## 2. Freeze candidate pools and inspect coverage
+
+These seven pools reproduce the provisional definitions from Phase 7B. A, B, and F are also used to define historical reference comparisons. D contains external coaching, conference and guarded rankings for local academic use. E includes fixed bracket features, not the outcome-trained Phase 6 title chance. F contains MacFax/v3 and locally constructed player features; G uses the strict research snapshot rather than mixing legacy rating definitions. The strict lane is not a production parity claim. No coverage metadata, outcome fields, Kill Shots, or alternative shrinkage variants enter the model. Missing numerical predictors remain null until each training fold fits its own preprocessing.
+
+```{python}
+pools = {}
+pools['A_original'] = 'adj_em wab_z sos_rank'.split()
+pools['B_compact'] = 'log_seed ap_poll_week6 ap_ranked ft_pct raw_under10 inside_trapezoid pre_unranked_top2'.split()
+pools['C_extended'] = pools['B_compact'] + ['pq_depth','conf_title']
+pools['D_comprehensive'] = pools['B_compact'] + '''adj_em games_played adj_drb_pct adj_orb_pct adj_opp_tov_pct wab_z sos_rank game_recent10_change
+pre_rank pre_ranked coach_years_lower coach_program_year coach_first_program coach_prev_appearances coach_prev_wins coach_prev_final_fours coach_prev_titles
+conf_first_lost conf_title conf_margin conf_margin_adjusted conf_rest
+pq_rotation pq_star pq_second pq_cast pq_gap pq_dispersion pq_depth pq_retained massey_bal7_median massey_bal7_iqr'''.split()
+pools['E_bracket_fixed'] = pools['B_compact'] + 'd_em_region_elite p_em_burden p_em_log_champ'.split()
+pools['F_macfax'] = '''adj_em log_seed ft_pct raw_under10 inside_trapezoid wab_z sos_rank games_played adj_drb_pct adj_orb_pct adj_opp_tov_pct game_recent10_change pq_rotation pq_cast pq_depth pq_dispersion pq_retained'''.split()
+pools['G_strict'] = '''log_seed snapC_adj_em snapC_ft_d1 snapC_under10 snapC_trap snapC_form_recent10 snapC_balance_floor snapC_d1_games pq_rotation pq_cast pq_depth'''.split()
+for name, cols in pools.items():
+    assert set(cols).issubset(data.columns), (name,set(cols)-set(data.columns))
+    assert len(cols) == len(set(cols))
+assert [len(v) for v in pools.values()] == [3,7,9,39,10,17,11]
+# Extra fixed comparison models, not additional tuning pools.
+refs = {'CB01_fixed':pools['B_compact'], 'CB05_fixed':'adj_em log_seed ft_pct raw_under10 inside_trapezoid'.split()}
+C_grid = [0.003,0.01,0.03,0.1,0.3,1.0,3.0,10.0,30.0]
+ratios = [0.25,0.5,0.75]
+configs = [('ridge',c,0.) for c in C_grid] + [('lasso',c,1.) for c in C_grid] + [('elastic_net',c,r) for c in C_grid for r in ratios]
+plan = {'version':'static_penalties_v1','pools':pools,'references':refs,'C_grid':C_grid,'elastic_net_ratios':ratios,'input_hashes':expected_hashes,'years':list(years),'learned_bracket_features':False,'inner_loso':'GroupKFold(4)','inner_forward':'last 3 training seasons, expanding','rules':['minimum','one_se','within_0.05'],'reserved_outcomes_used':False}
+plan_path = out / 'frozen_inventory.json'
+if plan_path.exists():
+    assert json.loads(plan_path.read_text()) == plan, 'Candidate inventory changed; use a new output version.'
+else:
+    plan_path.write_text(json.dumps(plan,indent=2)+'\n')
+cols = sorted(set().union(*map(set,pools.values()),*map(set,refs.values())))
+Xdf = data[cols].apply(pd.to_numeric,errors='raise').replace([np.inf,-np.inf],np.nan)
+coverage = pd.DataFrame({'available':Xdf.notna().sum(),'missing':Xdf.isna().sum(),'coverage_pct':100*Xdf.notna().mean(),'unique':Xdf.nunique()}).sort_values('coverage_pct')
+coverage.to_csv(out/'coverage.csv')
+coverage_by_year = Xdf.notna().groupby(data.season).sum()
+coverage_by_year.to_csv(out/'coverage_by_season.csv')
+display(pd.DataFrame({'pool':pools.keys(),'predictors':[len(v) for v in pools.values()]}))
+display(coverage.head(20).round(2))
+fig,ax=plt.subplots(figsize=(10,max(5,len(cols)*.19)))
+coverage.coverage_pct.plot.barh(ax=ax);ax.axvline(80,linestyle='--');ax.set(xlabel='Available entrants (%)',xlim=(0,105),title='Candidate coverage (descriptive)');fig.tight_layout();plt.show()
+```
+
+```{python}
+corr = Xdf[pools['D_comprehensive']].corr(min_periods=100)
+ix,jx = np.triu_indices(len(corr),k=1)
+pairs = pd.DataFrame({'predictor_1':corr.index[ix],'predictor_2':corr.columns[jx],'correlation':corr.to_numpy()[ix,jx]})
+pairs['abs_correlation']=pairs.correlation.abs()
+pairs=pairs.sort_values('abs_correlation',ascending=False)
+pairs.to_csv(out/'correlations.csv',index=False)
+display(pairs[pairs.abs_correlation>=.85].head(30).round(4))
+fig,ax=plt.subplots(figsize=(13,12));im=ax.imshow(corr,cmap='coolwarm',vmin=-1,vmax=1)
+ax.set_xticks(range(len(corr)),corr.columns,rotation=90,fontsize=7);ax.set_yticks(range(len(corr)),corr.index,fontsize=7);fig.colorbar(im,ax=ax);fig.tight_layout();plt.show()
+```
+
+Correlations and coverage are descriptive, without label-based screening. Strongly correlated predictors need not be discarded automatically: ridge can stabilize their joint fit, while LASSO may pick just one of several substitutes.
+
+## 3. Logistic loss and regularization
+
+We minimize the summed binary logistic loss plus an elastic-net penalty on the standardized slopes, not the intercept:
+
+$$
+\sum_i [\log(1+e^{\eta_i})-y_i\eta_i]+\frac{1}{C}\left[\alpha\sum_j|\beta_j|+\frac{1-\alpha}{2}\sum_j\beta_j^2\right].
+$$
+
+Ridge uses $\alpha=0$, LASSO uses $\alpha=1$, and elastic net uses intermediate values. Smaller $C$ means stronger shrinkage. Binary sigmoid scores are normalized within each complete tournament field for compatibility with the previous championship models. The objective used for coefficient fitting is not identical to the field-normalized validation loss. No class weighting or resampling is applied.
+
+```{python}
+labels = pd.read_csv(paths['labels'])
+assert set(labels.columns)==set(keys+['y','f4'])
+assert len(labels)==1070 and not labels.duplicated(keys).any()
+joined=data[keys].merge(labels,on=keys,validate='one_to_one',how='left')
+assert joined.y.isin([0,1]).all() and joined.groupby('season').y.sum().eq(1).all()
+assert joined.f4.isin([0,1]).all() and joined.groupby('season').f4.sum().eq(4).all()
+y=joined.y.to_numpy(float); seasons=data.season.to_numpy()
+Xall=Xdf.to_numpy(float); col_idx={c:i for i,c in enumerate(cols)}
+@lru_cache(maxsize=256)
+def preprocess(tr,te):
+    a=np.flatnonzero(np.isin(seasons,tr)); z=np.flatnonzero(np.isin(seasons,te))
+    A=Xall[a].copy(); Z=Xall[z].copy()
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore',RuntimeWarning)
+        med=np.nanmedian(A,axis=0)
+    med=np.where(np.isfinite(med),med,0.)
+    A=np.where(np.isfinite(A),A,med); Z=np.where(np.isfinite(Z),Z,med)
+    mu=A.mean(0); sd=A.std(0); sd[sd<1e-12]=1.
+    return a,z,(A-mu)/sd,(Z-mu)/sd
+
+def fit_model(A, target, method, C, ratio):
+    # Identical ridge objective and Newton solver to archived Phase 4.
+    X=np.column_stack([np.ones(len(A)),A]); n=A.shape[1]
+    w=np.zeros(n+1); w[0]=np.log(target.mean()/(1-target.mean()))
+    if method=='ridge':
+        pen=np.r_[0.,np.full(n,1/C)]
+        def obj(v):
+            eta=X@v
+            return np.logaddexp(0,eta).sum()-target@eta+.5*(pen*v)@v
+        for _ in range(100):
+            p=expit(X@w); g=X.T@(p-target)+pen*w
+            if np.max(np.abs(g))<1e-7: break
+            step=np.linalg.solve((X.T*(p*(1-p)))@X+np.diag(pen),g)
+            f=obj(w); t=1.
+            while obj(w-t*step)>f-1e-4*t*(g@step)+1e-12:
+                t*=.5
+                if t<1e-9: raise RuntimeError('Ridge line search failed')
+            w-=t*step
+        error=np.max(np.abs(X.T@(expit(X@w)-target)+pen*w))
+        assert error<1e-5, ('Ridge convergence',error)
+        return w,True,float(error)
+    if method=='unpenalized':
+        def obj(v):
+            eta=X@v
+            return np.logaddexp(0,eta).sum()-target@eta,X.T@(expit(eta)-target)
+        fit=minimize(obj,w,jac=True,method='L-BFGS-B',options={'maxiter':2000,'ftol':1e-12,'gtol':1e-7})
+        error=float(np.max(np.abs(obj(fit.x)[1])))
+        # Numerical success is not proof of a finite, identifiable MLE.
+        H=(X.T*(expit(X@fit.x)*expit(-X@fit.x)))@X
+        stable=bool(fit.success and error<1e-4 and np.max(np.abs(fit.x))<25 and np.linalg.matrix_rank(H)==len(fit.x) and np.linalg.cond(H)<1e10)
+        return fit.x,stable,error
+    # Split slopes into nonnegative positive/negative components. The
+    # intercept is unconstrained and unpenalized; this is a convex objective.
+    lam=1/C
+    def obj(v):
+        b=v[1:n+1]-v[n+1:]; eta=v[0]+A@b; r=expit(eta)-target
+        g=A.T@r+lam*(1-ratio)*b
+        loss=np.logaddexp(0,eta).sum()-target@eta+lam*(ratio*v[1:].sum()+.5*(1-ratio)*(b@b))
+        return loss,np.r_[r.sum(),g+lam*ratio,-g+lam*ratio]
+    init=np.r_[w[0],np.zeros(2*n)]
+    bounds=[(None,None)]+[(0,None)]*(2*n)
+    fit=minimize(obj,init,jac=True,method='L-BFGS-B',bounds=bounds,options={'maxiter':3000,'ftol':1e-11,'gtol':1e-6})
+    def unpack(v): return np.r_[v[0],v[1:n+1]-v[n+1:]]
+    def kkt(v):
+        b=unpack(v); r=expit(X@b)-target; g=A.T@r+lam*(1-ratio)*b[1:]
+        e=np.where(np.abs(b[1:])>1e-7,np.abs(g+lam*ratio*np.sign(b[1:])),np.maximum(np.abs(g)-lam*ratio,0))
+        return float(max(abs(r.sum()),np.max(e)))
+    error=kkt(fit.x)
+    if error>1e-3 or not fit.success:
+        fit=minimize(obj,fit.x,jac=True,method='L-BFGS-B',bounds=bounds,options={'maxiter':6000,'ftol':1e-14,'gtol':1e-8})
+        error=kkt(fit.x)
+    if not np.isfinite(fit.x).all() or error>1e-3:
+        raise RuntimeError(f'{method} convergence failed: C={C}, ratio={ratio}, KKT={error}')
+    return unpack(fit.x),True,error
+
+def score_predictions(z,eta):
+    rows=[]
+    for year in sorted(set(seasons[z])):
+        mask=seasons[z]==year; a=y[z][mask]; l=log_expit(eta[mask]); lp=l-logsumexp(l); p=np.exp(lp)
+        assert len(p)==(65 if year<=2010 else 68) and abs(p.sum()-1)<1e-12
+        j=np.flatnonzero(a==1).item(); tied=np.isclose(p,p[j],rtol=1e-10,atol=1e-14)
+        lo=int(((p>p[j])&~tied).sum())+1; nt=int(tied.sum())
+        rows.append({'season':int(year),'log_loss':float(-lp[j]),'brier':float(np.sum((p-a)**2)), 'rank':lo+(nt-1)/2,**{f'top{k}':float(np.clip((k-lo+1)/nt,0,1)) for k in (1,5,10)}})
+    return rows
+
+@lru_cache(maxsize=90000)
+def evaluate(tr,te,features,config):
+    a,z,A,Z=preprocess(tr,te); ix=[col_idx[c] for c in features]
+    w,stable,error=fit_model(A[:,ix],y[a],*config)
+    eta=w[0]+Z[:,ix]@w[1:]
+    rows=score_predictions(z,eta)
+    return rows,w,stable,error
+
+def splits(ys,mode,inner=False):
+    if mode=='loso' and inner:
+        g=seasons[np.isin(seasons,ys)]
+        return [(tuple(sorted(set(g[a]))),tuple(sorted(set(g[b])))) for a,b in GroupKFold(n_splits=4).split(g,groups=g)]
+    if mode=='loso': return [(tuple(v for v in ys if v!=s),(s,)) for s in ys]
+    return [(tuple(v for v in ys if v<s),(s,)) for s in (ys[-3:] if inner else ys[8:])]
+```
+
+## 4. Reproduce reference models first
+
+```{python}
+reference_rows=[]
+for mode in ('loso','forward'):
+    for tr,te in splits(years,mode):
+        for name,features in refs.items():
+            r,_,_,_=evaluate(tr,te,tuple(features),('ridge',.3,0.))
+            reference_rows.extend(dict(x,mode=mode,model=name) for x in r)
+reference=pd.DataFrame(reference_rows)
+ref_summary=reference.groupby(['model','mode']).log_loss.mean().unstack()
+display(ref_summary.round(4))
+for name, expected in {'CB01_fixed':(1.8568,1.9261),'CB05_fixed':(2.0607,2.1566)}.items():
+    for mode,value in zip(('loso','forward'),expected):
+        actual=ref_summary.loc[name,mode]
+        assert abs(actual-value)<.00015, f'{name} {mode} mismatch: {actual}; expected approximately {value}. Stop before tuning.'
+print('CB-01 and CB-05 reproduced within published rounding tolerance.')
+```
+
+## 5. Nested season-based experiments
+
+Each model family and pool is tuned inside the outer training years. LOSO uses four grouped inner folds; forward uses the three most recent training seasons with strictly earlier inner training. The one-standard-error rule is a descriptive heuristic across inner seasons, not an independent-sample confidence interval. It prefers fewer active slopes and stronger shrinkage. The 0.05-nat rule uses the same ordering. Unpenalized logistic fits are diagnostics only; an unstable fold is reported, not silently treated as a valid MLE. We also include a joint minimum-loss selector across pool and penalty inside each outer training fold, avoiding the optimistic practice of selecting a winner on outer evaluation scores. Pool selection is separate for the academic, local-only and strict lanes.
+
+```{python}
+start=time.monotonic()
+rows=[]; choices=[]; coef_rows=[]; diagnostics=[]
+for mode in ('loso','forward'):
+    for tr,te in splits(years,mode):
+        assert set(tr).isdisjoint(te)
+        if mode=='forward': assert max(tr)<min(te)
+        inner=splits(tr,mode,True)
+        for a,b in inner:
+            assert set(a+b).issubset(tr) and set(a).isdisjoint(b)
+            if mode=='forward': assert max(a)<min(b)
+        candidates=[]
+        def record(pool,config,rule,selection=None,model=None):
+            features=tuple(pools[pool]); rr,w,stable,error=evaluate(tr,te,features,config)
+            method,C,ratio=config
+            model=model or f'{pool}/{method}/{rule}'
+            for r in rr:
+                rows.append(dict(r,mode=mode,model=model,pool=pool,method=method,rule=rule,C=C,ratio=ratio,active=int((np.abs(w[1:])>1e-7).sum()),stable=stable))
+            if selection is not None:
+                choices.append(dict(mode=mode,season=te[0],model=model,pool=pool,method=method,rule=rule,C=C,ratio=ratio,inner_loss=selection['loss'],inner_se=selection['se'],inner_active=selection['active']))
+            for feature,beta in zip(features,w[1:]):
+                coef_rows.append(dict(mode=mode,season=te[0],model=model,predictor=feature,coefficient=float(beta)))
+            if method=='unpenalized': diagnostics.append(dict(mode=mode,season=te[0],pool=pool,stable=stable,max_abs_coefficient=float(np.max(np.abs(w))),gradient_error=error))
+        def pick(group,rule):
+            best=min(group,key=lambda x:(x['loss'],x['active'],x['config'][1],x['pool'],x['config'][2]))
+            if rule=='minimum': return best
+            tol=best['se'] if rule=='one_se' else .05
+            return min((x for x in group if x['loss']<=best['loss']+tol+1e-12),key=lambda x:(x['active'],x['config'][1],x['loss'],x['pool'],x['config'][2]))
+        for pool,features in pools.items():
+            features=tuple(features)
+            record(pool,('unpenalized',np.inf,0.),'diagnostic')
+            for config in configs:
+                losses=[]; active=[]
+                for a,b in inner:
+                    rr,w,_,_=evaluate(a,b,features,config)
+                    losses.extend(r['log_loss'] for r in rr)
+                    active.extend([int((np.abs(w[1:])>1e-7).sum())]*len(rr))
+                candidates.append(dict(pool=pool,config=config,loss=float(np.mean(losses)),se=float(np.std(losses,ddof=1)/np.sqrt(len(losses))),active=float(np.mean(active))))
+            for method in ('ridge','lasso','elastic_net'):
+                group=[c for c in candidates if c['pool']==pool and c['config'][0]==method]
+                for rule in ('minimum','one_se','within_0.05'):
+                    selected=pick(group,rule)
+                    record(pool,selected['config'],rule,selected)
+        for lane,allowed in {'academic':list(pools)[:5],'local_only':['A_original','F_macfax'],'strict':['G_strict']}.items():
+            group=[c for c in candidates if c['pool'] in allowed]
+            for rule in ('minimum','one_se','within_0.05'):
+                selected=pick(group,rule)
+                record(selected['pool'],selected['config'],rule,selected,model=f'SELECT/{lane}/{rule}')
+        print(f'{mode} {te[0]} complete ({time.monotonic()-start:.1f}s)',flush=True)
+    evaluate.cache_clear();preprocess.cache_clear()
+scores=pd.DataFrame(rows)
+choice_table=pd.DataFrame(choices)
+coefs=pd.DataFrame(coef_rows)
+unstable=pd.DataFrame(diagnostics)
+for frame,name in [(scores,'season_scores'),(choice_table,'nested_choices'),(coefs,'fold_coefficients'),(unstable,'unpenalized_diagnostics')]:
+    frame.to_csv(out/(name+'.csv'),index=False)
+print('Finished nested evaluations:',len(scores),'outer model-season scores')
+```
+
+## 6. Leaderboards and stability
+
+```{python}
+summary=scores.groupby(['mode','model']).agg(seasons=('season','size'),log_loss=('log_loss','mean'),brier=('brier','mean'),top1=('top1','sum'),top5=('top5','sum'),top10=('top10','sum'),mean_rank=('rank','mean'),mean_active=('active','mean'),stable_folds=('stable','sum')).reset_index()
+summary['eligible']=~summary.model.str.endswith('/diagnostic')
+summary.to_csv(out/'leaderboard.csv',index=False)
+for mode in ('loso','forward'):
+    print('\n'+mode.upper()+' — top 15 penalized results (exploratory comparison)')
+    display(summary[(summary['mode']==mode)&summary.eligible].sort_values('log_loss').head(15).round(4))
+print('Joint nested selectors')
+display(summary[summary.model.str.startswith('SELECT/')].round(4))
+print('Unpenalized diagnostics: stable numerical fits out of all folds')
+display(unstable.groupby(['mode','pool']).stable.agg(['sum','count']))
+# For a fixed pool and method, all fold coefficients exist, including zeroes.
+# Joint selector stability is conditional on the predictor being in the selected pool.
+stability=coefs.groupby(['mode','model','predictor']).coefficient.agg(mean='mean',sd='std',folds='size',nonzero=lambda x:(x.abs()>1e-7).mean(),positive=lambda x:(x>1e-7).mean(),negative=lambda x:(x< -1e-7).mean()).reset_index()
+stability.to_csv(out/'coefficient_stability.csv',index=False)
+for method in ['ridge','lasso','elastic_net']:
+    print('Comprehensive pool:',method,'forward / minimum')
+    display(stability[(stability['mode']=='forward')&(stability.model==f'D_comprehensive/{method}/minimum')].sort_values(['nonzero','predictor'],ascending=[False,True]).head(15).round(3))
+print('Hyperparameter selections (full tables saved locally)')
+display(choice_table[choice_table.model.str.startswith('SELECT/')].groupby(['mode','model','method']).size().rename('folds').reset_index())
+```
+
+```{python}
+# Paired season-level differences against the appropriate fixed reference.
+# Descriptive bootstrap only: no correction for repeated model searches or
+# dependence of overlapping training folds.
+rng=np.random.default_rng(5600); intervals=[]
+for (mode,model),g in scores.groupby(['mode','model']):
+    if model.endswith('/diagnostic'): continue
+    # Academic/strict rows use CB-01 as a historical yardstick; strict feature
+    # definitions are narrower. Local-only rows also get the MacFax reference.
+    baseline='CB05_fixed' if model.startswith(('A_original/','F_macfax/','SELECT/local_only/')) else 'CB01_fixed'
+    if model.startswith(('G_strict/','SELECT/strict/')): continue
+    ref=reference[(reference['mode']==mode)&(reference.model==baseline)][['season','log_loss']]
+    delta=g.merge(ref,on='season',validate='one_to_one',suffixes=('','_ref'))
+    a=(delta.log_loss-delta.log_loss_ref).to_numpy()
+    draws=rng.choice(a,size=(5000,len(a)),replace=True).mean(1)
+    intervals.append(dict(mode=mode,model=model,reference=baseline,delta=a.mean(),low=np.quantile(draws,.025),high=np.quantile(draws,.975),seasons_improved=int((a<0).sum())))
+intervals=pd.DataFrame(intervals);intervals.to_csv(out/'paired_uncertainty.csv',index=False)
+display(intervals[intervals.model.str.startswith('SELECT/')].round(4))
+```
+
+## 7. Coefficient paths (descriptive full-development fit)
+
+The figures illustrate how coefficients shrink as C decreases. They use all development outcomes solely to illustrate regularization, after the nested evaluation; they do not provide out-of-sample performance or alter the frozen inventory.
+
+```{python}
+features=pools['D_comprehensive'];a,z,A,Z=preprocess(years,years);ix=[col_idx[c] for c in features]
+path_rows=[]
+for method,ratio in [('ridge',0.),('lasso',1.),('elastic_net',.5)]:
+    for C in C_grid:
+        w,_,_=fit_model(A[:,ix],y[a],method,C,ratio)
+        path_rows.extend(dict(method=method,C=C,predictor=c,coefficient=b) for c,b in zip(features,w[1:]))
+paths_df=pd.DataFrame(path_rows);paths_df.to_csv(out/'coefficient_paths.csv',index=False)
+for method in ['ridge','lasso','elastic_net']:
+    p=paths_df[paths_df.method==method].pivot(index='C',columns='predictor',values='coefficient')
+    names=p.abs().max().nlargest(8).index
+    ax=p[names].plot(logx=True,marker='.',figsize=(9,5));ax.set(title=f'{method}: eight largest coefficient paths',xlabel='C (larger = weaker penalty)',ylabel='Standardized coefficient');ax.axhline(0,linewidth=.8);ax.legend(fontsize=8);ax.figure.tight_layout();plt.show()
+```
+
+## 8. Local summary and interpretation checkpoint
+
+```{python}
+# Keep the full notebook, all figures and all results local.
+# Only share summaries that are permitted under the underlying source terms.
+local=summary[summary.model.str.startswith(('A_original/','F_macfax/','SELECT/local_only/')) & summary.eligible].copy()
+local_top=local.sort_values('log_loss').groupby('mode',sort=False).head(6)
+lines=['PHASE 7 STATIC REGULARIZATION — LOCAL REVIEW','Development only: 1070 entrants; 16 seasons; 8 forward folds.','CB01 and CB05 reference checks passed.', '', 'Historical reference log loss:',ref_summary.round(4).to_string(), '', 'Joint nested selectors:',summary[summary.model.str.startswith('SELECT/')].round(4).to_string(index=False),'','Best observed penalized results (not unbiased winner selection):']
+for mode in ['loso','forward']:
+    lines.append(summary[(summary['mode']==mode)&summary.eligible].sort_values('log_loss').head(8).round(4).to_string(index=False))
+lines.extend(['','Unpenalized diagnostic stability:',unstable.groupby(['mode','pool']).stable.agg(['sum','count']).to_string(),'','Learned bracket features deferred. Strict lane has narrower feature definitions.','No reserved outcomes used.'])
+(out/'local_review_summary.txt').write_text('\n'.join(lines)+'\n')
+(out/'macfax_aggregate_summary.txt').write_text('MacFax/v3 and locally constructed player features only. Development aggregate results; confirm permission before sharing.\n'+local_top.round(4).to_string(index=False)+'\n\nCB05 fixed:\n'+ref_summary.loc[['CB05_fixed']].round(4).to_string()+'\n')
+manifest={'inventory_sha256':hashlib.sha256(plan_path.read_bytes()).hexdigest(),'inputs':expected_hashes,'rows':len(data),'years':list(years),'outer_scores':len(scores),'unstable_unpenalized_folds':int((~unstable.stable).sum()),'python':__import__('sys').version,'numpy':np.__version__,'pandas':pd.__version__,'scipy':scipy.__version__,'sklearn':sklearn.__version__,'learned_bracket_features_included':False,'reserved_outcomes_used':False}
+(out/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+print('\n'.join(lines))
+print('\nPHASE 7 STATIC RUN COMPLETE. Private outputs:',out)
+```
+
+Questions to answer after reviewing the results: Does regularization improve on our fixed reference? Do selected features recur across chronological folds? Are broad pools genuinely useful or are compact pools more stable? Does the one-standard-error rule sacrifice too much accuracy? What changes when external data are excluded? The learned Phase 6 bracket challenger is not reproduced here and requires nested cross-fitting in a follow-up. No final model is selected automatically by this notebook.

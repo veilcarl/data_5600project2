@@ -1,0 +1,517 @@
+---
+title: "NCAA Crystal Ball — Phase 12: Game-Level Matchups and Bracket Simulation"
+subtitle: "Antisymmetric logistic regression, season-based validation and exact probability propagation"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+jupyter: python3
+execute:
+  echo: true
+  warning: true
+  cache: false
+---
+
+Private development-only notebook. Predictive inputs are frozen at Selection Sunday. Actual historical opponents are used only for fitting and conditional matchup evaluation. Exact propagation integrates possible opponents from announced topology, and simulated brackets sample the same matchup distribution. No new datasets or reserved years. The 2021 administrative advance is excluded from game fitting/scoring, but the planned matchup remains in preseason bracket forecasts. No location, injury, or in-tournament updates are introduced. Outputs depend on licensed topology and labels; keep local.
+
+## 1. Pinned inputs and Phase 11 checkpoint
+
+```{python}
+import os
+for name in ['OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS']:
+    os.environ[name] = '1'
+from pathlib import Path
+import hashlib, json, warnings, time
+from functools import lru_cache
+import numpy as np
+import pandas as pd
+import scipy
+from scipy.optimize import minimize, least_squares
+from scipy.special import expit, log_expit, logsumexp
+from sklearn.model_selection import GroupKFold
+from sklearn.decomposition import PCA
+import sklearn
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / 'crystal_ball').is_dir())
+raw = root / 'crystal_ball/data/raw'
+# Separate outputs from the earlier provisional notebook.
+out = raw / 'phase12_games_v1'
+out.mkdir(parents=True, exist_ok=True)
+keys = ['season', 'team_id']
+years = tuple(y for y in range(2005, 2022) if y != 2020)
+paths = {
+    'team': raw / 'phase5_integration_v1/development_predictors.csv',
+    'bracket': raw / 'phase6_bracket_v1/fixed_path_predictors.csv',
+    'labels': raw / 'phase5_integration_v1/evaluation_labels.csv',
+}
+expected_hashes = {
+    'team': '0835ddf719a30771fabf890d7ef69b8ee6a5bf32caee2707d21cf845db3751b5',
+    'bracket': 'f394a520c5936b9e9573d72031ec1bebf72c2ad1d5b790ba8b7851681324a1ef',
+    'labels': 'a66a5ff04fcf230f4c8e1c8c1503af6caa099d8d835aaf6f0726154b86d7d6aa',
+}
+for name, path in paths.items():
+    assert path.is_file(), f'Missing input: {path}'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == expected_hashes[name], f'Input changed: {path}'
+# Direct pandas CSV loading needs no PyArrow.
+team = pd.read_csv(paths['team'], low_memory=False)
+bracket = pd.read_csv(paths['bracket'], low_memory=False)
+for d in (team, bracket):
+    assert len(d) == 1070 and not d.duplicated(keys).any()
+    assert tuple(sorted(d.season.unique())) == years
+assert set(team.columns).intersection(bracket.columns) == set(keys)
+data = team.merge(bracket, on=keys, validate='one_to_one').sort_values(keys).reset_index(drop=True)
+assert data.shape == (1070, 494)
+assert not set(['y','f4','champion','rounds_won','tournament_finish']).intersection(data.columns)
+assert data.groupby('season').size().to_dict() == {y:65 if y<=2010 else 68 for y in years}
+print('Pinned input hashes and complete field checks passed:', data.shape)
+import sys
+cb=root/'crystal_ball'
+p6=cb/'scripts/phase6_bracket_v1'
+manifest_path=cb/'results/phase6_bracket_v1/verification_manifest.json'
+manifest_hash='369d3301929a97cfe5f8ca7976e2dd6352ecc4a63a048504426e9608de1839b6'
+assert hashlib.sha256(manifest_path.read_bytes()).hexdigest()==manifest_hash, 'Phase 6 manifest changed'
+manifest6=json.loads(manifest_path.read_text())
+manifest5_path=cb/'results/phase5_integration_v1/phase5f_manifest.json'
+assert hashlib.sha256(manifest5_path.read_bytes()).hexdigest()==manifest6['inputs']['phase5f_manifest_sha256']
+manifest5=json.loads(manifest5_path.read_text())
+# Only the code and the specific inputs needed here are read. Do not run Phase 6 main jobs.
+verify_entries=(manifest6['artifacts']['scripts_and_tests']+manifest6['inputs']['selected_expansion_artifacts']+manifest5['artifacts']['research_source']+ [a for a in manifest6['artifacts']['private'] if a['path'].endswith(('/development_slot_outcomes.csv','/development_round_outcomes.csv'))])
+for entry in verify_entries:
+    f=cb/entry['path']
+    assert f.stat().st_size==entry['bytes'] and hashlib.sha256(f.read_bytes()).hexdigest()==entry['sha256'],f
+# Resolve local modules from the committed Phase 6 directory (not a pip package).
+sys.path.insert(0,str(p6))
+from bracket import graph_data
+from pairwise import Pairwise, pair_scope
+from paths import strengths, STRENGTH
+for module in ('bracket','pairwise','paths','phase6','inventory'):
+    assert Path(sys.modules[module].__file__).resolve().parent==p6.resolve(), module
+print('Pinned Phase 6 source and required inputs verified.')
+
+phase11 = raw/'phase11_rounds_v3/run_manifest.json'
+m11=json.loads(phase11.read_text())
+assert m11['outer_scores']==3042 and m11['reserved_outcomes_used'] is False
+assert m11['phase6_manifest_sha256']==manifest_hash
+assert m11['round_labels_sha256']==hashlib.sha256((raw/'phase6_bracket_v1/development_round_outcomes.csv').read_bytes()).hexdigest()
+```
+
+## 2. Frozen matchup inventory
+
+```{python}
+# Freeze all model structures before loading tournament results.
+B='log_seed ap_poll_week6 ap_ranked ft_pct raw_under10 inside_trapezoid pre_unranked_top2'.split()
+M='adj_em log_seed ft_pct raw_under10 inside_trapezoid'.split()
+F=M+'wab_z sos_rank games_played adj_drb_pct adj_orb_pct adj_opp_tov_pct game_recent10_change pq_rotation pq_cast pq_depth pq_dispersion pq_retained'.split()
+# Each entry is (team-level predictors, optional antisymmetric nonlinear transform).
+# The matchup logit is always a difference of team scores or differences times
+# symmetric matchup/stage quantities; it has no intercept or winner-oriented features.
+specs={
+    'em':(['adj_em'],'linear'),
+    'seed_em':(['log_seed','adj_em'],'linear'),
+    'strict_em':(['snapC_adj_em'],'linear'),
+    'local_compact':(M,'linear'),
+    'local_broad':(F,'linear'),
+    'academic_compact':(B+['adj_em'],'linear'),
+    'academic_depth':(B+['adj_em','pq_depth'],'linear'),
+    'local_nonlinear':(M,'nonlinear'),
+    'local_stage':(M,'stage'),
+    'academic_stage':(B+['adj_em','pq_depth'],'stage'),
+}
+local_names=('em','seed_em','local_compact','local_broad','local_nonlinear','local_stage')
+for fs,kind in specs.values(): assert set(fs)<=set(data.columns)
+C_grid=(.03,.1,.3,1.,3.,10.)
+corroborated=(2005,2009,2011,2012,2013,2016,2017,2018,2019,2021)
+windows={'full':(years,8),'corroborated':(corroborated,5)}
+stages=('r64','r32','s16','e8','f4','final','champion')
+totals=np.array([64,32,16,8,4,2,1])
+# Fixed selection rules, chosen before seeing Phase 12 results.
+SIM_DRAWS=20000
+inventory=dict(specs=specs,C_grid=C_grid,windows=windows,local_strength=local_names,
+    selection='mean per-season competitive game log loss',rules=['fixed_C_0.3','minimum','within_0.005'],
+    nested_selectors=['academic','local_strength'],simulation_draws=SIM_DRAWS,
+    simulation_models=['direct/em/learned','SELECT/local_strength/minimum','SELECT/academic/minimum'],
+    administrative='exclude from competitive fitting and game scoring; propagate planned matchup',
+    nonlinear='signed gap times absolute gap for AdjEM, log seed; stage-specific late-round slope differences',
+    probability_model='antisymmetric ridge logistic, no intercept; fixed strength throughout bracket')
+text=json.dumps(inventory,sort_keys=True,indent=2)
+inv_path=out/'frozen_inventory.json'
+if inv_path.exists(): assert inv_path.read_text()==text
+else: inv_path.write_text(text)
+print('Frozen matchup inventory:',len(specs),'structures')
+```
+
+## 3. Development labels and validation scopes
+
+```{python}
+# The cached outcome table is a pinned, development-only Phase 6 output.
+# No raw Kaggle outcome file or reserved season is opened by this notebook.
+labels=pd.read_csv(paths['labels'])
+assert set(labels.columns)==set(keys+['y','f4']) and not labels.duplicated(keys).any()
+assert len(labels)==len(data)
+joined=data[keys].merge(labels,on=keys,validate='one_to_one',how='left')
+assert joined.y.isin([0,1]).all() and joined.groupby('season').y.sum().eq(1).all()
+assert joined.f4.isin([0,1]).all() and joined.groupby('season').f4.sum().eq(4).all()
+y=joined.y.to_numpy(float); seasons=data.season.to_numpy()
+graphs=graph_data(validate=False)
+vectors=strengths(team)
+game=pd.read_csv(raw/'phase6_bracket_v1/development_slot_outcomes.csv',dtype={'winner':str,'loser':str})
+assert set(game.season)==set(years) and len(game)==1054 and not game.duplicated(['season','slot']).any()
+assert game.administrative.isin([True,False]).all()
+game['administrative']=game.administrative.astype(bool)
+assert game.administrative.sum()==1
+assert tuple(game.loc[game.administrative,['season','winner','loser']].iloc[0])==(2021,'228','337')
+by_season={s:np.flatnonzero(seasons==s) for s in years}
+for s in years:
+    g,tt,_=graphs[s]
+    assert tuple(data.iloc[by_season[s]].team_id.astype(str))==g.teams
+    assert set(game.loc[game.season.eq(s),'slot'])==set(g.by_slot)
+    # Replay truth only to validate outcome linkage, never to construct predictors.
+    observed=game[game.season.eq(s)].set_index('slot')
+    advanced={t:t for t in g.teams}
+    for n in g.nodes:
+        r=observed.loc[n.slot]
+        assert {r.winner,r.loser}=={advanced[n.a],advanced[n.b]}
+        advanced[n.slot]=r.winner
+    assert advanced[g.root]==str(data.team_id.iloc[by_season[s][np.flatnonzero(y[by_season[s]]==1).item()]])
+    assert np.isfinite(vectors[s]['em']).all()
+pair=Pairwise(graphs,vectors,game)
+# Compare fixed propagation from the original source with the archived static inputs.
+for s in years:
+    prob=pair.probabilities('em',s,STRENGTH['em'][2])
+    for f in ('burden','log_champ'):
+        np.testing.assert_allclose(prob[f],data.iloc[by_season[s]]['p_em_'+f],atol=1e-10,rtol=1e-10)
+print('Validated 16 graphs, 1,053 competitive games and one administrative advance.')
+
+# Validate complete advancement labels independently against graph replay.
+truth_path=raw/'phase6_bracket_v1/development_round_outcomes.csv'
+rounds=pd.read_csv(truth_path)
+assert set(rounds.columns)==set(keys+list(stages)) and len(rounds)==len(data)
+truth=data[keys].merge(rounds,on=keys,how='left',validate='one_to_one')
+for k in stages: assert truth[k].isin([0,1,True,False]).all()
+Y=truth[list(stages)].to_numpy(int)
+assert (Y[:,1:]<=Y[:,:-1]).all() and np.array_equal(Y[:,-1],y)
+assert np.array_equal(Y[:,4],joined.f4.to_numpy())
+playin=np.zeros(len(data),bool)
+for s,ix in by_season.items():
+    g=graphs[s][0]; observed=game[game.season.eq(s)].set_index('slot')
+    replay=np.zeros((len(ix),7),int); replay[:,0]=1
+    for n in g.nodes:
+        r=observed.loc[n.slot]; replay[g.index[r.winner],n.stage]=1
+        if n.stage==0:
+            replay[g.index[r.loser],0]=0
+            playin[ix[g.index[r.winner]]]=True; playin[ix[g.index[r.loser]]]=True
+    np.testing.assert_array_equal(replay,Y[ix]); np.testing.assert_array_equal(replay.sum(0),totals)
+    assert playin[ix].sum()==2*(len(ix)-64)
+print('All seven advancement labels validated against pinned slot outcomes.')
+
+# Actual competitive opponents are used only in historical training and held-out
+# game scoring, never to construct an announced-bracket forecast.
+competitive={}
+for s in years:
+    g=graphs[s][0]
+    d=game.loc[game.season.eq(s)&~game.administrative]
+    a=np.array([g.index[t] for t in d.winner]); b=np.array([g.index[t] for t in d.loser])
+    stage=d.stage.to_numpy(int)
+    assert np.all([g.by_slot[slot].stage==r for slot,r in zip(d.slot,stage)])
+    competitive[s]=(a,b,stage)
+assert sum(len(a) for a,b,r in competitive.values())==1053
+
+def splits(ys,mode,inner=False,warmup=8):
+    if mode=='loso' and inner:
+        g=seasons[np.isin(seasons,ys)]
+        return [(tuple(sorted(set(g[a]))),tuple(sorted(set(g[b])))) for a,b in GroupKFold(n_splits=4).split(g,groups=g)]
+    if mode=='loso': return [(tuple(v for v in ys if v!=s),(s,)) for s in ys]
+    return [(tuple(v for v in ys if v<s),(s,)) for s in (ys[-3:] if inner else ys[warmup:])]
+```
+
+## 4. Antisymmetric models and bracket engine
+
+```{python}
+# Imputation and scaling fitted exclusively on training fields.
+# Do not center matchup differences: antisymmetry must survive preprocessing.
+from scipy.special import expit
+fit_audit={'fits':0,'newton_polished':0,'max_gradient':0.0}
+@lru_cache(maxsize=2048)
+def transform(tr,name):
+    fs,kind=specs[name]
+    A=data.loc[data.season.isin(tr),fs].to_numpy(float)
+    A=np.where(np.isfinite(A),A,np.nan)
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore',RuntimeWarning); med=np.nanmedian(A,axis=0)
+    med=np.where(np.isfinite(med),med,0.)
+    A=np.where(np.isfinite(A),A,med)
+    sd=A.std(0); sd[sd<1e-12]=1.
+    return med,A.mean(0),sd
+
+@lru_cache(maxsize=4096)
+def team_matrix(tr,s,name):
+    fs,_=specs[name]; med,mu,sd=transform(tr,name)
+    A=data.iloc[by_season[s]][fs].to_numpy(float)
+    return (np.where(np.isfinite(A),A,med)-mu)/sd
+
+def matchup(A,a,b,stage,name):
+    fs,kind=specs[name]; D=A[a]-A[b]; extras=[]
+    # A signed gap times its magnitude lets extreme mismatches have a different
+    # slope, without changing the sign symmetry on reversing teams.
+    for feature in ('adj_em','log_seed'):
+        if kind=='nonlinear' and feature in fs:
+            d=D[...,fs.index(feature)]; extras.append(d*np.abs(d))
+        if kind=='stage' and feature in fs:
+            d=D[...,fs.index(feature)]; extras.append(d*np.asarray(stage>=4))
+    return np.concatenate([D,*[x[...,None] for x in extras]],axis=-1) if extras else D
+
+@lru_cache(maxsize=2048)
+def training_matrix(tr,name):
+    return np.concatenate([matchup(team_matrix(tr,s,name),*competitive[s],name) for s in tr])
+
+def fit_ridge(X,C):
+    # Winner-oriented rows are algebraically equivalent to canonical binary
+    # labels with no intercept. Each competitive game enters exactly once.
+    def objective(w):
+        v=X@w; q=expit(-v)
+        return np.logaddexp(0,-v).sum()+.5*(w@w)/C, -X.T@q+w/C
+    w=np.zeros(X.shape[1]); polished=False
+    # Strictly convex ridge, damped Newton with analytic gradient/Hessian.
+    for _ in range(100):
+        val,grad=objective(w); err=np.max(np.abs(grad))
+        if err<1e-7: break
+        q=expit(-X@w); h=(X.T*(q*(1-q)))@X+np.eye(len(w))/C
+        step=np.linalg.solve(h,grad); t=1.
+        while t>1e-10 and objective(w-t*step)[0]>val-1e-4*t*(grad@step)+1e-12: t*=.5
+        if t<=1e-10: break
+        w-=t*step
+    if np.max(np.abs(objective(w)[1]))>=1e-7:
+        polished=True
+        res=minimize(objective,w,jac=True,method='L-BFGS-B',options={'gtol':1e-9,'ftol':1e-15,'maxiter':3000})
+        w=res.x
+        for _ in range(20):
+            grad=objective(w)[1]
+            if np.max(np.abs(grad))<1e-7: break
+            q=expit(-X@w); h=(X.T*(q*(1-q)))@X+np.eye(len(w))/C
+            step=np.linalg.solve(h,grad)
+            if objective(w-step)[0]>objective(w)[0]+1e-10: break
+            w-=step
+    err=float(np.max(np.abs(objective(w)[1])))
+    assert np.isfinite(w).all() and err<1e-5,(C,err)
+    fit_audit['fits']+=1; fit_audit['newton_polished']+=int(polished)
+    fit_audit['max_gradient']=max(fit_audit['max_gradient'],err)
+    return w
+
+@lru_cache(maxsize=20000)
+def fitted(tr,name,C):
+    return fit_ridge(training_matrix(tr,name),C)
+
+@lru_cache(maxsize=50000)
+def inner_loss(tr,te,name,C,mode):
+    assert not set(tr)&set(te) and (mode!='forward' or max(tr)<min(te))
+    w=fitted(tr,name,C)
+    return tuple(float(np.logaddexp(0,-matchup(team_matrix(tr,s,name),*competitive[s],name)@w).mean()) for s in te)
+
+def matrices(tr,s,name,C):
+    A=team_matrix(tr,s,name); w=fitted(tr,name,C); n=len(A)
+    a,b=np.indices((n,n))
+    return np.stack([expit(matchup(A,a,b,np.full((n,n),r),name)@w) for r in range(7)])
+
+def direct_matrices(tr,s,mode,kind,learned):
+    slope=pair.slope(kind,s,pair_scope(tr,s,mode),mode) if learned else STRENGTH[kind][2]
+    v=vectors[s][kind]; P=expit(slope*(v[:,None]-v[None,:]))
+    return np.broadcast_to(P,(7,*P.shape))
+
+# Generalize Phase 6 tree propagation to allow round-dependent matchup matrices.
+# Every possible pairing at a slot is integrated over; realized opponents never
+# enter this computation. Games are conditionally independent given team inputs.
+def propagate(g,mat):
+    assert mat.shape==(7,len(g.teams),len(g.teams))
+    assert np.isfinite(mat).all() and np.min(mat)>=0 and np.max(mat)<=1
+    np.testing.assert_allclose(mat+mat.transpose(0,2,1),1,atol=1e-12,rtol=0)
+    wins={t:np.ones(1) for t in g.teams}; P=np.zeros((len(g.teams),7)); P[:,0]=1
+    for node in g.nodes:
+        a,b=g.leaves[node.a],g.leaves[node.b]; l,r=wins[node.a],wins[node.b]
+        p=mat[node.stage][np.ix_(a,b)]
+        wins[node.slot]=np.r_[l*(p@r),r*((1-p).T@l)]
+        P[g.leaves[node.slot],node.stage]=wins[node.slot]
+        assert abs(wins[node.slot].sum()-1)<1e-10
+    assert np.max(abs(P.sum(0)-totals))<1e-9 and np.max(P[:,1:]-P[:,:-1])<1e-10
+    return P
+
+def simulate(g,mat,draws,seed):
+    rng=np.random.default_rng(seed); wins={t:np.full(draws,i,dtype=np.int32) for t,i in g.index.items()}
+    counts=np.zeros((len(g.teams),7),int); counts[:,0]=draws
+    for node in g.nodes:
+        a,b=wins[node.a],wins[node.b]; win=rng.random(draws)<mat[node.stage,a,b]
+        winners=np.where(win,a,b); wins[node.slot]=winners
+        if node.stage>0:
+            counts[:,node.stage]+=np.bincount(winners,minlength=len(g.teams))
+        if node.stage==0:
+            losers=np.where(win,b,a); counts[:,0]-=np.bincount(losers,minlength=len(g.teams))
+    assert np.array_equal(counts.sum(0),totals*draws) and (counts[:,1:]<=counts[:,:-1]).all()
+    return counts/draws
+
+def score(s,P,mat):
+    a,b,r=competitive[s]; p=mat[r,a,b]; q=np.clip(p,1e-15,1-1e-15)
+    t=Y[by_season[s]]; pc=np.clip(P,1e-15,1-1e-15)
+    loss=-(t*np.log(pc)+(1-t)*np.log1p(-pc)); br=(P-t)**2
+    j=np.flatnonzero(t[:,-1]).item(); tie=np.isclose(P[:,-1],P[j,-1],rtol=1e-10,atol=1e-14)
+    lo=int(((P[:,-1]>P[j,-1])&~tie).sum())+1; nt=int(tie.sum())
+    result=dict(season=s,n_games=len(p),game_loss=float(-np.log(q).mean()),game_brier=float(((1-p)**2).mean()),
+        game_accuracy=float((p>.5).mean()+.5*(p==.5).mean()),round_loss=float(loss[:,1:].mean()),round_brier=float(br[:,1:].mean()),
+        champ_loss=float(-np.log(max(P[j,-1],1e-300))),champ_brier=float(br[:,-1].sum()),
+        mean_rank=lo+(nt-1)/2,top5=float(np.clip((5-lo+1)/nt,0,1)),max_mass_error=float(np.max(abs(P.sum(0)-totals))))
+    for k,tag in enumerate(stages): result[tag+'_brier']=float(br[:,k].mean()); result[tag+'_loss']=float(loss[:,k].mean())
+    return result
+
+# Verify generalized exact propagation against original code on every development field.
+for s in years:
+    tr=tuple(v for v in years if v!=s); g=graphs[s][0]
+    for kind in ('seed','em','strict'):
+        mat=direct_matrices(tr,s,'loso',kind,False)
+        np.testing.assert_allclose(propagate(g,mat),pair.probabilities(kind,s,STRENGTH[kind][2])[list(stages)].to_numpy(float),atol=1e-12,rtol=0)
+print('Generalized propagation verified against 48 Phase 6 fixed models.')
+```
+
+## 5. Nested evaluations and simulation checks
+
+```{python}
+# First reproduce the Phase 11 learned-efficiency baseline using the same scopes.
+replay=[]
+for mode in ('loso','forward'):
+    for tr,te in splits(years,mode):
+        s=te[0]; mat=direct_matrices(tr,s,mode,'em',True); P=propagate(graphs[s][0],mat)
+        np.testing.assert_allclose(P,pair.features('em',s,tr,mode)[list(stages)].to_numpy(float),atol=1e-12,rtol=0)
+        replay.append(dict(score(s,P,mat),mode=mode))
+replay=pd.DataFrame(replay)
+expected={'loso':(.234897,2.350941),'forward':(.234856,2.525400)}
+for mode,v in expected.items():
+    np.testing.assert_allclose(replay.loc[replay['mode'].eq(mode),['round_loss','champ_loss']].mean(),v,atol=5.1e-7,rtol=0)
+np.testing.assert_allclose(replay.loc[replay['mode'].eq('loso'),[k+'_brier' for k in stages]].mean(),m11['round_replay_brier'],atol=1e-12,rtol=0)
+print('Phase 11 direct advancement and championship replay passed.')
+rows=[]; choices=[]; forecast=[]; games_oof=[]; sims=[]; coef=[]; start=time.monotonic()
+for window,(ys,warmup) in windows.items():
+    for mode in ('loso','forward'):
+        for tr,te in splits(ys,mode,warmup=warmup):
+            s=te[0]; g=graphs[s][0]; inner=splits(tr,mode,inner=True)
+            assert not set(tr)&set(te) and (mode!='forward' or max(tr)<s)
+            assert all(set(a+b)<=set(tr) and not set(a)&set(b) for a,b in inner)
+            if mode=='forward': assert all(max(a)<min(b) for a,b in inner)
+            def record(model,mat,**meta):
+                P=propagate(g,mat); rows.append(dict(score(s,P,mat),window=window,mode=mode,model=model,**meta))
+                frame=data.iloc[by_season[s]][keys].copy()
+                for k,tag in enumerate(stages): frame[tag]=P[:,k]
+                forecast.append(frame.assign(window=window,mode=mode,model=model))
+                a,b,r=competitive[s]; p=mat[r,a,b]; left=np.minimum(a,b); right=np.maximum(a,b)
+                canonical=mat[r,left,right]; assert np.max(abs(np.where(a<b,canonical,1-canonical)-p))<1e-12
+                seed=data.iloc[by_season[s]].tournament_seed.to_numpy()
+                games_oof.append(pd.DataFrame(dict(window=window,mode=mode,model=model,season=s,stage=r,
+                    probability=canonical,target=(a<b).astype(int),favorite_probability=np.maximum(canonical,1-canonical),
+                    favorite_won=np.where(canonical>.5,a<b,np.where(canonical<.5,a>b,.5)),
+                    seed_gap=np.abs(seed[a]-seed[b]),underdog_won=np.where(seed[a]==seed[b],np.nan,seed[a]>seed[b]))))
+                # Monte Carlo is a numerical verification and joint-bracket sampler,
+                # not a substitute for exact probabilities or a second tuned model.
+                if window=='full' and model in inventory['simulation_models']:
+                    seed_sim=int.from_bytes(hashlib.sha256(f'{window}/{mode}/{s}/{model}'.encode()).digest()[:8],'little')
+                    Q=simulate(g,mat,SIM_DRAWS,seed_sim); diff=abs(P-Q)
+                    # Union-bound Hoeffding diagnostic for all entrant-stage cells.
+                    bound=np.sqrt(np.log(2*P.size/1e-6)/(2*SIM_DRAWS))
+                    assert diff.max()<=bound,(model,s,diff.max(),bound)
+                    sims.append(dict(window=window,mode=mode,season=s,model=model,draws=SIM_DRAWS,seed=seed_sim,
+                        max_error=float(diff.max()),champ_max_error=float(diff[:,-1].max()),rmse=float(np.sqrt(np.mean(diff**2))),bound=bound))
+            for kind,learned in [('seed',False),('em',False),('em',True),('strict',True)]:
+                name=f'direct/{kind}/{"learned" if learned else "fixed"}'
+                record(name,direct_matrices(tr,s,mode,kind,learned),pool=kind,C=np.nan,rule='fixed')
+            candidates=[]
+            for name in specs:
+                group=[]
+                for C in C_grid:
+                    losses=[v for a,b in inner for v in inner_loss(a,b,name,C,mode)]
+                    group.append(dict(pool=name,C=C,inner_loss=float(np.mean(losses))))
+                candidates.extend(group)
+                best=min(group,key=lambda v:(v['inner_loss'],v['C']))
+                conservative=min((v for v in group if v['inner_loss']<=best['inner_loss']+.005+1e-12),key=lambda v:(v['C'],v['inner_loss']))
+                for rule,sel in [('fixed_C_0.3',next(v for v in group if v['C']==.3)),('minimum',best),('within_0.005',conservative)]:
+                    label=f'{name}/{rule}'; record(label,matrices(tr,s,name,sel['C']),pool=name,C=sel['C'],rule=rule)
+                    choices.append(dict(sel,window=window,mode=mode,season=s,model=label))
+                    fs,kind=specs[name]; terms=list(fs)+[f'{f}*abs_gap' if kind=='nonlinear' else f'{f}*late' for f in ('adj_em','log_seed') if kind!='linear' and f in fs]
+                    for term,w in zip(terms,fitted(tr,name,sel['C']),strict=True): coef.append(dict(window=window,mode=mode,season=s,model=label,term=term,coefficient=float(w)))
+            for lane,allowed in [('academic',set(specs)),('local_strength',set(local_names))]:
+                sel=min((v for v in candidates if v['pool'] in allowed),key=lambda v:(v['inner_loss'],len(specs[v['pool']][0]),v['C'],v['pool']))
+                name=sel['pool']; label=f'SELECT/{lane}/minimum'
+                record(label,matrices(tr,s,name,sel['C']),pool=name,C=sel['C'],rule='minimum')
+                choices.append(dict(sel,window=window,mode=mode,season=s,model=label))
+            print(window,mode,s,'complete',round(time.monotonic()-start,1),flush=True)
+        inner_loss.cache_clear(); fitted.cache_clear(); team_matrix.cache_clear(); transform.cache_clear(); training_matrix.cache_clear()
+scores=pd.DataFrame(rows); selections=pd.DataFrame(choices); forecasts=pd.concat(forecast,ignore_index=True); games=pd.concat(games_oof,ignore_index=True); sim=pd.DataFrame(sims); coefficients=pd.DataFrame(coef)
+assert len(scores)==39*(4+3*len(specs)+2)==1404 and not scores.duplicated(['window','mode','season','model']).any()
+assert scores.max_mass_error.max()<1e-9
+assert len(sim)==24*3
+assert len(forecasts)==sum(len(by_season[r.season]) for r in scores.itertuples())
+assert len(games)==scores.n_games.sum()
+for frame,name in [(scores,'season_scores'),(selections,'nested_choices'),(forecasts,'oof_advancement_probabilities'),(games,'oof_game_probabilities'),(sim,'simulation_checks'),(coefficients,'fold_coefficients')]: frame.to_csv(out/(name+'.csv'),index=False)
+print('Completed',len(scores),'outer evaluations;',len(games),'competitive game forecasts;',len(sim),'simulation checks.')
+```
+
+## 6. Results, calibration and manifest
+
+```{python}
+# Aggregate season equally for every primary metric. Game-weighted scores are
+# additionally reported for comparability with the Phase 6 game leaderboard.
+metrics=['game_loss','game_brier','game_accuracy','round_loss','round_brier','champ_loss','champ_brier','mean_rank','top5','max_mass_error']
+leader=scores.groupby(['window','mode','model'],as_index=False).agg(seasons=('season','size'),**{k:(k,'mean') for k in metrics},n_games=('n_games','sum'))
+leader.to_csv(out/'leaderboard.csv',index=False)
+# Fixed probability bins and favorite calibration; game outcomes are conditional
+# on the historical matchup, not on predicting that matchup in advance.
+games['bin']=pd.cut(games.favorite_probability,[.5,.55,.60,.70,.80,.90,1.],include_lowest=True)
+cal=games.groupby(['window','mode','model','bin'],observed=True,as_index=False).agg(games=('target','size'),predicted=('favorite_probability','mean'),observed=('favorite_won','mean'))
+cal.to_csv(out/'favorite_calibration.csv',index=False)
+q=np.clip(games.probability.to_numpy(),1e-15,1-1e-15); ygame=games.target.to_numpy()
+games['log_loss']=-(ygame*np.log(q)+(1-ygame)*np.log1p(-q)); games['brier']=(q-ygame)**2
+stage_scores=games.groupby(['window','mode','model','stage'],as_index=False).agg(games=('target','size'),log_loss=('log_loss','mean'),brier=('brier','mean'))
+stage_scores.to_csv(out/'game_stage_scores.csv',index=False)
+weighted=games.groupby(['window','mode','model'],as_index=False).agg(games=('target','size'),log_loss=('log_loss','mean'),brier=('brier','mean'))
+weighted.to_csv(out/'game_weighted_leaderboard.csv',index=False)
+# Paired season bootstrap: descriptive uncertainty on already examined years.
+rng=np.random.default_rng(56012); diffs=[]
+for (window,mode),d in scores.groupby(['window','mode']):
+    ref=d[d.model.eq('direct/em/learned')].set_index('season')
+    for model,z in d.groupby('model'):
+        z=z.set_index('season').loc[ref.index]
+        for metric in ('game_loss','round_loss','champ_loss'):
+            delta=z[metric].to_numpy()-ref[metric].to_numpy(); n=len(delta)
+            bs=delta[rng.integers(0,n,size=(5000,n))].mean(1); lo,hi=np.quantile(bs,[.025,.975])
+            diffs.append(dict(window=window,mode=mode,model=model,metric=metric,delta=delta.mean(),low=lo,high=hi,seasons_improved=int((delta<0).sum())))
+paired=pd.DataFrame(diffs); paired.to_csv(out/'paired_intervals.csv',index=False)
+cs=coefficients.groupby(['window','mode','model','term'],as_index=False).agg(mean=('coefficient','mean'),sd=('coefficient','std'),positive=('coefficient',lambda x:(x>0).mean()),folds=('coefficient','size'))
+cs.to_csv(out/'coefficient_stability.csv',index=False)
+cols=['model','seasons','game_loss','game_brier','game_accuracy','round_loss','round_brier','champ_loss','champ_brier','mean_rank','top5']
+lines=['PHASE 12 — GAME-LEVEL MATCHUPS AND BRACKET SIMULATION (PRIVATE LOCAL REVIEW)',
+    'Development only; actual matchup scoring is conditional on realized historical opponents.',
+    'Exact propagation and Monte Carlo use only announced topology and pre-tournament predictors.',
+    'Nested tuning objective: competitive game log loss; round and championship losses separate.',
+    'No reserved outcomes used. Phase 11 replay passed.']
+for (window,mode),d in leader.groupby(['window','mode']):
+    for metric in ('game_loss','round_loss','champ_loss'):
+        lines.extend(['',f'{window} {mode}: {metric} leaders (exploratory)',d.nsmallest(8,metric)[cols].to_string(index=False,float_format=lambda v:f'{v:.6f}')])
+    refs=d[d.model.str.startswith(('direct/','SELECT/'))]
+    lines.extend(['','Direct and nested selectors:',refs[cols].to_string(index=False,float_format=lambda v:f'{v:.6f}')])
+    top=set(d.nsmallest(3,'game_loss').model)|set(d.nsmallest(3,'round_loss').model)|set(d.nsmallest(3,'champ_loss').model)
+    lines.extend(['','Paired differences vs learned efficiency:',paired[paired.window.eq(window)&paired['mode'].eq(mode)&paired.model.isin(top)].to_string(index=False,float_format=lambda v:f'{v:.6f}')])
+lines.extend(['','Monte Carlo numerical verification:',sim.groupby('model').agg(checks=('season','size'),max_error=('max_error','max'),max_champ_error=('champ_max_error','max'),mean_rmse=('rmse','mean')).to_string(),'', 'Solver audit: '+json.dumps(fit_audit)])
+(out/'local_review_summary.txt').write_text('\n'.join(lines)+'\n')
+manifest=dict(inventory_sha256=hashlib.sha256(inv_path.read_bytes()).hexdigest(),phase6_manifest_sha256=manifest_hash,
+    phase11_manifest_sha256=hashlib.sha256(phase11.read_bytes()).hexdigest(),round_labels_sha256=m11['round_labels_sha256'],
+    specifications=len(specs),outer_scores=len(scores),forecast_rows=len(forecasts),game_forecast_rows=len(games),
+    simulation_checks=len(sim),simulation_draws_per_check=SIM_DRAWS,max_sim_error=float(sim.max_error.max()),
+    max_mass_error=float(scores.max_mass_error.max()),optimization_audit=fit_audit,phase11_replay_passed=True,
+    reserved_outcomes_used=False,python=sys.version,numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__,sklearn=sklearn.__version__)
+(out/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+print('Wrote private aggregate review and run manifest.')
+for metric in ('game_loss','round_loss','champ_loss'):
+    print('Full forward',metric); display(leader[leader.window.eq('full')&leader['mode'].eq('forward')].nsmallest(8,metric)[cols])
+fig,ax=plt.subplots(figsize=(7,4))
+for model in ['direct/em/learned','SELECT/local_strength/minimum','SELECT/academic/minimum']:
+    d=cal[cal.window.eq('full')&cal['mode'].eq('forward')&cal.model.eq(model)]
+    ax.plot(d.predicted,d.observed,'o-',label=model)
+ax.plot([.5,1],[.5,1],'--',color='gray'); ax.set(xlabel='Predicted favorite win probability',ylabel='Observed fraction',title='Forward matchup reliability (descriptive)'); ax.legend(fontsize=8); plt.tight_layout(); plt.show()
+```

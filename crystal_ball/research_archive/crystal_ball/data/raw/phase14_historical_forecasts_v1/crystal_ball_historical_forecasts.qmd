@@ -1,0 +1,453 @@
+---
+title: "NCAA Crystal Ball — Phase 14D: frozen retrospective forecasts"
+format: html
+jupyter: python3
+execute:
+  echo: true
+  warning: false
+  cache: false
+---
+
+This notebook implements the user's separate authorization for forecast-only reconstructed retrospective research (2022–2026). It does not certify historical source timestamps, reopen the original intake, fit or tune a model, or load outcomes. The corrected Phase 14R vintage is mandatory. Primary lanes remain A_primary and L_primary. Two pairs of aliases have identical fitted parameters and must produce identical forecasts. All results are private pending source-use permission.
+
+## 1. Verify the authorized release and frozen parameters
+
+```{python}
+import os
+for key in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:
+    os.environ[key]='1'
+from pathlib import Path
+from collections import Counter
+from dataclasses import dataclass
+import hashlib, json, tempfile, sys
+import numpy as np
+import pandas as pd
+import scipy
+from scipy.special import expit, log_expit, logsumexp
+from IPython.display import display
+
+def require(condition,message):
+    if not condition: raise ValueError(message)
+def sha(path):
+    with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+def read_json(path): return json.loads(path.read_text())
+def check(path,digest):
+    require(path.is_file(),f'Missing: {path}')
+    require(sha(path)==digest,f'Hash mismatch: {path}')
+    return path
+root=next(p for p in [Path.cwd(),*Path.cwd().parents] if (p/'crystal_ball').is_dir())
+raw=root/'crystal_ball/data/raw'
+release=raw/'phase14_remediation_v1'
+frozen=raw/'phase14_corrected_finalists_v1'
+legacy=raw/'phase14_finalists_v1'
+topo=raw/'phase14_retrospective_inputs_v1'
+parent=raw/'phase14_historical_forecasts_v1'
+parent.mkdir(exist_ok=True,parents=True)
+out=parent/'forecast_release'
+require(not out.exists(),'Forecast release already exists; do not overwrite it.')
+# Fixed allowlist: no labels, raw game files or outcomes are opened or hashed.
+PIN={'finalist_protocol.json':'8672348d633cc3026b91e516e33d55b8ba42855596e5c07dc0dc48ff18684d84',
+     'fitted_parameters.json':'e2d6c6d21e99d91ae646e3307957e70bcb593b8fb9506ca0e1e71e798b61574d',
+     'historical_research_contract.json':'ef27b7347956cebd51f443c416f490a66c00c939d0f7a96b419477e72af191c9'}
+release_hash='1da0b7cfa22bd7e2c17b5570cc027c03891469f9c1f1cef41f5fb8acd4d912fa'
+rm=read_json(check(release/'release_verification.json',release_hash))
+require(rm['research_review_ready'] and not rm['historical_source_certified'] and not rm['evaluation_ready'] and not rm['model_operations'],'Unexpected remediation status')
+require(rm['evaluation_type']=='reconstructed_retrospective','Unexpected vintage')
+for name,h in PIN.items():check(frozen/name,h)
+fm=read_json(frozen/'run_manifest.json'); protocol=read_json(frozen/'finalist_protocol.json'); contract=read_json(frozen/'historical_research_contract.json'); bundle=read_json(frozen/'fitted_parameters.json')
+for k,v in {'protocol_sha256':PIN['finalist_protocol.json'],'fitted_parameters_sha256':PIN['fitted_parameters.json'],'historical_research_contract_sha256':PIN['historical_research_contract.json'],'remediation_release_sha256':release_hash,'revalidation_manifest_sha256':'2856027910ee13600e376bc5635dac1a340060fa0d5119f2b8717250cd7c8908','training_entrants':1070,'finalists':10,'standalone_artifacts':9,'artifact_replay_checks':11,'historical_source_certified':False,'evaluation_ready':False,'historical_candidate_table_read':False,'historical_predictions_generated':False,'reserved_outcomes_used':False,'old_fitted_parameters_reused':False}.items():
+    require(fm[k]==v,f'Freeze manifest mismatch: {k}')
+require(fm['artifact_replay_max_error']<2e-8,'Failed artifact replay')
+train=[y for y in range(2005,2022) if y!=2020]; years=list(range(2022,2027)); keys=['season','team_id']
+require(bundle['training_years']==protocol['train_years']==fm['training_seasons']==train,'Training scope mismatch')
+require(bundle['source_vintage']==contract['source_vintage']==protocol['source_vintage']=='phase14_remediation_v1','Source mismatch')
+require(bundle['protocol_sha256']==PIN['finalist_protocol.json'] and bundle['mode']=='forward','Bundle/protocol mismatch')
+require(contract['years']==years and contract['expected_total']==340 and contract['expected_entrants_per_year']==68,'Historical scope mismatch')
+require(not contract['evaluation_ready'] and not contract['historical_source_certified'],'Original gate must remain closed')
+for name in ('finalist_protocol.json','fitted_parameters.json','historical_input_contract.json','run_manifest.json'):
+    p=legacy/name;check(p,rm['inputs_sha256'][str(p.relative_to(root))])
+files={name:check(release/name,rm['artifacts_sha256'][name]) for name in ('historical_predictor_candidates.csv','deterministic_bracket_predictors.csv','independent_validation.json','technical_report.md','verification_manifest.json')}
+for name,h in rm['scripts_sha256'].items():check(root/'crystal_ball/scripts/phase14_remediation_v1'/name,h)
+verification=read_json(files['independent_validation.json']); require(verification['passed'] and verification['verified_normalizer_games']==107018 and verification['static_predictor_schemas_match'] and verification['frozen_inputs_unchanged'],'Independent verification failed')
+require(verification['main_manifest_sha256']==sha(files['verification_manifest.json']),'Verification link mismatch')
+# Topology only from the separately verified announced brackets; never read withheld legacy predictors.
+for name in ('bracket_teams.csv','bracket_slots.csv'):
+    p=topo/name; files[name]=check(p,rm['inputs_sha256'][str(p.relative_to(root))])
+# Verify the exact earlier implementation from which the pure routines below were copied.
+phase6manifest=check(root/'crystal_ball/results/phase6_bracket_v1/verification_manifest.json','369d3301929a97cfe5f8ca7976e2dd6352ecc4a63a048504426e9608de1839b6')
+for entry in read_json(phase6manifest)['artifacts']['scripts_and_tests']:
+    if entry['path'].endswith('/bracket.py'):check(root/'crystal_ball'/entry['path'],entry['sha256'])
+check(root/'crystal_ball/scripts/phase14_historical_v1/phase14b_validate_intake.py','28675242f5aca807640542d5c864ae0ac4b955da9210245443e41844d04f48f8')
+print('Pinned release, frozen model bundle, original hold and announced topology verified.')
+```
+
+## 2. Validate historical predictors and announced bracket schemas
+
+```{python}
+# Strict schema validation. Read only authorized predictor and announced-bracket tables.
+static_fields=['adj_drb_pct', 'adj_em', 'adj_opp_tov_pct', 'adj_orb_pct', 'ap_poll_week6', 'ap_ranked', 'ft_pct', 'game_recent10_change', 'games_played', 'inside_trapezoid', 'log_seed', 'pq_cast', 'pq_depth', 'pq_dispersion', 'pq_retained', 'pq_rotation', 'pre_unranked_top2', 'raw_under10', 'sos_rank', 'tournament_seed', 'wab_z']
+p=pd.read_csv(files['historical_predictor_candidates.csv'],dtype={'team_id':str})
+t=pd.read_csv(files['bracket_teams.csv'],dtype={'team_id':str,'region':str})
+s=pd.read_csv(files['bracket_slots.csv'],dtype={'slot':str,'a':str,'b':str})
+require(set(contract['predictor_columns'])==set(static_fields),'Contract feature mismatch')
+for df,cols in [(p,keys+static_fields),(t,keys+['region','seed']),(s,['season','slot','stage','a','b'])]:
+    require(set(df.columns)==set(cols) and len(df.columns)==len(cols),'Unexpected columns')
+    require(set(df.season)==set(years),'Unexpected season')
+for df in (p,t):
+    require(len(df)==340 and not df.duplicated(keys).any() and df.groupby('season').size().eq(68).all(),'Invalid fields')
+    require(df.team_id.str.fullmatch(r'[1-9][0-9]*').fillna(False).all(),'Invalid canonical IDs')
+require(len(s)==335 and not s.duplicated(['season','slot']).any() and s.notna().all().all(),'Invalid topology rows')
+for col in static_fields: p[col]=pd.to_numeric(p[col],errors='raise')
+require(not np.isinf(p[static_fields].to_numpy(float)).any(),'Infinite predictor')
+nulls={'ft_pct':1,'game_recent10_change':1,'pq_cast':19,'pq_depth':19,'pq_dispersion':19,'pq_retained':26,'pq_rotation':19,'raw_under10':1}
+require(p[static_fields].isna().sum().to_dict()=={c:nulls.get(c,0) for c in static_fields},'Coverage changed')
+require(p.tournament_seed.isin(range(1,17)).all() and np.allclose(p.log_seed,np.log(p.tournament_seed),rtol=0,atol=1e-10),'Invalid seeds')
+for c in ['ap_ranked','pre_unranked_top2','inside_trapezoid']:require(p[c].isin([0,1]).all(),f'Invalid {c}')
+require(p.ap_poll_week6.isin(range(1,27)).all() and p.ap_ranked.eq(p.ap_poll_week6.le(25).astype(int)).all(),'AP coding mismatch')
+require(not (p.pre_unranked_top2.eq(1)&p.tournament_seed.gt(2)).any(),'AP/seed mismatch')
+for c in ['ft_pct','raw_under10','pq_retained']:require(p[c].dropna().between(0,1).all(),f'Invalid fraction {c}')
+# Filter sidecar by season, never use legacy learned features.
+side=pd.read_csv(files['deterministic_bracket_predictors.csv'],usecols=keys+['d_em_region_elite'],dtype={'team_id':str})
+side=side[side.season.isin(years)]
+require(len(side)==340 and not side.duplicated(keys).any() and side.d_em_region_elite.notna().all(),'Invalid sidecar')
+data=p.merge(t,on=keys,validate='one_to_one').merge(side,on=keys,validate='one_to_one')
+require(len(data)==340 and data.seed.eq(data.tournament_seed).all(),'Topology/seed mismatch')
+# Integer ordering matches Phase 6 development order; all vectors share graph order.
+data=data.sort_values(['season','team_id'],key=lambda v:v.astype(int)).reset_index(drop=True)
+print('Historical predictor coverage (missing counts):')
+display(p.groupby('season')[static_fields].agg(lambda a:a.isna().sum()).T)
+```
+
+## 3. Rebuild bracket features using frozen efficiency slope
+
+```{python}
+# Copied pure graph validation from phase14b_validate_intake.py; no legacy intake read.
+def graph(tt, ss):
+    ids=set(tt.team_id); nodes={r.slot:r for r in ss.itertuples(index=False)}
+    require(len(nodes)==len(ss)==67 and not ids.intersection(nodes),'Invalid slot identity/count')
+    require(Counter(ss.stage)=={0:4,1:32,2:16,3:8,4:4,5:2,6:1},'Incorrect slot stage totals')
+    require(tt.region.nunique()==4 and tt.region.notna().all(),'Expected four regions')
+    seed=dict(zip(tt.team_id,tt.seed)); reg=dict(zip(tt.team_id,tt.region))
+    for _,g in tt.groupby('region'):
+        c=Counter(g.seed); require(set(c)==set(range(1,17)) and max(c.values())<=2,'Invalid regional seeds')
+    leaves={t:{t} for t in ids}; used=Counter()
+    for r in ss.sort_values(['stage','slot']).itertuples(index=False):
+        require(r.a in leaves and r.b in leaves and r.a!=r.b,'Missing/cyclic/duplicate feeder: '+r.slot)
+        for k in (r.a,r.b):
+            used[k]+=1
+            if k in nodes: require(nodes[k].stage==r.stage-1,'Wrong feeder stage: '+r.slot)
+            else: require(r.stage in (0,1),'Late direct entrant: '+r.slot)
+        l,h=leaves[r.a],leaves[r.b]; require(not l&h,'Overlapping subtrees: '+r.slot)
+        leaves[r.slot]=l|h
+        if r.stage<=4: require(len({reg[t] for t in l|h})==1,'Cross-region game before semifinal: '+r.slot)
+        if r.stage==0: require(len(l)==len(h)==1 and len({seed[t] for t in l|h})==1,'Play-in seed mismatch')
+        if r.stage==1: require(len({seed[t] for t in l})==len({seed[t] for t in h})==1 and seed[next(iter(l))]+seed[next(iter(h))]==17,'First-round seed pairing mismatch')
+        if r.stage==4: require({seed[t] for t in l|h}==set(range(1,17)),'Regional final missing seeds')
+    final=ss.loc[ss.stage.eq(6),'slot'].item()
+    require(leaves[final]==ids and all(used[x]==1 for x in (ids|set(nodes))-{final}) and used[final]==0,'Invalid final or reused feeder')
+
+# Copied pure Phase 6 Node/Bracket definitions (no module-level source access).
+@dataclass(frozen=True)
+class Node:
+    slot: str
+    stage: int
+    a: str
+    b: str
+
+
+class Bracket:
+    def __init__(self, teams, nodes):
+        self.teams = tuple(teams)
+        assert len(set(self.teams)) == len(self.teams)
+        self.index = {t:i for i,t in enumerate(self.teams)}
+        self.nodes = tuple(sorted(nodes,key=lambda n:(n.stage,n.slot)))
+        self.by_slot = {n.slot:n for n in self.nodes}
+        assert len(self.nodes)==len(self.by_slot)==len(self.teams)-1
+        assert not set(self.by_slot).intersection(self.index)
+        self.parent = {}
+        for n in self.nodes:
+            for key in (n.a,n.b):
+                assert key in self.index or key in self.by_slot,key
+                assert key not in self.parent,key
+                assert key in self.index or self.by_slot[key].stage==n.stage-1, (key,n)
+                self.parent[key]=n.slot
+        roots=set(self.by_slot)-set(self.parent)
+        assert len(roots)==1 and set(self.index)<=set(self.parent)
+        self.root=roots.pop()
+        self.depth=self.by_slot[self.root].stage
+        self.leaves={key:np.array([i]) for key,i in self.index.items()}
+        for n in self.nodes:
+            self.leaves[n.slot]=np.r_[self.leaves[n.a], self.leaves[n.b]]
+        assert sorted(self.leaves[self.root])==list(range(len(self.teams)))
+
+    def route(self,team):
+        while team in self.parent:
+            slot=self.parent[team]
+            n=self.by_slot[slot]
+            yield n,n.b if team==n.a else n.a
+            team=slot
+
+    def matchup(self,a,b):
+        for n,sibling in self.route(a):
+            if self.index[b] in self.leaves[sibling]:
+                return n.slot
+        raise ValueError((a,b))
+
+    def propagate(self,scores,slope,details=True):
+        scores=np.asarray(scores,dtype=float)
+        assert scores.shape==(len(self.teams),) and np.isfinite(scores).all()
+        assert np.isfinite(slope) and slope>=0
+        win={t:np.ones(1) for t in self.teams}
+        support=np.zeros((len(self.teams),self.depth+1))
+        support[:,0]=1.
+        survival=np.full_like(support,np.nan)
+        expected=np.full_like(support,np.nan)
+        elite=np.full_like(support,np.nan)
+        top=np.sort(scores)[-min(10,len(scores))]
+        for n in self.nodes:
+            a,b=self.leaves[n.a],self.leaves[n.b]
+            l,r=win[n.a],win[n.b]
+            pair=expit(slope*(scores[a,None]-scores[b][None,:]))
+            la,rb=pair@r,(1-pair).T@l
+            win[n.slot]=np.r_[l*la,r*rb]
+            idx=self.leaves[n.slot]
+            support[idx,n.stage]=win[n.slot]
+            if details:
+                survival[idx,n.stage]=np.r_[la,rb]
+                expected[idx,n.stage]=np.r_[np.full(len(a),r@scores[b]),np.full(len(b),l@scores[a])]
+                elite[idx,n.stage]=np.r_[np.full(len(a),r@(scores[b]>=top)),np.full(len(b),l@(scores[a]>=top))]
+            assert abs(win[n.slot].sum()-1)<1e-12
+        return support,survival,expected,elite
+
+    def simulation(self,scores,slope,draws=50000,seed=56006):
+        rng=np.random.default_rng(seed)
+        wins={t:np.full(draws,i) for t,i in self.index.items()}
+        for n in self.nodes:
+            a,b=wins[n.a],wins[n.b]
+            wins[n.slot]=np.where(rng.random(draws)<expit(slope*(scores[a]-scores[b])),a,b)
+        return np.bincount(wins[self.root],minlength=len(self.teams))/draws
+
+
+graphs={}; frames={}; dynamics={}; stages=('r64','r32','s16','e8','f4','final','champion'); totals=np.array([64,32,16,8,4,2,1])
+slope=float(bundle['learned_bracket_slope']);require(np.isfinite(slope) and slope>=0 and slope==bundle['game_models']['efficiency']['slope'],'Invalid frozen slope')
+for year in years:
+    f=data[data.season.eq(year)].reset_index(drop=True); tt=t[t.season.eq(year)]; ss=s[s.season.eq(year)]
+    graph(tt,ss)
+    g=Bracket(f.team_id.tolist(),[Node(r.slot,int(r.stage),r.a,r.b) for r in ss.itertuples(index=False)])
+    em=f.adj_em.to_numpy(float); reg=f.region.to_numpy(); cutoff=np.sort(em)[-10]
+    elite=np.array([((reg==reg[i])&(np.arange(len(f))!=i)&(em>=cutoff)).sum() for i in range(len(f))])
+    np.testing.assert_array_equal(elite,f.d_em_region_elite.to_numpy())
+    P,_,opp,_=g.propagate(em,slope)
+    np.testing.assert_allclose(P.sum(0),totals,atol=1e-9,rtol=0)
+    # Same Phase 6 weighted() burden: mean conditional opponent rating across six main rounds.
+    dyn=np.column_stack([opp[:,1:].mean(1),np.log(P[:,-1])])
+    require(np.isfinite(dyn).all(),'Invalid regenerated bracket features')
+    graphs[year]=g;frames[year]=f;dynamics[year]=dyn
+print('Five validated announced graphs; deterministic sidecar independently replayed; learned burden regenerated with frozen slope.')
+```
+
+## 4. Pure prediction and reconciliation
+
+```{python}
+# Exact prediction and reconciliation algorithms from the corrected freeze notebook.
+allowed_dynamic={'x_em_burden','x_em_log_champ'}
+def predict_champ_artifact(artifact,frame,dyn=None):
+    fs=artifact['features']
+    A=np.column_stack([dyn[:,0 if f=='x_em_burden' else 1] if f in allowed_dynamic else frame[f].to_numpy(float) for f in fs])
+    A=np.where(np.isfinite(A),A,np.asarray(artifact['median'])); A=(A-np.asarray(artifact['mean']))/np.asarray(artifact['scale'])
+    if artifact['products']:
+        A=np.column_stack([A,*[(A[:,fs.index(p['u'])]*A[:,fs.index(p['v'])]-p['mean'])/p['scale'] for p in artifact['products']]])
+    pc=artifact['pca']
+    if pc is not None:A=np.column_stack([A[:,pc['protected']],(A[:,pc['block']]-np.asarray(pc['mean']))@np.asarray(pc['components']).T])
+    w=np.asarray(artifact['coefficients']); lp=log_expit(w[0]+A@w[1:]); return np.exp(lp-logsumexp(lp))
+
+def propagate(g,mat):
+    assert mat.shape==(7,len(g.teams),len(g.teams))
+    assert np.isfinite(mat).all() and np.min(mat)>=0 and np.max(mat)<=1
+    np.testing.assert_allclose(mat+mat.transpose(0,2,1),1,atol=1e-12,rtol=0)
+    wins={t:np.ones(1) for t in g.teams}; P=np.zeros((len(g.teams),7)); P[:,0]=1
+    for node in g.nodes:
+        a,b=g.leaves[node.a],g.leaves[node.b]; l,r=wins[node.a],wins[node.b]
+        p=mat[node.stage][np.ix_(a,b)]
+        wins[node.slot]=np.r_[l*(p@r),r*((1-p).T@l)]
+        P[g.leaves[node.slot],node.stage]=wins[node.slot]
+        assert abs(wins[node.slot].sum()-1)<1e-10
+    assert np.max(abs(P.sum(0)-totals))<1e-9 and np.max(P[:,1:]-P[:,:-1])<1e-10
+    return P
+
+def game_temperature(mat,T):
+    # Stable logit temperature, preserving antisymmetry and diagonal .5.
+    if T==1.: return mat
+    p=np.clip(mat,1e-15,1-1e-15)
+    return expit((np.log(p)-np.log1p(-p))/T)
+
+def champ_temperature(p,T):
+    if T==1.:return p
+    lp=np.log(np.maximum(p,1e-300))/T
+    return np.exp(lp-logsumexp(lp))
+# Reweight the joint distribution of complete brackets by the champion.
+# Let b be base title probabilities and q the desired title distribution.
+# dP_new / dP_base = q[champion]/b[champion]. Inside/outside messages give
+# the exact marginal advancement probabilities under that new joint law.
+def inside(g,mat):
+    w={t:np.ones(1) for t in g.teams}
+    for n in g.nodes:
+        a,b=g.leaves[n.a],g.leaves[n.b]; l,r=w[n.a],w[n.b]; p=mat[n.stage][np.ix_(a,b)]
+        w[n.slot]=np.r_[l*(p@r),r*((1-p).T@l)]
+    return w
+
+def reconcile(g,mat,target):
+    w=inside(g,mat); order=g.leaves[g.root]; b=w[g.root]
+    assert np.all(b>0) and np.isfinite(target).all() and np.min(target)>=0 and abs(target.sum()-1)<1e-10
+    h={g.root:target[order]/b}; result=np.zeros((len(g.teams),7)); result[:,0]=1.
+    # Slot-conditional win chances under tilted joint law, NOT independent
+    # transition probabilities and NOT live odds conditioned on all prior games.
+    cond=np.array(mat,copy=True)
+    for n in reversed(g.nodes):
+        a,b=g.leaves[n.a],g.leaves[n.b]; l,r=w[n.a],w[n.b]; p=mat[n.stage][np.ix_(a,b)]
+        hl,hr=np.split(h[n.slot],[len(a)])
+        result[g.leaves[n.slot],n.stage]=w[n.slot]*h[n.slot]
+        h[n.a]=hl*(p@r)+(1-p)@(r*hr)
+        h[n.b]=hr*((1-p).T@l)+p.T@(l*hl)
+        win=p*hl[:,None]; lose=(1-p)*hr[None,:]; den=win+lose
+        q=np.divide(win,den,out=p.copy(),where=den>0)
+        cond[n.stage][np.ix_(a,b)]=q; cond[n.stage][np.ix_(b,a)]=1-q.T
+    np.testing.assert_allclose(result[:,-1],target,atol=1e-12,rtol=1e-10)
+    assert np.min(result)>=-1e-12 and np.max(result)<=1+1e-10
+    assert np.max(result[:,1:]-result[:,:-1])<1e-10
+    return result,cond,w
+
+def tilt(g,mat,target,weight):
+    P=propagate(g,mat)
+    if weight==0:return P,mat
+    q=(1-weight)*P[:,-1]+weight*target
+    R,conditional,_=reconcile(g,mat,q)
+    assert np.max(abs(R.sum(0)-totals))<1e-9
+    return R,conditional
+
+# Exact tilted simulation: sample root champion from q, then recursively
+# sample each opposing subtree winner conditional on the parent winner.
+# This is not simulation from the conditional slot matrix (which would be wrong).
+def sample_tilt(g,mat,target,draws,seed):
+    rng=np.random.default_rng(seed); w=inside(g,mat); cnt=np.zeros((len(g.teams),7),int);cnt[:,0]=draws
+    root=rng.choice(len(g.teams),size=draws,p=target/target.sum())
+    def visit(slot,winner):
+        if slot not in g.by_slot:return
+        node=g.by_slot[slot]; a,b=g.leaves[node.a],g.leaves[node.b]
+        left=np.empty(len(winner),int);right=np.empty(len(winner),int)
+        for k in np.unique(winner):
+            mask=winner==k
+            if k in a:
+                p=w[node.b]*mat[node.stage,k,b]; p=p/p.sum(); left[mask]=k;right[mask]=rng.choice(b,mask.sum(),p=p)
+            else:
+                p=w[node.a]*mat[node.stage,k,a];p=p/p.sum();right[mask]=k;left[mask]=rng.choice(a,mask.sum(),p=p)
+        assert np.isin(left,a).all() and np.isin(right,b).all()
+        if node.stage:cnt[:,node.stage]+=np.bincount(winner,minlength=len(g.teams))
+        else:cnt[:,0]-=np.bincount(np.where(winner==left,right,left),minlength=len(g.teams))
+        visit(node.a,left);visit(node.b,right)
+    visit(g.root,root)
+    assert np.array_equal(cnt.sum(0),totals*draws) and (cnt[:,1:]<=cnt[:,:-1]).all()
+    return cnt/draws
+
+
+def base_matrix(f,base):
+    art=bundle['game_models'][base]
+    if base=='efficiency': v=f.adj_em.to_numpy(float)*art['slope']
+    else:
+        A=f[art['features']].to_numpy(float)
+        A=(np.where(np.isfinite(A),A,art['median'])-np.asarray(art['mean']))/np.asarray(art['scale'])
+        v=A@np.asarray(art['coefficients'])
+    P=expit(v[:,None]-v[None,:]);return np.broadcast_to(P,(7,*P.shape)).copy()
+
+def slot_forecasts(g,mat,target,conditional):
+    # Joint probabilities of a specific pair meeting and each winner under the tilted law.
+    # Integrating the outside message over both winners yields meeting mass.
+    w=inside(g,mat); h={g.root:target[g.leaves[g.root]]/w[g.root]}; rows=[]
+    for n in reversed(g.nodes):
+        a,b=g.leaves[n.a],g.leaves[n.b];l,r=w[n.a],w[n.b];p=mat[n.stage][np.ix_(a,b)];hl,hr=np.split(h[n.slot],[len(a)])
+        meet0=l[:,None]*r[None,:]; wa=meet0*p*hl[:,None]; wb=meet0*(1-p)*hr[None,:]; meet=wa+wb
+        require(abs(meet.sum()-1)<1e-9,'Slot meeting mass error')
+        cond=np.divide(wa,meet,out=p.copy(),where=meet>0)
+        np.testing.assert_allclose(cond,conditional[n.stage][np.ix_(a,b)],atol=1e-10,rtol=1e-10)
+        for i,aa in enumerate(a):
+            for j,bb in enumerate(b):
+                rows.append(dict(slot=n.slot,stage=n.stage,team_a=g.teams[aa],team_b=g.teams[bb],p_meet=float(meet[i,j]),p_a_win_given_meet=float(cond[i,j]),p_b_win_given_meet=float(1-cond[i,j]),p_a_win_and_meet=float(wa[i,j]),p_b_win_and_meet=float(wb[i,j]),base_p_a_win_given_meet=float(p[i,j]),base_p_meet=float(meet0[i,j])))
+        h[n.a]=hl*(p@r)+(1-p)@(r*hr); h[n.b]=hr*((1-p).T@l)+p.T@(l*hl)
+    require(len(rows)==len(g.teams)*(len(g.teams)-1)//2,'Feasible matchup count error')
+    return pd.DataFrame(rows)
+```
+
+## 5. Generate and verify frozen forecasts
+
+```{python}
+# Forecast-only loop. No selection, no refits, no observed outcomes.
+expected_finalists={'A_primary':('macfax','CB14',1.,1.25,.65),'A_full_tilt':('macfax','CB14',1.,1.25,.65),'A_PCA':('macfax','CB12',.75,1.25,.65),'A_PCA_nested':('macfax','CB12',1.,1.25,.65),'A_PCA_full_tilt':('macfax','CB12',1.,1.25,.65),'L_primary':('macfax','CB13',1.,1.25,.65),'L_compact':('macfax','CB05',1.,1.25,.65),'A_reference':('efficiency','CB01',1.,1.1,.65),'R_efficiency':('efficiency',None,0.,1.,1.),'R_macfax':('macfax',None,0.,1.,1.)}
+require(set(bundle['finalists'])==set(protocol['finalists'])==set(expected_finalists),'Finalist mismatch')
+for name,expected in expected_finalists.items():
+    v=bundle['finalists'][name];require(tuple(v[k] for k in ('base','champion','weight','game_temperature','champ_temperature'))==expected,f'Configuration mismatch: {name}')
+require(set(bundle['championship_models'])==set(protocol['standalone_controls'])=={'Seed','B12','CB01','CB05','CB09','CB12','CB13','CB14','CB15'},'Standalone mismatch')
+require(set(bundle['game_models'])=={'macfax','efficiency'},'Game model mismatch')
+adv=[]; standalone=[]; matchups=[]; checks=[]; sims=[]; generated=[]
+for year in years:
+    g,f,dyn=graphs[year],frames[year],dynamics[year]
+    generated.append(f[keys+['d_em_region_elite']].assign(x_em_burden=dyn[:,0],x_em_log_champ=dyn[:,1]))
+    champ={}; cal={}; matrix={b:base_matrix(f,b) for b in bundle['game_models']}; saved={}
+    for name,art in bundle['championship_models'].items():
+        require(set(art['features'])<=set(static_fields)|{'d_em_region_elite'}|allowed_dynamic,'Unapproved artifact predictor')
+        champ[name]=predict_champ_artifact(art,f,dyn);cal[name]=champ_temperature(champ[name],bundle['championship_temperatures'][name])
+        for treatment,q in [('raw',champ[name]),('calibrated',cal[name])]:
+            require(np.isfinite(q).all() and (q>0).all() and abs(q.sum()-1)<1e-10,'Invalid championship probability')
+            standalone.append(f[keys].assign(model=name,treatment=treatment,p_champion=q))
+    for name,config in bundle['finalists'].items():
+        base=config['base']; target_name=config['champion']; weight=config['weight'];mat=game_temperature(matrix[base],config['game_temperature']);P0=propagate(g,mat)
+        target=champ_temperature(champ[target_name],config['champ_temperature']) if target_name else P0[:,-1]
+        q=(1-weight)*P0[:,-1]+weight*target
+        P,cond,_=reconcile(g,mat,q)
+        if not weight:
+            np.testing.assert_allclose(P,P0,atol=1e-12,rtol=1e-10)
+            np.testing.assert_allclose(cond,mat,atol=1e-12,rtol=1e-10)
+        mass=float(abs(P.sum(0)-totals).max());require(mass<1e-9 and np.isfinite(P).all() and np.min(P)>=-1e-12 and np.max(P)<=1+1e-10,'Invalid probabilities')
+        saved[name]=(P,cond)
+        adv.append(pd.concat([f[keys],pd.DataFrame(P,columns=stages)],axis=1).assign(finalist=name))
+        m=slot_forecasts(g,mat,q,cond).assign(season=year,finalist=name);matchups.append(m)
+        checks.append(dict(season=year,finalist=name,max_mass_error=mass,max_title_target_error=float(abs(P[:,-1]-q).max()),max_monotonicity_error=float(max(0,np.max(P[:,1:]-P[:,:-1]))),max_slot_meeting_mass_error=float(abs(m.groupby('slot').p_meet.sum()-1).max())))
+        # 20,000 coherent draws per distinct fitted configuration per season.
+        if name not in ('A_full_tilt','A_PCA_full_tilt'):
+            draws=20000; empirical=sample_tilt(g,mat,q,draws,56014000+year*100+len(sims));delta=float(abs(empirical-P).max())
+            require(delta<.025,f'Simulation discrepancy: {year} {name} {delta}')
+            sims.append(dict(season=year,finalist=name,draws=draws,max_error=delta,champ_error=float(abs(empirical[:,-1]-q).max())))
+    for a,b in [('A_primary','A_full_tilt'),('A_PCA_nested','A_PCA_full_tilt')]:
+        for x,y in zip(saved[a],saved[b]):np.testing.assert_array_equal(x,y)
+    print(year,'forecast generation and coherent sampling passed')
+adv=pd.concat(adv,ignore_index=True);standalone=pd.concat(standalone,ignore_index=True);matchups=pd.concat(matchups,ignore_index=True);checks=pd.DataFrame(checks);sims=pd.DataFrame(sims);generated=pd.concat(generated,ignore_index=True)
+require(len(adv)==3400 and not adv.duplicated(keys+['finalist']).any(),'Advancement row mismatch')
+require(len(standalone)==6120 and not standalone.duplicated(keys+['model','treatment']).any(),'Standalone row mismatch')
+require(len(matchups)==113900 and not matchups.duplicated(['season','finalist','slot','team_a','team_b']).any(),'Matchup row mismatch')
+require(len(checks)==50 and len(sims)==40,'Verification count mismatch')
+```
+
+## 6. Freeze private output files
+
+```{python}
+# Freeze outputs atomically into a new directory. Existing frozen files are never overwritten.
+for name,h in PIN.items():check(frozen/name,h)
+check(release/'release_verification.json',release_hash)
+for name,path in files.items():
+    expected=rm['artifacts_sha256'].get(name) or rm['inputs_sha256'][str(path.relative_to(root))]
+    check(path,expected)
+require(not out.exists(),'Forecast release already exists')
+# Report only counts and numerical checks, not team rankings or outcomes.
+manifest=dict(protocol_version='14D-corrected-retrospective-forecast-v1',authorization='User approved separate corrected 2022–2026 forecast-only retrospective research with stated limitations',evaluation_type='reconstructed_retrospective',historical_source_certified=False,evaluation_ready=False,forecast_generation_complete=True,historical_outcomes_read=False,reserved_outcomes_used=False,model_refitting=False,original_intakes_remain_closed=True,primary_lanes=['A_primary','L_primary'],training_years=train,forecast_years=years,finalists=10,distinct_joint_configs=8,standalone_models=9,standalone_treatments=['raw','calibrated'],advancement_rows=len(adv),standalone_rows=len(standalone),matchup_rows=len(matchups),graph_slots=len(s),simulation_checks=len(sims),simulation_draws=int(sims.draws.sum()),max_sim_error=float(sims.max_error.max()),max_mass_error=float(checks.max_mass_error.max()),max_slot_meeting_mass_error=float(checks.max_slot_meeting_mass_error.max()),max_title_target_error=float(checks.max_title_target_error.max()),max_monotonicity_error=float(checks.max_monotonicity_error.max()),frozen_sha256=PIN,remediation_release_sha256=release_hash,inputs_sha256={name:sha(path) for name,path in files.items()},limitations=protocol['limitations']+['2022–2026 championship outcomes inspected in earlier legacy work; not independent test','corrected historical source timestamps, membership and identity remain uncertified','no tuning or lane switching based on historical results','matchup probabilities conditional on meeting in a named slot, not live probabilities or independent simulator inputs'],python=sys.version,numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__)
+with tempfile.TemporaryDirectory(prefix='.phase14d-',dir=parent) as temp:
+    staging=Path(temp)/'forecast_release';staging.mkdir()
+    for frame,name in [(adv,'advancement_probabilities.csv'),(standalone,'standalone_championship_probabilities.csv'),(matchups,'slot_matchup_probabilities.csv'),(generated,'regenerated_bracket_features.csv'),(checks,'probability_checks.csv'),(sims,'simulation_checks.csv')]:
+        frame.to_csv(staging/name,index=False,float_format='%.17g')
+    summary='PHASE 14D — FROZEN FORECASTS (PRIVATE, NO OUTCOMES)\n'+f'{len(years)} editions; 340 entrants; 10 named finalists / 8 distinct configurations.\n'+f'{len(adv)} advancement, {len(standalone)} standalone, {len(matchups)} feasible slot matchup rows.\n'+f'{len(sims)} simulation checks; {int(sims.draws.sum())} draws.\n'+f'Maximum simulation error {manifest["max_sim_error"]:.8g}; maximum mass error {manifest["max_mass_error"]:.8g}.\nHistorical source remains uncertified. No historical outcomes read. No model refits. Original intakes closed.\n'
+    (staging/'local_review_summary.txt').write_text(summary)
+    manifest['artifacts_sha256']={p.name:sha(p) for p in sorted(staging.iterdir())}
+    (staging/'run_manifest.json').write_text(json.dumps(manifest,sort_keys=True,indent=2,allow_nan=False)+'\n')
+    require(not out.exists(),'Forecast release already exists')
+    staging.rename(out)
+print((out/'local_review_summary.txt').read_text())
+print('Frozen forecast manifest SHA-256:',sha(out/'run_manifest.json'))
+```

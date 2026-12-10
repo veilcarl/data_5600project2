@@ -1,0 +1,440 @@
+---
+title: "NCAA Crystal Ball — Phase 14E: frozen retrospective evaluation"
+format: html
+jupyter: python3
+execute:
+  echo: true
+  warning: false
+  cache: false
+---
+
+Executing this notebook explicitly opens the previously withheld 2022–2026 outcomes **only after** verifying the exact frozen forecast release and establishing an outcome-independent identity map. This is reconstructed retrospective research, not a certified historical or independent prospective test. No model fitting, calibration, feature changes, lane switching or modifications to prior artifacts. All outputs stay private. The primary lanes remain A_primary and L_primary.
+
+
+## 1. Verify frozen forecasts before outcome access
+
+```{python}
+from pathlib import Path
+import hashlib, json, csv, tempfile, sys, re, unicodedata
+from collections import Counter
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+def require(x,msg):
+    if not x: raise ValueError(msg)
+def sha(p):
+    with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+def checked(p,h):
+    require(p.is_file(),f'Missing: {p}')
+    require(sha(p)==h,f'Hash mismatch: {p}')
+    return p
+def js(p):return json.loads(p.read_text())
+root=next(p for p in [Path.cwd(),*Path.cwd().parents] if (p/'crystal_ball').is_dir())
+raw=root/'crystal_ball/data/raw'; parent=raw/'phase14_historical_evaluation_v1'; parent.mkdir(exist_ok=True,parents=True)
+out=parent/'evaluation_release'; require(not out.exists(),'Evaluation release already exists; do not overwrite.')
+fr=raw/'phase14_historical_forecasts_v1/forecast_release'; frozen=raw/'phase14_corrected_finalists_v1'; rem=raw/'phase14_remediation_v1'; topo=raw/'phase14_retrospective_inputs_v1'
+PIN='f21004be9d0a14535c6f01c5f706997808f1af7abaa6ec7178059b4cfa5c5b99'
+m=js(checked(fr/'run_manifest.json',PIN)); years=list(range(2022,2027)); keys=['season','team_id']; stages=['r64','r32','s16','e8','f4','final','champion']; totals=np.array([64,32,16,8,4,2,1]); counts={0:4,1:32,2:16,3:8,4:4,5:2,6:1}
+finalists=['A_primary','A_full_tilt','A_PCA','A_PCA_nested','A_PCA_full_tilt','L_primary','L_compact','A_reference','R_efficiency','R_macfax']; models=['Seed','B12','CB01','CB05','CB09','CB12','CB13','CB14','CB15']
+for k,v in dict(forecast_generation_complete=True,forecast_years=years,finalists=10,distinct_joint_configs=8,standalone_models=9,advancement_rows=3400,standalone_rows=6120,matchup_rows=113900,graph_slots=335,historical_outcomes_read=False,model_refitting=False,reserved_outcomes_used=False,historical_source_certified=False,evaluation_ready=False,original_intakes_remain_closed=True,primary_lanes=['A_primary','L_primary'],evaluation_type='reconstructed_retrospective').items():require(m[k]==v,f'Manifest mismatch: {k}')
+files={n:checked(fr/n,h) for n,h in m['artifacts_sha256'].items()}
+for n,h in m['frozen_sha256'].items():checked(frozen/n,h)
+checked(rem/'release_verification.json',m['remediation_release_sha256']); rm=js(rem/'release_verification.json')
+for n in ('finalist_protocol.json','fitted_parameters.json','historical_input_contract.json','run_manifest.json'):
+    p=raw/'phase14_finalists_v1'/n;checked(p,rm['inputs_sha256'][str(p.relative_to(root))])
+for n,h in m['inputs_sha256'].items():checked((topo if n.startswith('bracket_') else rem)/n,h)
+adv=pd.read_csv(files['advancement_probabilities.csv'],dtype={'team_id':str}); stand=pd.read_csv(files['standalone_championship_probabilities.csv'],dtype={'team_id':str}); match=pd.read_csv(files['slot_matchup_probabilities.csv'],dtype={'slot':str,'team_a':str,'team_b':str})
+t=pd.read_csv(topo/'bracket_teams.csv',dtype={'team_id':str,'region':str}); slots=pd.read_csv(topo/'bracket_slots.csv',dtype={'slot':str,'a':str,'b':str})
+for d,n,cols in [(adv,3400,keys+['finalist']),(stand,6120,keys+['model','treatment']),(match,113900,['season','finalist','slot','team_a','team_b']),(t,340,keys),(slots,335,['season','slot'])]:require(len(d)==n and set(d.season)==set(years) and not d.duplicated(cols).any(),f'Invalid input: {cols}')
+require(set(adv.finalist)==set(match.finalist)==set(finalists) and set(stand.model)==set(models) and set(stand.treatment)=={'raw','calibrated'},'Model inventory mismatch')
+def prob(x):return np.isfinite(x).all() and np.min(x)>=-1e-12 and np.max(x)<=1+1e-12
+require(prob(adv[stages].to_numpy()) and prob(stand.p_champion.to_numpy()) and prob(match[['p_meet','p_a_win_given_meet','p_b_win_given_meet','p_a_win_and_meet','p_b_win_and_meet','base_p_a_win_given_meet','base_p_meet']].to_numpy()),'Invalid forecast probability')
+require(np.max(np.diff(adv[stages].to_numpy(),axis=1))<=1e-10,'Nonmonotonic advancement')
+np.testing.assert_allclose(adv.groupby(['season','finalist'])[stages].sum(),np.tile(totals,(50,1)),rtol=0,atol=1e-9)
+np.testing.assert_allclose(stand.groupby(['season','model','treatment']).p_champion.sum(),1,rtol=0,atol=1e-9)
+np.testing.assert_allclose(match.groupby(['season','finalist','slot']).p_meet.sum(),1,rtol=0,atol=1e-9)
+np.testing.assert_allclose(match.p_a_win_given_meet+match.p_b_win_given_meet,1,rtol=0,atol=1e-10)
+np.testing.assert_allclose(match.p_a_win_and_meet+match.p_b_win_and_meet,match.p_meet,rtol=0,atol=1e-10)
+np.testing.assert_allclose(match.p_a_win_given_meet*match.p_meet,match.p_a_win_and_meet,rtol=0,atol=1e-10)
+np.testing.assert_allclose(match.groupby(['season','finalist','slot']).base_p_meet.sum(),1,rtol=0,atol=1e-9)
+for a,b in [('A_primary','A_full_tilt'),('A_PCA_nested','A_PCA_full_tilt')]:
+    for d,k in [(adv,keys),(match,['season','slot','team_a','team_b'])]:
+        pd.testing.assert_frame_equal(d[d.finalist.eq(a)].drop(columns='finalist').sort_values(k).reset_index(drop=True),d[d.finalist.eq(b)].drop(columns='finalist').sort_values(k).reset_index(drop=True))
+# Establish exact feasible pairs from announced topology, independent of outcomes.
+slot_pairs={}; byyear={}
+for y in years:
+    tt=t[t.season.eq(y)]; ss=slots[slots.season.eq(y)].sort_values(['stage','slot']); ids=set(tt.team_id); leaves={i:{i} for i in ids}; use=Counter(); nodes={}; lookup={}
+    require(len(ids)==68 and Counter(ss.stage)==counts,'Wrong graph size')
+    for r in ss.itertuples(index=False):
+        require(r.a in leaves and r.b in leaves and not leaves[r.a]&leaves[r.b],f'Invalid feeder: {y} {r.slot}')
+        use.update([r.a,r.b]); nodes[r.slot]=r; leaves[r.slot]=leaves[r.a]|leaves[r.b]
+        for a in leaves[r.a]:
+            for b in leaves[r.b]:
+                k=frozenset([a,b]); require(k not in lookup,'Pair repeated'); lookup[k]=(r.slot,r.stage,a,b)
+    final=ss.loc[ss.stage.eq(6),'slot'].item(); require(leaves[final]==ids and all(use[i]==1 for i in (set(leaves)-{final})) and use[final]==0,'Invalid tree')
+    require(len(lookup)==2278,'Wrong feasible pair count'); byyear[y]=(ids,nodes,lookup,final)
+    expected={(v[0],v[1],v[2],v[3]) for v in lookup.values()}
+    for name in finalists:
+        a=adv[adv.season.eq(y)&adv.finalist.eq(name)]; require(set(a.team_id)==ids,'Advancement ID mismatch')
+        z=match[match.season.eq(y)&match.finalist.eq(name)]; require(set(zip(z.slot,z.stage,z.team_a,z.team_b))==expected,'Feasible matchup mismatch')
+    for name in models:
+        for treatment in ('raw','calibrated'):require(set(stand.loc[stand.season.eq(y)&stand.model.eq(name)&stand.treatment.eq(treatment),'team_id'])==ids,'Standalone ID mismatch')
+print('Forecast manifest, every forecast hash, probability invariants, duplicate aliases and complete feasible topology verified. No outcomes opened.')
+```
+
+## 2. Establish identity mapping without using tournament outcomes
+
+```{python}
+# Use the previously authorized local edition. Its file inventory was pinned during Phase 5.
+source=raw/'phase5/kaggle/2026'; derived=raw/'phase5_expansion_v1/kaggle/2026'
+inv=pd.read_csv(checked(derived/'dataset_file_inventory.csv','1b852cf916435ed6f967ec36110cb8b1661e684a593fb4f5831ffa136c595e40'))
+def source_file(n):
+    row=inv[inv.file.eq(n)];require(len(row)==1,f'No pinned source record: {n}');return checked(source/n,row.sha256.item())
+seasons=pd.read_csv(source_file('MSeasons.csv')); seeds=pd.read_csv(source_file('MNCAATourneySeeds.csv')); names=pd.read_csv(source_file('MTeams.csv')); spell=pd.read_csv(source_file('MTeamSpellings.csv'),encoding='latin1')
+# Project only identifiers and names from v3; no outcomes or contaminated predictors used for identity.
+v3=checked(root/'data/processed/champion_checklist_v3.csv','a3552be6ec23fdca798838df04557a001aa78ce9254b8af82c2b623b1206f11a')
+identity=pd.read_csv(v3,usecols=['season','team_id','team','team_slug'],dtype={'team_id':str}); identity=identity[identity.season.isin(years)]
+cross=pd.read_csv(checked(derived/'team_crosswalk.csv','29fc99ec60d56c5e276b3829471fba7b0c2d7d53c6ca0b26fa6ff3fa5cf27d8d'),usecols=['season','macfax_team_id','kaggle_team_id','status'],dtype={'macfax_team_id':str})
+cross=cross[cross.status.eq('matched')&cross.season.lt(2022)]
+def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',str(s).casefold()) if c.isalnum() and not unicodedata.combining(c))
+def region(s):return norm(s).replace('regional','').replace('region','')
+aliases={int(r.TeamID):{norm(r.TeamName)} for r in names.itertuples(index=False)}
+for r in spell.itertuples(index=False):aliases.setdefault(int(r.TeamID),set()).add(norm(r.TeamNameSpelling))
+# Unique region/seed pairs establish direct mappings. The two same-seed play-in entrants need independent identity evidence.
+# Optional manual override file is only for unresolved identities, with source evidence from announced brackets; never use results to resolve IDs.
+override_path=parent/'identity_overrides.csv'; overrides={}
+if override_path.exists():
+    od=pd.read_csv(override_path,dtype={'team_id':str});require(set(od.columns)=={'season','team_id','kaggle_team_id','evidence'},'Override schema mismatch');require(not od.duplicated(keys).any() and od.evidence.fillna('').str.strip().ne('').all(),'Invalid override evidence');overrides={(int(r.season),r.team_id):(int(r.kaggle_team_id),r.evidence) for r in od.itertuples(index=False)}
+map_rows=[]; unresolved=[]; used_overrides=set()
+for y in years:
+    sd=seeds[seeds.Season.eq(y)].copy(); require(len(sd)==68 and sd.TeamID.nunique()==68 and sd.Seed.nunique()==68,'Source seed field incomplete')
+    sy=seasons[seasons.Season.eq(y)];require(len(sy)==1,'Missing season metadata')
+    regs={c:region(sy['Region'+c].item()) for c in 'WXYZ'}
+    sd['region']=sd.Seed.str[0].map(regs);sd['seed']=sd.Seed.str[1:3].astype(int)
+    tt=t[t.season.eq(y)].merge(identity,on=keys,validate='one_to_one');require(len(tt)==68,'Canonical identity missing');tt['region_norm']=tt.region.map(region)
+    require(Counter(zip(tt.region_norm,tt.seed))==Counter(zip(sd.region,sd.seed)),'Source region/seed parity failed')
+    for (reg,se),group in tt.groupby(['region_norm','seed']):
+        cand=sd[sd.region.eq(reg)&sd.seed.eq(se)]; ids=set(cand.TeamID.astype(int)); assigned={}
+        if len(group)==1: assigned[group.team_id.item()]=(int(cand.TeamID.item()),'unique_announced_region_seed')
+        else:
+            require(len(group)==2,'Invalid play-in group')
+            for r in group.itertuples(index=False):
+                k=(y,r.team_id); exact={j for j in ids if {norm(r.team),norm(r.team_slug)}&aliases.get(j,set())}; prior=set(cross.loc[cross.macfax_team_id.eq(r.team_id),'kaggle_team_id'].astype(int))&ids
+                if k in overrides:
+                    j,e=overrides[k];require(j in ids,'Override violates announced seed/region');assigned[r.team_id]=(j,'manual_announced_evidence: '+str(e));used_overrides.add(k)
+                elif len(exact)==1 and (not prior or prior==exact):assigned[r.team_id]=(next(iter(exact)),'exact_name_alias')
+                elif not exact and len(prior)==1:assigned[r.team_id]=(next(iter(prior)),'prior_verified_canonical_identity')
+            if len(assigned)==1:
+                # Complement in an independently verified two-team play-in field.
+                other=set(group.team_id)-set(assigned); remaining=ids-{v[0] for v in assigned.values()};require(len(other)==len(remaining)==1,'Invalid complementary identity');assigned[next(iter(other))]=(next(iter(remaining)),'verified_playin_complement')
+            if len(assigned)!=2 or len({v[0] for v in assigned.values()})!=2:
+                unresolved.append(dict(season=y,region=reg,seed=int(se),canonical=' | '.join(group.team_id+' '+group.team),kaggle=' | '.join(f'{j}: {names.loc[names.TeamID.eq(j),"TeamName"].item()}' for j in sorted(ids))))
+                continue
+        for team,(j,method) in assigned.items():map_rows.append(dict(season=y,team_id=team,kaggle_team_id=j,method=method))
+if unresolved:
+    pd.DataFrame(unresolved).to_csv(parent/'unresolved_identities.csv',index=False)
+    raise ValueError('Identity mapping unresolved. No outcomes opened. Resolve using announced bracket evidence only; see unresolved_identities.csv. Optional identity_overrides.csv: season,team_id,kaggle_team_id,evidence.')
+require(used_overrides==set(overrides),'Unused identity overrides')
+map_df=pd.DataFrame(map_rows);require(len(map_df)==340 and not map_df.duplicated(keys).any() and not map_df.duplicated(['season','kaggle_team_id']).any(),'Identity mapping not bijective')
+print('Outcome-independent identity mapping complete:',map_df.method.value_counts().to_dict())
+```
+
+## 3. Open pinned outcome sources, reconcile coverage and validate the realized tournament tree
+
+The 2026 pinned edition has no tournament results. This revision includes a separate 67-game supplement from the official NCAA completed bracket, cross-checked with Basketball Quant and Sporting News. It verifies exact identities and announced paths before writing the supplement and never changes the pinned original outcomes. All existing checks remain active.
+
+```{python}
+# OUTCOME FIREWALL: only now, after verifying forecasts and mapping. No parameter or predictor changes below.
+# Hash the same outcome edition pinned during Phase 6; read only the authorized five seasons.
+result_file=checked(source_file('MNCAATourneyCompactResults.csv'),'5260a076b4e0937aa0420fd5eb72789b9931c662ed071c5060407458d8de8a05')
+mapdict={(r.season,r.kaggle_team_id):r.team_id for r in map_df.itertuples(index=False)}
+def realize(result_rows,byyear,mapdict):
+    observed={y:{} for y in years}
+    for r in result_rows:
+        y=int(r['Season']); require(y in years,'Outcome season outside scope')
+        w,l=[mapdict[(y,int(r[k]))] for k in ('WTeamID','LTeamID')];require(int(r['WScore'])>int(r['LScore'])>=0,'Noncompetitive or invalid result')
+        slot,stage,a,b=byyear[y][2][frozenset([w,l])];require(slot not in observed[y],f'Duplicate actual slot: {y} {slot}')
+        observed[y][slot]=(w,l)
+    games=[]; labels=[]
+    for y in years:
+        ids,nodes,lookup,final=byyear[y];require(set(observed[y])==set(nodes),f'Incomplete competitive tournament results: {y}; stop, do not impute outcomes')
+        winners={i:i for i in ids}; truth={i:np.array([1,0,0,0,0,0,0],dtype=int) for i in ids}
+        for n in sorted(nodes.values(),key=lambda n:(n.stage,n.slot)):
+            w,l=observed[y][n.slot];a,b=winners[n.a],winners[n.b];require({w,l}=={a,b},f'Impossible realized bracket: {y} {n.slot}')
+            winners[n.slot]=w;truth[w][n.stage]=1
+            if n.stage==0:truth[l][0]=0
+            games.append(dict(season=y,slot=n.slot,stage=n.stage,team_a=a,team_b=b,winner=w,loser=l,y_a=int(w==a)))
+        Y=np.array(list(truth.values()));require(np.array_equal(Y.sum(0),totals) and (np.diff(Y,axis=1)<=0).all(),'Invalid round truth')
+        labels.extend(dict(season=y,team_id=i,**dict(zip(stages,arr))) for i,arr in truth.items())
+    return pd.DataFrame(games),pd.DataFrame(labels)
+OUTCOME_FIELDS=['Season','WTeamID','LTeamID','WScore','LScore']
+def load_results(path):
+    with path.open(encoding='utf-8-sig',newline='') as f:
+        reader=csv.DictReader(f);require(set(OUTCOME_FIELDS)<=set(reader.fieldnames or []),'Unexpected outcome schema: '+str(path))
+        return [{k:int(r[k]) for k in OUTCOME_FIELDS} for r in reader if int(r['Season']) in years]
+
+def slot_key(r):
+    y=int(r['Season']);require(y in years,'Outcome outside approved seasons')
+    w,l=[mapdict[(y,int(r[k]))] for k in ('WTeamID','LTeamID')]
+    require(w!=l and int(r['WScore'])>int(r['LScore'])>=0,'Invalid competitive game')
+    pair=frozenset([w,l]);require(pair in byyear[y][2],f'Outcome pair outside announced bracket: {y}')
+    return y,byyear[y][2][pair][0]
+
+def combine_sources(compact,detailed=None,supplement=None):
+    ledger={};used={}
+    for name,rows in [('compact',compact),('detailed',detailed or []),('verified_supplement',supplement or [])]:
+        seen=set()
+        for row in rows:
+            r={k:int(row[k]) for k in OUTCOME_FIELDS};k=slot_key(r)
+            require(k not in seen,f'Duplicate game slot in {name}: {k}');seen.add(k)
+            if k in ledger:
+                require(name!='verified_supplement',f'Supplement must contain missing slots only: {k}')
+                require(ledger[k]==r,f'Outcome source conflict in {k}: stop and adjudicate independently')
+            else:ledger[k]=r;used[k]=name
+    return ledger,used
+
+def coverage_report(ledger):
+    missing=[];summary=[]
+    for y in years:
+        ids,nodes,lookup,final=byyear[y];winners={i:i for i in ids}
+        for n in sorted(nodes.values(),key=lambda n:(n.stage,n.slot)):
+            k=(y,n.slot);a,b=winners.get(n.a),winners.get(n.b)
+            if k not in ledger:
+                missing.append(dict(season=y,slot=n.slot,stage=n.stage,feeder_a=n.a,feeder_b=n.b,known_team_a=a or '',known_team_b=b or ''))
+            else:
+                r=ledger[k];w,l=[mapdict[(y,r[i])] for i in ('WTeamID','LTeamID')]
+                if a is not None and b is not None:require({w,l}=={a,b},f'Observed results conflict with announced path: {k}')
+                winners[n.slot]=w
+        summary.append(dict(season=y,expected=len(nodes),available=sum(k[0]==y for k in ledger),missing=sum(r['season']==y for r in missing)))
+    return pd.DataFrame(summary),pd.DataFrame(missing,columns=['season','slot','stage','feeder_a','feeder_b','known_team_a','known_team_b'])
+
+compact=load_results(result_file);detailed=[];outcome_sources={'compact':sha(result_file)}
+if inv.file.eq('MNCAATourneyDetailedResults.csv').any():
+    detailed_file=source_file('MNCAATourneyDetailedResults.csv')
+    detailed=load_results(detailed_file);outcome_sources['detailed']=sha(detailed_file)
+ledger,used=combine_sources(compact,detailed)
+coverage,missing=coverage_report(ledger)
+print('Pinned outcome coverage before supplemental records:');print(coverage.to_string(index=False))
+# Only supplemental outcomes independently verified from an authorized source are admissible.
+# Supplement is explicitly separate from the pinned Kaggle edition, never inferred from v3 labels or predictions.
+supp_path=parent/'verified_outcome_supplement.csv';supp_manifest=parent/'verified_outcome_supplement.json'
+# Official NCAA 2026 results, corroborated against Basketball Quant's complete bracket.
+# No predictions or legacy advancement labels were used to construct these scores.
+# Explicit slot names are validated against the already-pinned announced topology.
+NCAA_2026='https://www.ncaa.com/march-madness-live/bracket'
+BQ_2026='https://basketballquant.com/tourney/2026'
+SN_2026='https://www.sportingnews.com/us/ncaa-basketball/news/march-madness-2026-schedule-tv-coverage-streams-ncaa/a17daaf5b0e5effefecfa7ea'
+NCAA_FINAL='https://www.ncaa.com/march-madness-live/scores/2026/04/06'
+verified_2026="""X16,prairie-view-am,67,lehigh,55
+Y11,miami-oh,89,smu,79
+Y16,howard,86,umbc,83
+Z11,texas,68,nc-state,66
+R1W1,duke,71,siena,65
+R1W2,connecticut,82,furman,71
+R1W3,michigan-st,92,north-dakota-st,67
+R1W4,kansas,68,cal-baptist,60
+R1W5,st-johns,79,northern-iowa,53
+R1W6,louisville,83,south-florida,79
+R1W7,ucla,75,ucf,71
+R1W8,tcu,66,ohio-st,64
+R1X1,florida,114,prairie-view-am,55
+R1X2,houston,78,idaho,47
+R1X3,illinois,105,penn,70
+R1X4,nebraska,76,troy,47
+R1X5,vanderbilt,78,mcneese,68
+R1X6,vcu,82,north-carolina,78
+R1X7,texas-am,63,saint-marys,50
+R1X8,iowa,67,clemson,61
+R1Y1,michigan,101,howard,80
+R1Y2,iowa-st,108,tennessee-st,74
+R1Y3,virginia,82,wright-st,73
+R1Y4,alabama,90,hofstra,70
+R1Y5,texas-tech,91,akron,71
+R1Y6,tennessee,78,miami-oh,56
+R1Y7,kentucky,89,santa-clara,84
+R1Y8,saint-louis,102,georgia,77
+R1Z1,arizona,92,liu,58
+R1Z2,purdue,104,queens,71
+R1Z3,gonzaga,73,kennesaw-st,64
+R1Z4,arkansas,97,hawaii,78
+R1Z5,high-point,83,wisconsin,82
+R1Z6,texas,79,byu,71
+R1Z7,miami-fl,80,missouri,66
+R1Z8,utah-st,86,villanova,76
+R2W1,duke,81,tcu,58
+R2W2,connecticut,73,ucla,57
+R2W3,michigan-st,77,louisville,69
+R2W4,st-johns,67,kansas,65
+R2X1,iowa,73,florida,72
+R2X2,houston,88,texas-am,57
+R2X3,illinois,76,vcu,55
+R2X4,nebraska,74,vanderbilt,72
+R2Y1,michigan,95,saint-louis,72
+R2Y2,iowa-st,82,kentucky,63
+R2Y3,tennessee,79,virginia,72
+R2Y4,alabama,90,texas-tech,65
+R2Z1,arizona,78,utah-st,66
+R2Z2,purdue,79,miami-fl,69
+R2Z3,texas,74,gonzaga,68
+R2Z4,arkansas,94,high-point,88
+R3W1,duke,80,st-johns,75
+R3W2,connecticut,67,michigan-st,63
+R3X1,iowa,77,nebraska,71
+R3X2,illinois,65,houston,55
+R3Y1,michigan,90,alabama,77
+R3Y2,tennessee,76,iowa-st,62
+R3Z1,arizona,109,arkansas,88
+R3Z2,purdue,79,texas,77
+R4W1,connecticut,73,duke,72
+R4X1,illinois,71,iowa,59
+R4Y1,michigan,95,tennessee,62
+R4Z1,arizona,79,purdue,64
+R5WX,connecticut,71,illinois,62
+R5YZ,michigan,91,arizona,73
+R6CH,michigan,69,connecticut,63"""
+
+def build_2026_supplement():
+    # Read the already-verified identity mapping only; no fuzzy name matching.
+    id26=identity[identity.season.eq(2026)].merge(map_df[map_df.season.eq(2026)],on=keys,validate='one_to_one')
+    require(len(id26)==68 and id26.team_slug.nunique()==68,'2026 identity mapping not unique')
+    slug_to_id=dict(zip(id26.team_slug,id26.kaggle_team_id.astype(int)))
+    expected={(2026,k) for k in byyear[2026][1]}; rows=[]; actual=set(); teams=set()
+    for line in verified_2026.strip().splitlines():
+        slot,w,ws,l,ls=line.split(',');require(w in slug_to_id and l in slug_to_id,'Unmapped source slug: '+line)
+        teams.update((w,l)); r=dict(Season=2026,WTeamID=slug_to_id[w],LTeamID=slug_to_id[l],WScore=int(ws),LScore=int(ls),source_ref=NCAA_2026+' | '+BQ_2026+' | '+(NCAA_FINAL if slot=='R6CH' else SN_2026))
+        k=slot_key(r);require(k==(2026,slot) and k not in actual,'2026 source slot mismatch: '+line);actual.add(k);rows.append(r)
+    require(len(rows)==67 and actual==expected and teams==set(slug_to_id),'Incomplete 2026 supplement')
+    # If a pinned source ever contains 2026 games, refuse any overlap instead of replacing it.
+    require(actual<=set(zip(missing.season,missing.slot)),'2026 supplement is not exclusively missing slots')
+    # Prove complete paths and stage totals before writing anything, using the verified source rows.
+    tmp_ledger,_=combine_sources(compact,detailed,rows)
+    test_games,test_truth=realize(list(tmp_ledger.values()),byyear,mapdict)
+    require(len(test_games)==335 and len(test_truth)==340,'Complete outcome reconstruction failed')
+    import io
+    buf=io.StringIO(newline=''); writer=csv.DictWriter(buf,fieldnames=OUTCOME_FIELDS+['source_ref'],lineterminator='\n');writer.writeheader();writer.writerows(rows)
+    payload=buf.getvalue().encode('utf-8'); supplement_hash=hashlib.sha256(payload).hexdigest()
+    provenance=dict(forecast_manifest_sha256=PIN,outcome_source_sha256=sha(result_file),supplement_sha256=supplement_hash,independently_verified=True,not_inferred_from_predictions_or_labels=True,season=2026,rows=67,source_urls=[NCAA_2026,BQ_2026,SN_2026,NCAA_FINAL],source_review='Official NCAA scores cross-checked with Basketball Quant for all 67 games; Sporting News corroborates first 66; NCAA final scoreboard corroborates championship. CBS summary conflicts on two losing scores and is not used.',identity_method='Pinned v3 canonical team_slug and previously verified local Kaggle bijection; all explicit slot mappings validated against announced topology.',review_scope='Source facts manually transcribed and checked; local topology and independent legacy outcome crosschecks remain mandatory.')
+    manifest_bytes=(json.dumps(provenance,indent=2,sort_keys=True)+'\n').encode('utf-8')
+    # Do not overwrite an existing supplement. An identical pair can be reused on rerun.
+    for path,content in [(supp_path,payload),(supp_manifest,manifest_bytes)]:
+        if path.exists(): require(path.read_bytes()==content,'Existing supplement differs; preserve and review: '+str(path))
+    for path,content in [(supp_path,payload),(supp_manifest,manifest_bytes)]:
+        if not path.exists():
+            with path.open('xb') as f:f.write(content)
+    print('Verified 2026 supplement: 67 competitive games; SHA-256:',supplement_hash)
+
+if set(zip(missing.season,missing.slot))=={(2026,k) for k in byyear[2026][1]}:
+    build_2026_supplement()
+if supp_path.exists() or supp_manifest.exists():
+    require(supp_path.is_file() and supp_manifest.is_file(),'Both supplemental outcomes and provenance JSON required')
+    sm=js(supp_manifest);require(sm.get('forecast_manifest_sha256')==PIN,'Supplement forecast pin mismatch')
+    require(sm.get('outcome_source_sha256')==sha(result_file),'Supplement compact source pin mismatch')
+    require(sm.get('supplement_sha256')==sha(supp_path),'Supplement hash mismatch')
+    require(sm.get('independently_verified') is True and sm.get('not_inferred_from_predictions_or_labels') is True,'Supplement provenance not certified')
+    with supp_path.open(encoding='utf-8-sig',newline='') as f:
+        rd=csv.DictReader(f);require(set(rd.fieldnames or [])==set(OUTCOME_FIELDS+['source_ref']),'Supplement schema mismatch');supp=list(rd)
+    require(len(supp)>0 and all(str(r['source_ref']).strip() for r in supp),'Missing supplemental game evidence')
+    require(set(slot_key(r) for r in supp)<=set(zip(missing.season,missing.slot)),'Supplement not limited to missing slots')
+    ledger,used=combine_sources(compact,detailed,supp)
+    outcome_sources.update(supplement=sha(supp_path),supplement_provenance=sha(supp_manifest))
+coverage,missing=coverage_report(ledger)
+if len(missing):
+    coverage.to_csv(parent/'outcome_coverage_diagnostic.csv',index=False)
+    missing.to_csv(parent/'missing_outcome_slots.csv',index=False)
+    map_df.to_csv(parent/'outcome_identity_map_diagnostic.csv',index=False)
+    print(coverage.to_string(index=False));print(missing.to_string(index=False))
+    raise ValueError('Missing verified outcome slots; diagnostics saved in '+str(parent)+'. Supply independently verified missing results, not inferred labels. Frozen forecasts unchanged.')
+selected=list(ledger.values());games,truth=realize(selected,byyear,mapdict);require(len(games)==335 and len(truth)==340,'Outcome count mismatch')
+source_ledger=pd.DataFrame([dict(season=y,slot=slot,source=src) for (y,slot),src in sorted(used.items())]);print('Accepted outcome source counts:',source_ledger.source.value_counts().to_dict())
+# Independent consistency with existing exported advancement labels; never use v3 predictor values.
+labels_cols=['made_r32','made_s16','made_e8','made_f4','champion','rounds_won']
+old=pd.read_csv(v3,usecols=keys+labels_cols,dtype={'team_id':str}); old=truth.merge(old[old.season.isin(years)],on=keys,validate='one_to_one');require(len(old)==340,'Legacy outcome key mismatch')
+# Pandas merge suffixes the shared champion label.
+for a,b in [('r32','made_r32'),('s16','made_s16'),('e8','made_e8'),('f4','made_f4'),('champion_x','champion_y')]:require(old[a].eq(old[b]).all(),f'Independent label mismatch: {a}')
+require(old[stages[1:-1]+['champion_x']].sum(axis=1).eq(old.rounds_won).all(),'Round count mismatch vs existing outcome export')
+print('All 335 competitive games, 340 entrant outcomes and stage totals validated; advancement labels crosschecked against existing v3 outcomes.')
+```
+
+## 4. Score frozen predictions without fitting or tuning
+
+```{python}
+def rank_metrics(p,y):
+    j=np.flatnonzero(y).item(); tied=np.isclose(p,p[j],rtol=1e-10,atol=1e-14); lo=int(((p>p[j])&~tied).sum())+1; nt=int(tied.sum())
+    return dict(champ_loss=float(-np.log(max(p[j],1e-300))),champ_brier=float(np.sum((p-y)**2)),champ_prob=float(p[j]),mean_rank=lo+(nt-1)/2,**{f'top{k}':float(np.clip((k-lo+1)/nt,0,1)) for k in (1,5,10)})
+def binary_metrics(p,y):
+    q=np.clip(p,1e-15,1-1e-15); return -y*np.log(q)-(1-y)*np.log1p(-q),(p-y)**2
+# Realized game conditional scores; same definition as earlier phases (not live conditional on all preceding results).
+mg=games.merge(match,on=['season','slot','stage','team_a','team_b'],validate='one_to_many');require(len(mg)==3350,'Realized matchup join failed')
+mg['p_win']=np.where(mg.y_a.eq(1),mg.p_a_win_given_meet,mg.p_b_win_given_meet); mg['base_p_win']=np.where(mg.y_a.eq(1),mg.base_p_a_win_given_meet,1-mg.base_p_a_win_given_meet)
+mg['game_loss']=-np.log(np.clip(mg.p_win,1e-15,1-1e-15));mg['game_brier']=(1-mg.p_win)**2;mg['game_accuracy']=np.where(mg.p_win.gt(.5),1,np.where(mg.p_win.eq(.5),.5,0))
+joined=adv.merge(truth,on=keys,suffixes=('_p','_y'),validate='many_to_one');require(len(joined)==3400,'Round join failed')
+standjoined=stand.merge(truth[keys+['champion']],on=keys,validate='many_to_one'); require(len(standjoined)==6120,'Standalone join failed')
+rows=[]; stage_rows=[]; standalone_rows=[]
+for (y,name),d in joined.groupby(['season','finalist']):
+    P=d[[k+'_p' for k in stages]].to_numpy(); Y=d[[k+'_y' for k in stages]].to_numpy(); loss,br=binary_metrics(P,Y); g=mg[mg.season.eq(y)&mg.finalist.eq(name)];require(len(g)==67,'Game count mismatch')
+    # Proper full-bracket joint log score, distinct from sum of tilted slot-conditional game losses.
+    # Q(B)=P_base(B)*target(champion)/base_title(champion).
+    champ=d.loc[d.champion_y.eq(1),'team_id'].item(); root_slot=byyear[y][3]; rt=match[match.season.eq(y)&match.finalist.eq(name)&match.slot.eq(root_slot)]
+    base_title=float((rt.base_p_meet*rt.base_p_a_win_given_meet*rt.team_a.eq(champ)+rt.base_p_meet*(1-rt.base_p_a_win_given_meet)*rt.team_b.eq(champ)).sum());target=float(P[Y[:,-1].astype(bool),-1].item());require(base_title>0 and target>0 and (g.base_p_win>0).all(),'Zero joint score support')
+    joint_loss=float(-np.log(g.base_p_win).sum()-np.log(target/base_title))
+    rows.append(dict(season=y,finalist=name,**g[['game_loss','game_brier','game_accuracy']].mean().to_dict(),round_loss=float(loss[:,1:].mean()),round_brier=float(br[:,1:].mean()),joint_bracket_loss=joint_loss,**rank_metrics(P[:,-1],Y[:,-1])))
+    for k,stage in enumerate(stages):stage_rows.append(dict(season=y,finalist=name,stage=stage,round_loss=float(loss[:,k].mean()),round_brier=float(br[:,k].mean())))
+for (y,name,treat),d in standjoined.groupby(['season','model','treatment']):standalone_rows.append(dict(season=y,model=name,treatment=treat,**rank_metrics(d.p_champion.to_numpy(),d.champion.to_numpy())))
+scores=pd.DataFrame(rows); rounds=pd.DataFrame(stage_rows); standalone_scores=pd.DataFrame(standalone_rows)
+require(len(scores)==50 and len(rounds)==350 and len(standalone_scores)==90,'Score count mismatch')
+metrics=[c for c in scores if c not in ['season','finalist']]; lead=scores.groupby('finalist',as_index=False)[metrics].mean(); standalone_lead=standalone_scores.groupby(['model','treatment'],as_index=False)[[c for c in standalone_scores if c not in ['season','model','treatment']]].mean()
+for a,b in [('A_primary','A_full_tilt'),('A_PCA_nested','A_PCA_full_tilt')]:np.testing.assert_array_equal(scores[scores.finalist.eq(a)].sort_values('season')[metrics],scores[scores.finalist.eq(b)].sort_values('season')[metrics])
+# Season-paired bootstrap: descriptive, only five tournaments, no multiple-comparison adjustment.
+rng=np.random.default_rng(56014); idx=rng.integers(0,5,size=(10000,5)); paired=[]
+for name in finalists:
+    for reference in ('R_efficiency','R_macfax'):
+        a=scores[scores.finalist.eq(name)].set_index('season').loc[years];b=scores[scores.finalist.eq(reference)].set_index('season').loc[years]
+        for k in ('game_loss','round_loss','champ_loss','joint_bracket_loss'):
+            x=(a[k]-b[k]).to_numpy();lo,hi=np.quantile(x[idx].mean(1),[.025,.975]);paired.append(dict(finalist=name,reference=reference,metric=k,delta=x.mean(),low=lo,high=hi,seasons_improved=int((x<0).sum())))
+paired=pd.DataFrame(paired)
+# Calibration tables: fixed bins; symmetrize game orientation; no calibration fitting.
+edges=np.linspace(0,1,11)
+def bins(p,y):
+    j=np.clip(np.searchsorted(edges,p,side='right')-1,0,9); return [dict(bin_low=edges[k],bin_high=edges[k+1],count=int((j==k).sum()),mean_probability=float(p[j==k].mean()),observed_frequency=float(y[j==k].mean())) for k in range(10) if (j==k).any()]
+cal=[]
+for name in finalists:
+    g=mg[mg.finalist.eq(name)];p=g.p_a_win_given_meet.to_numpy();y=g.y_a.to_numpy();cal.extend(dict(finalist=name,stage='game',**r) for r in bins(np.r_[p,1-p],np.r_[y,1-y]))
+    d=joined[joined.finalist.eq(name)]
+    for stage in stages:cal.extend(dict(finalist=name,stage=stage,**r) for r in bins(d[stage+'_p'].to_numpy(),d[stage+'_y'].to_numpy()))
+cal=pd.DataFrame(cal);game_stage=mg.groupby(['finalist','stage'],as_index=False)[['game_loss','game_brier','game_accuracy']].mean()
+# Historical winners may already be known, but these forecasts were frozen before scoring.
+print('Frozen models scored. Primary lanes unchanged. No retuning.')
+```
+
+## 5. Private aggregate report and immutable evaluation release
+
+```{python}
+# Check frozen release and outcome sources again after scoring; no files modified.
+checked(result_file,outcome_sources['compact'])
+if 'detailed' in outcome_sources: checked(detailed_file,outcome_sources['detailed'])
+if 'supplement' in outcome_sources: checked(supp_path,outcome_sources['supplement']); checked(supp_manifest,outcome_sources['supplement_provenance'])
+checked(fr/'run_manifest.json',PIN)
+for n,h in m['artifacts_sha256'].items():checked(fr/n,h)
+for n,h in m['frozen_sha256'].items():checked(frozen/n,h)
+for n in ('finalist_protocol.json','fitted_parameters.json','historical_input_contract.json','run_manifest.json'):
+    p=raw/'phase14_finalists_v1'/n;checked(p,rm['inputs_sha256'][str(p.relative_to(root))])
+summary_cols=['finalist','game_loss','round_loss','champ_loss','game_brier','round_brier','champ_brier','game_accuracy','mean_rank','top1','top5','top10','joint_bracket_loss']
+lines=['PHASE 14E — FROZEN RECONSTRUCTED RETROSPECTIVE EVALUATION (PRIVATE)', '2022–2026; 5 tournaments; no independent test claim; no model refits, retuning or lane switching.', 'Primary lanes: A_primary and L_primary. Ten names, eight distinct configurations.', 'Game loss conditions on actual slot matchup; joint bracket loss scores the full realized bracket under the tilted law.', 'Equal-season averages; paired intervals descriptive with five seasons. Historical source remains uncertified.', '', 'Joint leaderboard (descriptive; sorted by championship loss, not model selection):',lead[summary_cols].sort_values('champ_loss').to_string(index=False,float_format=lambda x:f'{x:.6f}'),'', 'Standalone championship leaderboard:',standalone_lead.sort_values('champ_loss').to_string(index=False,float_format=lambda x:f'{x:.6f}'),'', 'Primary and reference per-season results:',scores[scores.finalist.isin(['A_primary','L_primary','A_reference','R_efficiency','R_macfax'])][['season']+summary_cols].sort_values(['finalist','season']).to_string(index=False,float_format=lambda x:f'{x:.6f}'),'', 'Paired changes versus raw references (negative is better):',paired[paired.finalist.isin(['A_primary','L_primary','A_PCA','A_PCA_full_tilt','A_reference'])].to_string(index=False,float_format=lambda x:f'{x:.6f}'),'', 'Round Brier by stage:',rounds.groupby(['finalist','stage']).round_brier.mean().unstack().reindex(columns=stages).to_string(float_format=lambda x:f'{x:.6f}')]
+summary='\n'.join(lines)+'\n'; print(summary)
+require(not out.exists(),'Refusing overwrite')
+with tempfile.TemporaryDirectory(dir=parent,prefix='.staging-') as td:
+    staging=Path(td)/'release';staging.mkdir()
+    for d,n in [(scores,'season_scores'),(lead,'leaderboard'),(standalone_scores,'standalone_season_scores'),(standalone_lead,'standalone_leaderboard'),(rounds,'round_scores'),(game_stage,'game_stage_scores'),(paired,'paired_differences'),(cal,'calibration_bins'),(map_df,'identity_mapping'),(source_ledger,'outcome_source_ledger')]:d.to_csv(staging/(n+'.csv'),index=False,float_format='%.17g')
+    (staging/'local_review_summary.txt').write_text(summary)
+    for tag in ('game','champion'):
+        fig,ax=plt.subplots(figsize=(6,5));ax.plot([0,1],[0,1],'--',color='gray',label='Ideal')
+        for name in ('A_primary','L_primary','A_reference','R_macfax','R_efficiency'):
+            d=cal[cal.finalist.eq(name)&cal.stage.eq(tag)].sort_values('bin_low');ax.plot(d.mean_probability,d.observed_frequency,marker='o',label=name)
+        ax.set(xlim=(0,1),ylim=(0,1),xlabel='Predicted probability',ylabel='Observed frequency',title=f'{tag.capitalize()} reliability — 5 historical tournaments');ax.legend(fontsize=8);fig.tight_layout();fig.savefig(staging/f'{tag}_reliability.png',dpi=150);plt.close(fig)
+    manifest=dict(protocol_version='14E-corrected-retrospective-evaluation-v3',forecast_manifest_sha256=PIN,forecast_artifacts_sha256=m['artifacts_sha256'],frozen_sha256=m['frozen_sha256'],outcome_source_sha256=sha(result_file),outcome_sources_sha256=outcome_sources,outcome_source_counts=source_ledger.source.value_counts().to_dict(),source_inventory_sha256=sha(derived/'dataset_file_inventory.csv'),outcome_crosscheck_v3_sha256=sha(v3),identity_override_sha256=sha(override_path) if override_path.exists() else None,years=years,entrants=len(truth),competitive_games=len(games),joint_model_seasons=len(scores),standalone_model_seasons=len(standalone_scores),round_score_rows=len(rounds),conditional_game_forecast_rows=len(mg),primary_lanes=m['primary_lanes'],distinct_joint_configs=8,historical_source_certified=False,evaluation_type='reconstructed_retrospective',historical_outcomes_read=True,reserved_outcomes_used_for_evaluation_only=True,model_refitting=False,model_selection_changed=False,original_intakes_remain_closed=True,independent_test=False,limitations=m['limitations']+['five season clusters; descriptive paired intervals','supplemental outcome evidence, if used, requires independent local review; hash validation alone does not establish source accuracy','historical outcomes used only for evaluation, not predictor repair or parameter selection','full joint bracket loss differs from sum of slot-conditional scores'],artifacts_sha256={p.name:sha(p) for p in sorted(staging.iterdir())},python=sys.version,numpy=np.__version__,pandas=pd.__version__)
+    (staging/'run_manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n');staging.rename(out)
+print('Evaluation release frozen:',out)
+print('Manifest SHA-256:',sha(out/'run_manifest.json'))
+```

@@ -1,0 +1,496 @@
+---
+title: "NCAA Crystal Ball — Phase 11: Round Advancement"
+subtitle: "Continuation-ratio logistic regression, proportional odds and coherent field probabilities"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+jupyter: python3
+execute:
+  echo: true
+  warning: true
+  cache: false
+---
+
+Development-only research. Every forecast is made at Selection Sunday, before any tournament outcome is known. Conditional models train on historical teams at risk of advancing, but predictions multiply conditional probabilities rather than conditioning on the actual future survivors. Ordinal models use a proportional-odds likelihood for main-field finishing categories. Exact bracket propagation is a separate baseline. Field balancing preserves probability monotonicity and expected round counts, but does **not** guarantee feasibility of a joint bracket distribution. No new data or reserved years. All outputs are private because the evaluation uses licensed round labels and topology. This is not a public redistribution release.
+
+## 1. Pinned inputs
+
+```{python}
+import os
+for name in ['OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS']:
+    os.environ[name] = '1'
+from pathlib import Path
+import hashlib, json, warnings, time
+from functools import lru_cache
+import numpy as np
+import pandas as pd
+import scipy
+from scipy.optimize import minimize
+from scipy.special import expit, log_expit, logsumexp
+from sklearn.model_selection import GroupKFold
+from sklearn.decomposition import PCA
+import sklearn
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / 'crystal_ball').is_dir())
+raw = root / 'crystal_ball/data/raw'
+# Separate outputs from the earlier provisional notebook.
+out = raw / 'phase11_rounds_v1'
+out.mkdir(parents=True, exist_ok=True)
+keys = ['season', 'team_id']
+years = tuple(y for y in range(2005, 2022) if y != 2020)
+paths = {
+    'team': raw / 'phase5_integration_v1/development_predictors.csv',
+    'bracket': raw / 'phase6_bracket_v1/fixed_path_predictors.csv',
+    'labels': raw / 'phase5_integration_v1/evaluation_labels.csv',
+}
+expected_hashes = {
+    'team': '0835ddf719a30771fabf890d7ef69b8ee6a5bf32caee2707d21cf845db3751b5',
+    'bracket': 'f394a520c5936b9e9573d72031ec1bebf72c2ad1d5b790ba8b7851681324a1ef',
+    'labels': 'a66a5ff04fcf230f4c8e1c8c1503af6caa099d8d835aaf6f0726154b86d7d6aa',
+}
+for name, path in paths.items():
+    assert path.is_file(), f'Missing input: {path}'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == expected_hashes[name], f'Input changed: {path}'
+# Direct pandas CSV loading needs no PyArrow.
+team = pd.read_csv(paths['team'], low_memory=False)
+bracket = pd.read_csv(paths['bracket'], low_memory=False)
+for d in (team, bracket):
+    assert len(d) == 1070 and not d.duplicated(keys).any()
+    assert tuple(sorted(d.season.unique())) == years
+assert set(team.columns).intersection(bracket.columns) == set(keys)
+data = team.merge(bracket, on=keys, validate='one_to_one').sort_values(keys).reset_index(drop=True)
+assert data.shape == (1070, 494)
+assert not set(['y','f4','champion','rounds_won','tournament_finish']).intersection(data.columns)
+assert data.groupby('season').size().to_dict() == {y:65 if y<=2010 else 68 for y in years}
+print('Pinned input hashes and complete field checks passed:', data.shape)
+import sys
+cb=root/'crystal_ball'
+p6=cb/'scripts/phase6_bracket_v1'
+manifest_path=cb/'results/phase6_bracket_v1/verification_manifest.json'
+manifest_hash='369d3301929a97cfe5f8ca7976e2dd6352ecc4a63a048504426e9608de1839b6'
+assert hashlib.sha256(manifest_path.read_bytes()).hexdigest()==manifest_hash, 'Phase 6 manifest changed'
+manifest6=json.loads(manifest_path.read_text())
+manifest5_path=cb/'results/phase5_integration_v1/phase5f_manifest.json'
+assert hashlib.sha256(manifest5_path.read_bytes()).hexdigest()==manifest6['inputs']['phase5f_manifest_sha256']
+manifest5=json.loads(manifest5_path.read_text())
+# Only the code and the specific inputs needed here are read. Do not run Phase 6 main jobs.
+verify_entries=(manifest6['artifacts']['scripts_and_tests']+manifest6['inputs']['selected_expansion_artifacts']+manifest5['artifacts']['research_source']+ [a for a in manifest6['artifacts']['private'] if a['path'].endswith(('/development_slot_outcomes.csv','/development_round_outcomes.csv'))])
+for entry in verify_entries:
+    f=cb/entry['path']
+    assert f.stat().st_size==entry['bytes'] and hashlib.sha256(f.read_bytes()).hexdigest()==entry['sha256'],f
+# Resolve local modules from the committed Phase 6 directory (not a pip package).
+sys.path.insert(0,str(p6))
+from bracket import graph_data
+from pairwise import Pairwise, pair_scope
+from paths import strengths, STRENGTH
+for module in ('bracket','pairwise','paths','phase6','inventory'):
+    assert Path(sys.modules[module].__file__).resolve().parent==p6.resolve(), module
+print('Pinned Phase 6 source and required inputs verified.')
+```
+
+## 2. Candidate inventory
+
+```{python}
+# Freeze candidate pools and selection rules before loading outcomes.
+B='log_seed ap_poll_week6 ap_ranked ft_pct raw_under10 inside_trapezoid pre_unranked_top2'.split()
+M='adj_em log_seed ft_pct raw_under10 inside_trapezoid'.split()
+F=M+'wab_z sos_rank games_played adj_drb_pct adj_orb_pct adj_opp_tov_pct game_recent10_change pq_rotation pq_cast pq_depth pq_dispersion pq_retained'.split()
+H=B+['d_em_region_elite','x_em_burden']
+pools={'seed':['log_seed'],'local_compact':M,'local_broad':F,'academic_compact':B,'learned_path':H,'learned_depth':H+['pq_depth']}
+allowed_dynamic={'x_em_burden','x_em_log_champ'}
+for fs in pools.values(): assert set(fs)<=set(data.columns)|allowed_dynamic
+C_grid=(.03,.1,.3,1.,3.,10.)
+methods=('continuation_shared','continuation_separate','ordinal')
+corroborated=(2005,2009,2011,2012,2013,2016,2017,2018,2019,2021)
+windows={'full':(years,8),'corroborated':(corroborated,5)}
+stages=('r64','r32','s16','e8','f4','final','champion')
+totals=np.array([64,32,16,8,4,2,1])
+finish_counts=np.array([32,16,8,4,2,1,1])
+# Coherence is a separate, fixed treatment. Optimize the mean of six main-round
+# binary log losses (not championship loss); score both raw and balanced variants.
+inventory=dict(pools=pools,C_grid=C_grid,methods=methods,windows=windows,stages=stages,
+               treatments=['raw','balanced'],selection='mean main-round binary log loss',
+               rules=['minimum','within_0.005'],playin='fixed seed for regression; direct lanes use own probabilities')
+text=json.dumps(inventory,sort_keys=True,indent=2)
+inv_path=out/'frozen_inventory.json'
+if inv_path.exists(): assert inv_path.read_text()==text
+else: inv_path.write_text(text)
+print('Candidate structures:',len(pools)*len(methods)*2)
+```
+
+## 3. Round labels and fold-local paths
+
+```{python}
+# The cached outcome table is a pinned, development-only Phase 6 output.
+# No raw Kaggle outcome file or reserved season is opened by this notebook.
+labels=pd.read_csv(paths['labels'])
+assert set(labels.columns)==set(keys+['y','f4']) and not labels.duplicated(keys).any()
+assert len(labels)==len(data)
+joined=data[keys].merge(labels,on=keys,validate='one_to_one',how='left')
+assert joined.y.isin([0,1]).all() and joined.groupby('season').y.sum().eq(1).all()
+assert joined.f4.isin([0,1]).all() and joined.groupby('season').f4.sum().eq(4).all()
+y=joined.y.to_numpy(float); seasons=data.season.to_numpy()
+graphs=graph_data(validate=False)
+vectors=strengths(team)
+game=pd.read_csv(raw/'phase6_bracket_v1/development_slot_outcomes.csv',dtype={'winner':str,'loser':str})
+assert set(game.season)==set(years) and len(game)==1054 and not game.duplicated(['season','slot']).any()
+assert game.administrative.isin([True,False]).all()
+game['administrative']=game.administrative.astype(bool)
+assert game.administrative.sum()==1
+assert tuple(game.loc[game.administrative,['season','winner','loser']].iloc[0])==(2021,'228','337')
+by_season={s:np.flatnonzero(seasons==s) for s in years}
+for s in years:
+    g,tt,_=graphs[s]
+    assert tuple(data.iloc[by_season[s]].team_id.astype(str))==g.teams
+    assert set(game.loc[game.season.eq(s),'slot'])==set(g.by_slot)
+    # Replay truth only to validate outcome linkage, never to construct predictors.
+    observed=game[game.season.eq(s)].set_index('slot')
+    advanced={t:t for t in g.teams}
+    for n in g.nodes:
+        r=observed.loc[n.slot]
+        assert {r.winner,r.loser}=={advanced[n.a],advanced[n.b]}
+        advanced[n.slot]=r.winner
+    assert advanced[g.root]==str(data.team_id.iloc[by_season[s][np.flatnonzero(y[by_season[s]]==1).item()]])
+    assert np.isfinite(vectors[s]['em']).all()
+pair=Pairwise(graphs,vectors,game)
+# Compare fixed propagation from the original source with the archived static inputs.
+for s in years:
+    prob=pair.probabilities('em',s,STRENGTH['em'][2])
+    for f in ('burden','log_champ'):
+        np.testing.assert_allclose(prob[f],data.iloc[by_season[s]]['p_em_'+f],atol=1e-10,rtol=1e-10)
+print('Validated 16 graphs, 1,053 competitive games and one administrative advance.')
+
+# Dynamic paths are computed with a different allowed fitting scope for every
+# feature season. Inner contexts are independent of outer validation outcomes.
+contexts=set()
+@lru_cache(maxsize=4096)
+def dynamic_block(s,train,mode):
+    scope=pair_scope(train,s,mode)
+    assert s not in scope and set(scope)<=set(train)
+    assert mode!='forward' or all(v<s for v in scope)
+    frame=pair.features('em',s,train,mode)
+    return frame[['burden','log_champ']].to_numpy(float)
+
+@lru_cache(maxsize=4096)
+def preprocess(tr,te,features,mode):
+    assert not set(tr)&set(te)
+    assert mode!='forward' or max(tr)<min(te)
+    a=np.concatenate([by_season[s] for s in tr]); z=np.concatenate([by_season[s] for s in te])
+    needs=bool(set(features)&allowed_dynamic)
+    if needs:
+        contexts.add((mode,tr,te))
+        da=np.concatenate([dynamic_block(s,tr,mode) for s in tr]); dz=np.concatenate([dynamic_block(s,tr,mode) for s in te])
+    def matrix(ix,dyn):
+        result=[]
+        for f in features:
+            if f in allowed_dynamic:
+                result.append(dyn[:,0 if f=='x_em_burden' else 1])
+            else:
+                result.append(data.iloc[ix][f].to_numpy(float))
+        return np.column_stack(result)
+    A=matrix(a,da if needs else None); Z=matrix(z,dz if needs else None)
+    A=np.where(np.isfinite(A),A,np.nan); Z=np.where(np.isfinite(Z),Z,np.nan)
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore',RuntimeWarning)
+        med=np.nanmedian(A,axis=0)
+    med=np.where(np.isfinite(med),med,0.)
+    A=np.where(np.isfinite(A),A,med); Z=np.where(np.isfinite(Z),Z,med)
+    mu=A.mean(0); sd=A.std(0); sd[sd<1e-12]=1.
+    return a,z,(A-mu)/sd,(Z-mu)/sd
+
+solver_audit = {'sparse_fits': 0, 'polished_fits': 0, 'max_sparse_kkt': 0.0}
+
+def fit_model(A, target, method, C, ratio):
+    # Identical ridge objective and Newton solver to archived Phase 4.
+    X=np.column_stack([np.ones(len(A)),A]); n=A.shape[1]
+    w=np.zeros(n+1); w[0]=np.log(target.mean()/(1-target.mean()))
+    if method=='ridge':
+        pen=np.r_[0.,np.full(n,1/C)]
+        def obj(v):
+            eta=X@v
+            return np.logaddexp(0,eta).sum()-target@eta+.5*(pen*v)@v
+        for _ in range(100):
+            p=expit(X@w); g=X.T@(p-target)+pen*w
+            if np.max(np.abs(g))<1e-7: break
+            step=np.linalg.solve((X.T*(p*(1-p)))@X+np.diag(pen),g)
+            f=obj(w); t=1.
+            while obj(w-t*step)>f-1e-4*t*(g@step)+1e-12:
+                t*=.5
+                if t<1e-9: raise RuntimeError('Ridge line search failed')
+            w-=t*step
+        error=np.max(np.abs(X.T@(expit(X@w)-target)+pen*w))
+        assert error<1e-5, ('Ridge convergence',error)
+        return w,True,float(error)
+    raise ValueError('Phase 9 fits ridge only')
+
+def splits(ys,mode,inner=False,warmup=8):
+    if mode=='loso' and inner:
+        g=seasons[np.isin(seasons,ys)]
+        return [(tuple(sorted(set(g[a]))),tuple(sorted(set(g[b])))) for a,b in GroupKFold(n_splits=4).split(g,groups=g)]
+    if mode=='loso': return [(tuple(v for v in ys if v!=s),(s,)) for s in ys]
+    return [(tuple(v for v in ys if v<s),(s,)) for s in (ys[-3:] if inner else ys[warmup:])]
+
+# Validate complete advancement labels independently against graph replay.
+truth_path=raw/'phase6_bracket_v1/development_round_outcomes.csv'
+rounds=pd.read_csv(truth_path)
+assert set(rounds.columns)==set(keys+list(stages)) and len(rounds)==len(data)
+truth=data[keys].merge(rounds,on=keys,how='left',validate='one_to_one')
+for k in stages: assert truth[k].isin([0,1,True,False]).all()
+Y=truth[list(stages)].to_numpy(int)
+assert (Y[:,1:]<=Y[:,:-1]).all() and np.array_equal(Y[:,-1],y)
+assert np.array_equal(Y[:,4],joined.f4.to_numpy())
+playin=np.zeros(len(data),bool)
+for s,ix in by_season.items():
+    g=graphs[s][0]; observed=game[game.season.eq(s)].set_index('slot')
+    replay=np.zeros((len(ix),7),int); replay[:,0]=1
+    for n in g.nodes:
+        r=observed.loc[n.slot]; replay[g.index[r.winner],n.stage]=1
+        if n.stage==0:
+            replay[g.index[r.loser],0]=0
+            playin[ix[g.index[r.winner]]]=True; playin[ix[g.index[r.loser]]]=True
+    np.testing.assert_array_equal(replay,Y[ix]); np.testing.assert_array_equal(replay.sum(0),totals)
+    assert playin[ix].sum()==2*(len(ix)-64)
+print('All seven advancement labels validated against pinned slot outcomes.')
+```
+
+## 4. Continuation ratios, ordered logit and field balancing
+
+For main-round transitions, the shared continuation model has a different intercept at each stage and common slopes. The separate version has six distinct sets of slopes. The proportional-odds model instead estimates a common linear score and six increasing cutpoints by maximizing the ordered finishing-category likelihood. All slope penalties use the sum of negative log likelihood plus squared coefficients divided by twice C. Round-specific intercepts and cutpoints are not penalized. All regression arms use the same fixed seed-based play-in probability; direct bracket arms use their own pairwise model for play-ins. A raw continuation forecast has monotonically decreasing probabilities but need not conserve field counts. Iterative proportional fitting adjusts the finishing-category masses to preserve each team's main-field probability and the exact expected number of teams finishing in each category. This is an aggregate constraint, not bracket simulation.
+
+```{python}
+from scipy.special import log_expit
+from scipy.optimize import minimize
+
+# Fit on realized historical risk sets, never the held-season realized risk set.
+def continuation(A,T,Z,C,shared):
+    if not shared:
+        pred=[]
+        for k in range(1,7):
+            risk=T[:,k-1]==1
+            w,_,_=fit_model(A[risk],T[risk,k].astype(float),'ridge',C,0.)
+            pred.append(expit(w[0]+Z@w[1:]))
+        return np.cumprod(np.column_stack(pred),axis=1)
+    blocks=[]; labels=[]
+    for k in range(1,7):
+        risk=T[:,k-1]==1
+        intercept=np.zeros((risk.sum(),6)); intercept[:,k-1]=1
+        blocks.append(np.column_stack([intercept,A[risk]])); labels.append(T[risk,k])
+    X=np.concatenate(blocks); t=np.concatenate(labels); penalty=np.r_[np.zeros(6),np.full(A.shape[1],1/C)]
+    def obj(w):
+        eta=X@w
+        return np.logaddexp(0,eta).sum()-t@eta+.5*np.dot(penalty*w,w), X.T@(expit(eta)-t)+penalty*w
+    fit=minimize(obj,np.zeros(X.shape[1]),jac=True,method='L-BFGS-B',options={'maxiter':2500,'ftol':1e-14,'gtol':1e-8})
+    err=np.max(abs(obj(fit.x)[1])); assert np.isfinite(fit.x).all() and err<1e-4,('shared continuation',err)
+    return np.cumprod(expit(Z@fit.x[6:,None]+fit.x[:6]),axis=1)
+
+# Proper ordered likelihood conditional on entering the 64-team main field.
+def ordinal_objective(w,A,cat,C):
+    d=A.shape[1]; beta=w[:d]; gaps=np.exp(w[d+1:]); cut=np.r_[w[d],w[d]+np.cumsum(gaps)]
+    eta=A@beta; lower=cat>0; upper=cat<6
+    lo=np.maximum(cat-1,0); hi=np.minimum(cat,5)
+    sl=expit(eta-cut[lo]); su=expit(eta-cut[hi]); middle=lower&upper
+    ll=np.zeros(len(cat)); ge=np.zeros(len(cat)); gc=np.zeros(6)
+    ll[lower]+=log_expit(eta[lower]-cut[lo[lower]])
+    ge[lower]+=1-sl[lower]
+    np.add.at(gc,lo[lower],-(1-sl[lower]))
+    ll[upper]+=log_expit(cut[hi[upper]]-eta[upper])
+    ge[upper]-=su[upper]
+    np.add.at(gc,hi[upper],su[upper])
+    delta=cut[hi[middle]]-cut[lo[middle]]
+    ll[middle]+=np.log(-np.expm1(-delta))
+    q=1/np.expm1(delta)
+    np.add.at(gc,lo[middle],-q); np.add.at(gc,hi[middle],q)
+    grad=np.r_[A.T@ge-beta/C,gc.sum(),gaps*np.cumsum(gc[::-1])[::-1][1:]]
+    return -ll.sum()+.5*beta@beta/C,-grad
+
+def ordinal(A,T,Z,C):
+    risk=T[:,0]==1; A=A[risk]; cat=T[risk,1:].sum(1)
+    d=A.shape[1]; init=np.r_[np.zeros(d),0.,np.log(np.diff([0.,1.1,1.95,2.71,3.43,4.14]))]
+    bounds=[(None,None)]*(d+1)+[(-8,5)]*5
+    fit=minimize(ordinal_objective,init,args=(A,cat,C),jac=True,bounds=bounds,method='L-BFGS-B',options={'maxiter':2500,'ftol':1e-14,'gtol':1e-8})
+    grad=ordinal_objective(fit.x,A,cat,C)[1]
+    # Check the projected gradient at the ordered-gap bounds.
+    for j,(lo,hi) in enumerate(bounds):
+        if lo is not None and fit.x[j]<=lo+1e-8 and grad[j]>0: grad[j]=0
+        if hi is not None and fit.x[j]>=hi-1e-8 and grad[j]<0: grad[j]=0
+    assert np.isfinite(fit.x).all() and np.max(abs(grad))<1e-4,('ordinal convergence',np.max(abs(grad)))
+    cut=np.r_[fit.x[d],fit.x[d]+np.cumsum(np.exp(fit.x[d+1:]))]
+    return expit(Z@fit.x[:d,None]-cut)
+
+def check_probs(P,exact=False):
+    assert np.isfinite(P).all() and P.min()>=-1e-12 and P.max()<=1+1e-12
+    assert (np.diff(P,axis=1)<=1e-10).all()
+    if exact: np.testing.assert_allclose(P.sum(0),totals,atol=1e-7,rtol=0)
+
+def balance(P):
+    check_probs(P); row=P[:,0].copy()
+    assert abs(row.sum()-64)<1e-8
+    mass=np.column_stack([P[:,:-1]-P[:,1:],P[:,-1]])
+    mass=np.maximum(mass,1e-15); mass*=row[:,None]/mass.sum(1)[:,None]
+    for it in range(10000):
+        mass*=finish_counts/mass.sum(0)
+        mass*=row[:,None]/mass.sum(1)[:,None]
+        if np.max(abs(mass.sum(0)-finish_counts))<1e-9: break
+    else: raise RuntimeError('Field balancing failed')
+    Q=np.cumsum(mass[:,::-1],axis=1)[:,::-1]
+    check_probs(Q,True); np.testing.assert_allclose(Q[:,0],row,atol=1e-10)
+    return Q
+
+# Local mathematical checks (no historical outcomes).
+from scipy.optimize import check_grad
+rng=np.random.default_rng(56011)
+_test_A=rng.normal(size=(100,3)); _test_cat=rng.integers(0,7,100); _test_w=rng.normal(scale=.2,size=9)
+assert check_grad(lambda w: ordinal_objective(w,_test_A,_test_cat,.3)[0],lambda w: ordinal_objective(w,_test_A,_test_cat,.3)[1],_test_w)<1e-4
+_test_P=np.column_stack([np.ones(64),np.cumprod(rng.uniform(.2,.8,(64,6)),axis=1)])
+check_probs(balance(_test_P),True)
+print('Ordered likelihood gradient and balancing checks passed.')
+```
+
+## 5. Exact propagation and nested round evaluation
+
+Selection uses the mean per-entrant binary log loss across the six main-round advancement events. Championship log loss is reported separately as the negative log probability of the observed champion after full-field normalization for raw models. Raw mass errors are retained, and no raw probabilities are represented as a coherent bracket. For direct and balanced forecasts the title mass already sums to one. All tuning occurs inside training-only folds. The 2021 administrative advance is included as an advancement label but excluded from pairwise matchup fitting; a sensitivity omits the two affected Round-of-32 labels from scoring (not fitting).
+
+```{python}
+from functools import lru_cache
+@lru_cache(maxsize=4096)
+def design(tr,te,pool,mode):
+    return preprocess(tr,te,tuple(pools[pool]),mode)
+
+@lru_cache(maxsize=4096)
+def direct(s,tr,mode,kind,learned):
+    frame=pair.features(kind,s,tr,mode) if learned else pair.probabilities(kind,s,STRENGTH[kind][2])
+    P=frame[list(stages)].to_numpy(float); check_probs(P,True); return P
+
+@lru_cache(maxsize=30000)
+def predict(tr,te,pool,method,C,mode):
+    a,z,A,Z=design(tr,te,pool,mode)
+    if method=='ordinal': main=ordinal(A,Y[a],Z,C)
+    else: main=continuation(A,Y[a],Z,C,method=='continuation_shared')
+    pp=np.concatenate([direct(s,tr,mode,'seed',False)[:,0] for s in te])
+    P=np.column_stack([pp,pp[:,None]*main]); check_probs(P)
+    return z,P
+
+def score_field(s,P):
+    check_probs(P); t=Y[by_season[s]]; n=len(t); q=np.clip(P,1e-15,1-1e-15)
+    ls=-(t*np.log(q)+(1-t)*np.log1p(-q)); br=(P-t)**2
+    champ=P[:,-1]/P[:,-1].sum(); j=np.flatnonzero(t[:,-1]).item()
+    tied=np.isclose(champ,champ[j],rtol=1e-10,atol=1e-14); lo=int(((champ>champ[j])&~tied).sum())+1; nt=int(tied.sum())
+    r=dict(season=s,round_loss=float(ls[:,1:].mean()),round_brier=float(br[:,1:].mean()),champ_loss=float(-np.log(max(champ[j],1e-300))),champ_brier=float(np.sum((champ-t[:,-1])**2)),mean_rank=lo+(nt-1)/2,top5=float(np.clip((5-lo+1)/nt,0,1)),max_mass_error=float(np.max(abs(P.sum(0)-totals))))
+    for k,name in enumerate(stages):
+        r[name+'_loss']=float(ls[:,k].mean()); r[name+'_brier']=float(br[:,k].mean()); r[name+'_mass']=float(P[:,k].sum())
+    keep=np.ones(n,bool)
+    if s==2021: keep=~data.iloc[by_season[s]].team_id.astype(str).isin(['228','337']).to_numpy()
+    r['r32_brier_admin_sensitivity']=float(br[keep,1].mean())
+    return r
+
+@lru_cache(maxsize=100000)
+def evaluate(tr,te,pool,method,C,mode,treatment):
+    z,P=predict(tr,te,pool,method,C,mode); result=[]
+    for s in te:
+        Q=P[seasons[z]==s]; Q=balance(Q) if treatment=='balanced' else Q
+        result.append(score_field(s,Q))
+    return result
+
+# Replay Phase 6 fitted efficiency baseline against its documented LOSO scores.
+replay=[]
+for tr,te in splits(years,'loso'):
+    replay.append(score_field(te[0],direct(te[0],tr,'loso','em',True)))
+replay_brier=pd.DataFrame(replay)[[s+'_brier' for s in stages]].mean().to_numpy()
+np.testing.assert_allclose(replay_brier,[.0197,.1617,.1195,.0731,.0449,.0232,.0126],atol=.000051,rtol=0)
+print('Phase 6 advancement baseline replay (rounded report):',replay_brier)
+
+rows=[]; choices=[]; predictions=[]; start=time.monotonic()
+for window,(ys,warmup) in windows.items():
+    for mode in ('loso','forward'):
+        for tr,te in splits(ys,mode,warmup=warmup):
+            s=te[0]; inner=splits(tr,mode,inner=True)
+            assert all(set(a+b)<=set(tr) and not set(a)&set(b) for a,b in inner)
+            if mode=='forward': assert all(max(a)<min(b) for a,b in inner)
+            def record(model,r,Q=None,**extra):
+                rows.append(dict(r,window=window,mode=mode,model=model,**extra))
+                if Q is not None:
+                    frame=data.iloc[by_season[s]][keys].copy()
+                    for k,name in enumerate(stages): frame[name]=Q[:,k]
+                    predictions.append(frame.assign(window=window,mode=mode,model=model))
+            for kind,learned in [('seed',False),('em',False),('em',True),('strict',True)]:
+                P=direct(s,tr,mode,kind,learned); name=f'direct/{kind}/{"learned" if learned else "fixed"}'
+                record(name,score_field(s,P),P,pool='direct',method='propagation',treatment='exact',C=np.nan,rule='fixed')
+            candidates=[]
+            for pool in pools:
+                for method in methods:
+                    for treatment in ('raw','balanced'):
+                        group=[]
+                        for C in C_grid:
+                            losses=[r['round_loss'] for a,b in inner for r in evaluate(a,b,pool,method,C,mode,treatment)]
+                            group.append(dict(pool=pool,method=method,treatment=treatment,C=C,loss=float(np.mean(losses))))
+                        candidates.extend(group)
+                        for rule in ('minimum','within_0.05'):
+                            best=min(group,key=lambda v:(v['loss'],v['C']))
+                            # For round-level per-team loss, use .005 rather than .05 championship nats.
+                            tol=0 if rule=='minimum' else .005
+                            sel=min((v for v in group if v['loss']<=best['loss']+tol+1e-12),key=lambda v:(v['C'],v['loss']))
+                            name=f'{pool}/{method}/{treatment}/{rule if rule=="minimum" else "within_0.005"}'
+                            z,P=predict(tr,te,pool,method,sel['C'],mode); Q=balance(P) if treatment=='balanced' else P
+                            record(name,score_field(s,Q),Q,pool=pool,method=method,treatment=treatment,C=sel['C'],rule=rule if rule=='minimum' else 'within_0.005')
+                            choices.append(dict(sel,window=window,mode=mode,season=s,model=name))
+            # Nested selection over all pools, with separate local-strength lane.
+            for lane,allowed in [('academic',set(pools)),('local_strength',{'seed','local_compact','local_broad'})]:
+                group=[v for v in candidates if v['pool'] in allowed and v['treatment']=='balanced']
+                sel=min(group,key=lambda v:(v['loss'],len(pools[v['pool']]),v['C'],v['method']))
+                z,P=predict(tr,te,sel['pool'],sel['method'],sel['C'],mode); Q=balance(P)
+                name=f'SELECT/{lane}/balanced/minimum'
+                record(name,score_field(s,Q),Q,pool=sel['pool'],method=sel['method'],treatment='balanced',C=sel['C'],rule='minimum')
+                choices.append(dict(sel,window=window,mode=mode,season=s,model=name))
+            print(window,mode,s,'complete',round(time.monotonic()-start,1),flush=True)
+        predict.cache_clear(); evaluate.cache_clear(); design.cache_clear(); preprocess.cache_clear()
+scores=pd.DataFrame(rows); selections=pd.DataFrame(choices); forecasts=pd.concat(predictions,ignore_index=True)
+assert not scores.duplicated(['window','mode','season','model']).any()
+assert scores.loc[scores.treatment.ne('raw'),'max_mass_error'].max()<1e-7
+assert len(scores)==(16+8+10+5)*(4+len(pools)*len(methods)*2*2+2)
+assert forecasts.groupby(['window','mode','season','model']).size().eq(forecasts.groupby(['window','mode','season','model']).size().index.get_level_values('season').map(lambda s:65 if s<=2010 else 68)).all()
+for d,name in [(scores,'season_scores'),(selections,'nested_choices'),(forecasts,'oof_advancement_probabilities')]: d.to_csv(out/(name+'.csv'),index=False)
+print('Completed',len(scores),'outer model-season evaluations.')
+```
+
+## 6. Compare model quality, coherence and uncertainty
+
+```{python}
+metrics=['round_loss','round_brier','champ_loss','champ_brier','mean_rank','top5','max_mass_error']+[s+'_'+m for s in stages for m in ('loss','brier','mass')]+['r32_brier_admin_sensitivity']
+leader=scores.groupby(['window','mode','model'],as_index=False).agg(seasons=('season','size'),**{k:(k,'mean') for k in metrics})
+leader.to_csv(out/'leaderboard.csv',index=False)
+# Descriptive paired season bootstrap, not multiplicity adjusted.
+paired=[]; rng=np.random.default_rng(56011)
+for (window,mode),d in scores.groupby(['window','mode']):
+    for model,g in d.groupby('model'):
+        ref=d[d.model=='direct/em/learned']; other=g.merge(ref,on='season',suffixes=('_a','_b'),validate='one_to_one')
+        assert len(other)==len(g)==len(ref)
+        for metric in ('round_loss','champ_loss'):
+            diff=(other[metric+'_a']-other[metric+'_b']).to_numpy(); draws=rng.choice(diff,(5000,len(diff)),replace=True).mean(1)
+            paired.append(dict(window=window,mode=mode,model=model,metric=metric,delta=diff.mean(),low=np.quantile(draws,.025),high=np.quantile(draws,.975),seasons_improved=int((diff<0).sum())))
+paired=pd.DataFrame(paired); paired.to_csv(out/'paired_differences.csv',index=False)
+# Explicitly compare balancing to its matched raw rule, although inner C may differ.
+rawrows=leader[leader.model.str.contains('/raw/',regex=False)].copy(); rawrows['match']=rawrows.model.str.replace('/raw/','/balanced/',regex=False)
+match=rawrows.merge(leader,left_on=['window','mode','match'],right_on=['window','mode','model'],suffixes=('_raw','_balanced'))
+match['round_loss_delta']=match.round_loss_balanced-match.round_loss_raw
+match['champ_loss_delta']=match.champ_loss_balanced-match.champ_loss_raw
+match.to_csv(out/'matched_balancing.csv',index=False)
+lines=['PHASE 11 — ROUND ADVANCEMENT (PRIVATE LOCAL REVIEW)','Development only; round loss = equal stage and entrant mean binary log loss for R32 through champion.','Champ loss = normalized full-field championship log loss; raw models do not conserve counts.','All models use historical advancement labels; exact bracket models use competitive outcomes only for pairwise fitting.','No reserved outcomes used.']
+cols=['model','seasons','round_loss','round_brier','champ_loss','champ_brier','mean_rank','top5','max_mass_error']
+for (window,mode),d in leader.groupby(['window','mode']):
+    lines.extend(['',f'{window} {mode}: round-loss leaders (exploratory)',d.sort_values('round_loss')[cols].head(12).to_string(index=False,float_format=lambda v:f'{v:.6f}'),f'{window} {mode}: championship leaders (exploratory)',d.sort_values('champ_loss')[cols].head(8).to_string(index=False,float_format=lambda v:f'{v:.6f}'),'Direct references and nested selectors:',d[d.model.str.startswith(('direct/','SELECT/'))][cols].to_string(index=False,float_format=lambda v:f'{v:.6f}')])
+    best=d.sort_values('round_loss').head(3).model.tolist()
+    lines.extend(['Round Brier by stage:',d[d.model.isin(best+['direct/em/learned'])][['model']+[s+'_brier' for s in stages]].to_string(index=False,float_format=lambda v:f'{v:.6f}'),'Paired deltas vs learned efficiency:',paired[(paired.window==window)&(paired['mode']==mode)&paired.model.isin(best)].to_string(index=False,float_format=lambda v:f'{v:.6f}')])
+summary='\n'.join(lines); (out/'local_review_summary.txt').write_text(summary+'\n'); print(summary)
+# Plot round-specific Brier scores for the direct baseline and leading full forward models.
+d=leader[(leader.window=='full')&(leader['mode']=='forward')]; chosen=list(dict.fromkeys(['direct/em/learned']+d.sort_values('round_loss').model.head(3).tolist()))
+fig,ax=plt.subplots(figsize=(11,5))
+for model in chosen:
+    r=d[d.model==model].iloc[0]; ax.plot(stages,[r[s+'_brier'] for s in stages],marker='o',label=model)
+ax.set(ylabel='Mean entrant Brier score',title='Full forward advancement accuracy'); ax.legend(fontsize=7); fig.tight_layout(); fig.savefig(out/'round_brier.png',dpi=150); plt.show()
+manifest=dict(inventory_sha256=hashlib.sha256(inv_path.read_bytes()).hexdigest(),phase6_manifest_sha256=manifest_hash,round_labels_sha256=hashlib.sha256(truth_path.read_bytes()).hexdigest(),outer_scores=len(scores),forecast_rows=len(forecasts),pairwise_scopes=len(pair.audit),learned_contexts=len(contexts),round_replay_brier=replay_brier.tolist(),max_coherent_mass_error=float(scores.loc[scores.treatment.ne('raw'),'max_mass_error'].max()),reserved_outcomes_used=False,python=sys.version,numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__,sklearn=sklearn.__version__)
+(out/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n'); print(json.dumps(manifest,indent=2))
+```
