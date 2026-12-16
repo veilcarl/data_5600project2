@@ -1,0 +1,46 @@
+{
+  "above_baseline": "Max(0, PQ200 minus eligible same-season national PQ1) times minutes/40.",
+  "continuities": "Dual 90 current and prior national coverage, unknown value at most 10% for origin shares; prior program dual 90 for retained value.",
+  "coverage_rows": 5884,
+  "cutoff_sha256": "58accbd7a6720144e10664ad28e9679566829a23cb30295387b6e2a46467324e",
+  "eligibility": "Same-side verified identity, stat arithmetic, minutes and points closure, six shooting totals; true nonstarters also require five verified positive-minute starters.",
+  "features": 5531,
+  "gates": [
+    0.8,
+    0.9,
+    0.95
+  ],
+  "missing_on_failed_team_gates": true,
+  "no_fitting": true,
+  "origin": "Prior-season eligible same D1 athlete identifier and corroborating local player identifier; unknown stays separate.",
+  "rotation_quota": 0.2,
+  "rotation_sensitivity": [
+    0.15,
+    0.25
+  ],
+  "shrinkage_baseline": "Minutes-weighted national PQ1 among eligible D1 player games from that season.",
+  "source_boxes": {
+    "2005": "418ef3a3c8f1dbafbb69549efec810b0de08ccc2c33a4963f36567df7187f157",
+    "2006": "a9713c6a49f8eb659a528d59390c8e0dc32a11d850e1d74e7d050e02b76c4c6d",
+    "2007": "ef43f72bac05fd0e5437187cce1842b627ba4eca961085c34f07200f18f376e2",
+    "2008": "331f10f10c72c55b12e249ee72c6fda566f73e93b5c3a5d0b4cff96cd1113706",
+    "2009": "dca2f14791f2f70bc3807b617c19a6a00187f8455aa0418202ea419bf30f6c98",
+    "2010": "9b7160ed3cd7e0f103381433b1b6c7c0b7998d24a311c536a0484e4815adbf30",
+    "2011": "51cd8da088cae32cf31519d3c76a229b9cfa8f745a96880cbf2a687780468cb8",
+    "2012": "65aaeca73f91d1e8102fef0845d69a1a1ae6336bbc86f28c11b69e3da7f4deb9",
+    "2013": "10df25a1c9462515ee684799984d8081ebb57fec81edcbf71eab51817a1b7ab4",
+    "2014": "1396327e3e0ce4059765c003b0040dd558e42845ff266fadab9d76338151d229",
+    "2015": "d5b85e3f52c168ec3d2a38f3eb93102b920aee2171b43b7a89fb73eebc2a5668",
+    "2016": "2d5ace159f39fd943a81784220e8e015db87f1ec785dd6468c1333ffcc06ff25",
+    "2017": "76f1bad3b1abe1aeff13271bddddeeb0b05d4903717581859bede0e655c36ad9",
+    "2018": "1427e4003ae703ce0e8577226856995404c87481c30e48c4fb30e3fa7e2f810e",
+    "2019": "2f917801ecc501aaf6548b7faffabe05ecf312f3c4081972bebf20012c259afa",
+    "2020": "a27f421ede7a7c2340603b13a6b8a8088acc1b7b8357b405ca4f585e3ed4d052",
+    "2021": "f2ca691160d4332767fbf2a2f4047766b626fa127156ad28494cceb3fab5c5a6"
+  },
+  "strengths_minutes": [
+    100,
+    200,
+    400
+  ]
+}

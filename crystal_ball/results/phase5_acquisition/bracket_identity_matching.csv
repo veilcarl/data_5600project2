@@ -1,0 +1,270 @@
+season,source_name,team_id,region,method
+2005,Washington,347,Albuquerque,unique historical name or reviewed alias
+2005,Montana,184,Albuquerque,unique historical name or reviewed alias
+2005,Pacific,230,Albuquerque,unique historical name or reviewed alias
+2005,Pittsburgh,234,Albuquerque,unique historical name or reviewed alias
+2005,Georgia Tech,103,Albuquerque,unique historical name or reviewed alias
+2005,George Washington,98,Albuquerque,unique historical name or reviewed alias
+2005,Louisville,154,Albuquerque,unique historical name or reviewed alias
+2005,Louisiana,151,Albuquerque,unique historical name or reviewed alias
+2005,Texas Tech,305,Albuquerque,unique historical name or reviewed alias
+2005,UCLA,319,Albuquerque,unique historical name or reviewed alias
+2005,Gonzaga,104,Albuquerque,unique historical name or reviewed alias
+2005,Winthrop,358,Albuquerque,unique historical name or reviewed alias
+2005,West Virginia,351,Albuquerque,unique historical name or reviewed alias
+2005,Creighton,63,Albuquerque,unique historical name or reviewed alias
+2005,Wake Forest,346,Albuquerque,unique historical name or reviewed alias
+2005,Chattanooga,50,Albuquerque,unique historical name or reviewed alias
+2005,Duke,74,Austin,unique historical name or reviewed alias
+2005,Delaware St.,69,Austin,unique historical name or reviewed alias
+2005,Stanford,287,Austin,unique historical name or reviewed alias
+2005,Mississippi St.,179,Austin,unique historical name or reviewed alias
+2005,Michigan St.,174,Austin,unique historical name or reviewed alias
+2005,Old Dominion,226,Austin,unique historical name or reviewed alias
+2005,Syracuse,292,Austin,unique historical name or reviewed alias
+2005,Vermont,341,Austin,unique historical name or reviewed alias
+2005,Utah,333,Austin,unique historical name or reviewed alias
+2005,UTEP,331,Austin,unique historical name or reviewed alias
+2005,Oklahoma,224,Austin,unique historical name or reviewed alias
+2005,Niagara,201,Austin,unique historical name or reviewed alias
+2005,Cincinnati,52,Austin,unique historical name or reviewed alias
+2005,Iowa,127,Austin,unique historical name or reviewed alias
+2005,Kentucky,137,Austin,unique historical name or reviewed alias
+2005,Eastern Kentucky,80,Austin,unique historical name or reviewed alias
+2005,Illinois,120,Chicago,unique historical name or reviewed alias
+2005,Fairleigh Dickinson,87,Chicago,unique historical name or reviewed alias
+2005,Texas,300,Chicago,unique historical name or reviewed alias
+2005,Nevada,195,Chicago,unique historical name or reviewed alias
+2005,Alabama,4,Chicago,unique historical name or reviewed alias
+2005,Milwaukee,176,Chicago,unique historical name or reviewed alias
+2005,Boston College,27,Chicago,unique historical name or reviewed alias
+2005,Penn,231,Chicago,unique historical name or reviewed alias
+2005,LSU,139,Chicago,unique historical name or reviewed alias
+2005,UAB,312,Chicago,unique historical name or reviewed alias
+2005,Arizona,11,Chicago,unique historical name or reviewed alias
+2005,Utah St.,334,Chicago,unique historical name or reviewed alias
+2005,Southern Illinois,280,Chicago,unique historical name or reviewed alias
+2005,Saint Mary's,259,Chicago,unique historical name or reviewed alias
+2005,Oklahoma St.,225,Chicago,unique historical name or reviewed alias
+2005,Southeastern Louisiana,278,Chicago,unique historical name or reviewed alias
+2005,North Carolina,205,Syracuse,unique historical name or reviewed alias
+2005,Alabama A&M,5,Syracuse,unique historical name or reviewed alias
+2005,Oakland,221,Syracuse,unique historical name or reviewed alias
+2005,Minnesota,177,Syracuse,unique historical name or reviewed alias
+2005,Iowa St.,128,Syracuse,unique historical name or reviewed alias
+2005,Villanova,342,Syracuse,unique historical name or reviewed alias
+2005,New Mexico,198,Syracuse,unique historical name or reviewed alias
+2005,Florida,88,Syracuse,unique historical name or reviewed alias
+2005,Ohio,222,Syracuse,unique historical name or reviewed alias
+2005,Wisconsin,359,Syracuse,unique historical name or reviewed alias
+2005,Northern Iowa,216,Syracuse,unique historical name or reviewed alias
+2005,Kansas,133,Syracuse,unique historical name or reviewed alias
+2005,Bucknell,33,Syracuse,unique historical name or reviewed alias
+2005,Charlotte,49,Syracuse,unique historical name or reviewed alias
+2005,NC State,190,Syracuse,unique historical name or reviewed alias
+2005,Connecticut,60,Syracuse,unique historical name or reviewed alias
+2005,UCF,318,Syracuse,unique historical name or reviewed alias
+2013,Indiana,124,East,unique historical name or reviewed alias
+2013,LIU,138,East,unique historical name or reviewed alias
+2013,James Madison,132,East,unique historical name or reviewed alias
+2013,NC State,190,East,unique historical name or reviewed alias
+2013,Temple,295,East,unique historical name or reviewed alias
+2013,UNLV,326,East,unique historical name or reviewed alias
+2013,California,41,East,unique historical name or reviewed alias
+2013,Syracuse,292,East,unique historical name or reviewed alias
+2013,Montana,184,East,unique historical name or reviewed alias
+2013,Butler,35,East,unique historical name or reviewed alias
+2013,Bucknell,33,East,unique historical name or reviewed alias
+2013,Marquette,161,East,unique historical name or reviewed alias
+2013,Davidson,65,East,unique historical name or reviewed alias
+2013,Illinois,120,East,unique historical name or reviewed alias
+2013,Colorado,57,East,unique historical name or reviewed alias
+2013,Miami (FL),171,East,unique historical name or reviewed alias
+2013,Pacific,230,East,unique historical name or reviewed alias
+2013,Louisville,154,Midwest,unique historical name or reviewed alias
+2013,North Carolina A&T,206,Midwest,unique historical name or reviewed alias
+2013,Liberty,145,Midwest,unique historical name or reviewed alias
+2013,Colorado St.,58,Midwest,unique historical name or reviewed alias
+2013,Missouri,181,Midwest,unique historical name or reviewed alias
+2013,Oklahoma St.,225,Midwest,unique historical name or reviewed alias
+2013,Oregon,228,Midwest,unique historical name or reviewed alias
+2013,Saint Louis,258,Midwest,unique historical name or reviewed alias
+2013,New Mexico St.,199,Midwest,unique historical name or reviewed alias
+2013,Memphis,167,Midwest,unique historical name or reviewed alias
+2013,Middle Tennessee,175,Midwest,unique historical name or reviewed alias
+2013,Saint Mary's,259,Midwest,unique historical name or reviewed alias
+2013,Michigan St.,174,Midwest,unique historical name or reviewed alias
+2013,Valparaiso,339,Midwest,unique historical name or reviewed alias
+2013,Creighton,63,Midwest,unique historical name or reviewed alias
+2013,Cincinnati,52,Midwest,unique historical name or reviewed alias
+2013,Duke,74,Midwest,unique historical name or reviewed alias
+2013,Albany,7,Midwest,unique historical name or reviewed alias
+2013,Kansas,133,South,unique historical name or reviewed alias
+2013,Western Kentucky,354,South,unique historical name or reviewed alias
+2013,North Carolina,205,South,unique historical name or reviewed alias
+2013,Villanova,342,South,unique historical name or reviewed alias
+2013,VCU,337,South,unique historical name or reviewed alias
+2013,Akron,3,South,unique historical name or reviewed alias
+2013,Michigan,173,South,unique historical name or reviewed alias
+2013,South Dakota St.,275,South,unique historical name or reviewed alias
+2013,UCLA,319,South,unique historical name or reviewed alias
+2013,Minnesota,177,South,unique historical name or reviewed alias
+2013,Florida,88,South,unique historical name or reviewed alias
+2013,Northwestern St.,219,South,unique historical name or reviewed alias
+2013,San Diego St.,264,South,unique historical name or reviewed alias
+2013,Oklahoma,224,South,unique historical name or reviewed alias
+2013,Georgetown,99,South,unique historical name or reviewed alias
+2013,Florida Gulf Coast,91,South,unique historical name or reviewed alias
+2013,Gonzaga,104,West,unique historical name or reviewed alias
+2013,Southern,279,West,unique historical name or reviewed alias
+2013,Pittsburgh,234,West,unique historical name or reviewed alias
+2013,Wichita St.,356,West,unique historical name or reviewed alias
+2013,Wisconsin,359,West,unique historical name or reviewed alias
+2013,Mississippi,178,West,unique historical name or reviewed alias
+2013,Kansas St.,134,West,unique historical name or reviewed alias
+2013,Boise St.,26,West,unique historical name or reviewed alias
+2013,La Salle,140,West,unique historical name or reviewed alias
+2013,Arizona,11,West,unique historical name or reviewed alias
+2013,Belmont,23,West,unique historical name or reviewed alias
+2013,New Mexico,198,West,unique historical name or reviewed alias
+2013,Harvard,109,West,unique historical name or reviewed alias
+2013,Notre Dame,220,West,unique historical name or reviewed alias
+2013,Iowa St.,128,West,unique historical name or reviewed alias
+2013,Ohio St.,223,West,unique historical name or reviewed alias
+2013,Iona,126,West,unique historical name or reviewed alias
+2019,Duke,74,East,unique historical name or reviewed alias
+2019,North Dakota St.,209,East,unique historical name or reviewed alias
+2019,North Carolina Central,207,East,unique historical name or reviewed alias
+2019,VCU,337,East,unique historical name or reviewed alias
+2019,UCF,318,East,unique historical name or reviewed alias
+2019,Mississippi St.,179,East,unique historical name or reviewed alias
+2019,Liberty,145,East,unique historical name or reviewed alias
+2019,Virginia Tech,344,East,unique historical name or reviewed alias
+2019,Saint Louis,258,East,unique historical name or reviewed alias
+2019,Maryland,163,East,unique historical name or reviewed alias
+2019,Belmont,23,East,unique historical name or reviewed alias
+2019,Temple,295,East,unique historical name or reviewed alias
+2019,LSU,139,East,unique historical name or reviewed alias
+2019,Yale,364,East,unique historical name or reviewed alias
+2019,Louisville,154,East,unique historical name or reviewed alias
+2019,Minnesota,177,East,unique historical name or reviewed alias
+2019,Michigan St.,174,East,unique historical name or reviewed alias
+2019,Bradley,30,East,unique historical name or reviewed alias
+2019,North Carolina,205,Midwest,unique historical name or reviewed alias
+2019,Iona,126,Midwest,unique historical name or reviewed alias
+2019,Utah St.,334,Midwest,unique historical name or reviewed alias
+2019,Washington,347,Midwest,unique historical name or reviewed alias
+2019,Auburn,17,Midwest,unique historical name or reviewed alias
+2019,New Mexico St.,199,Midwest,unique historical name or reviewed alias
+2019,Kansas,133,Midwest,unique historical name or reviewed alias
+2019,Northeastern,212,Midwest,unique historical name or reviewed alias
+2019,Iowa St.,128,Midwest,unique historical name or reviewed alias
+2019,Ohio St.,223,Midwest,unique historical name or reviewed alias
+2019,Houston,114,Midwest,unique historical name or reviewed alias
+2019,Georgia St.,102,Midwest,unique historical name or reviewed alias
+2019,Wofford,360,Midwest,unique historical name or reviewed alias
+2019,Seton Hall,269,Midwest,unique historical name or reviewed alias
+2019,Kentucky,137,Midwest,unique historical name or reviewed alias
+2019,Abilene Christian,1,Midwest,unique historical name or reviewed alias
+2019,Virginia,343,South,unique historical name or reviewed alias
+2019,Gardner Webb,96,South,unique historical name or reviewed alias
+2019,Mississippi,178,South,unique historical name or reviewed alias
+2019,Oklahoma,224,South,unique historical name or reviewed alias
+2019,Wisconsin,359,South,unique historical name or reviewed alias
+2019,Oregon,228,South,unique historical name or reviewed alias
+2019,Kansas St.,134,South,unique historical name or reviewed alias
+2019,UC Irvine,314,South,unique historical name or reviewed alias
+2019,Villanova,342,South,unique historical name or reviewed alias
+2019,Saint Mary's,259,South,unique historical name or reviewed alias
+2019,Purdue,241,South,unique historical name or reviewed alias
+2019,Old Dominion,226,South,unique historical name or reviewed alias
+2019,Cincinnati,52,South,unique historical name or reviewed alias
+2019,Iowa,127,South,unique historical name or reviewed alias
+2019,Tennessee,296,South,unique historical name or reviewed alias
+2019,Colgate,56,South,unique historical name or reviewed alias
+2019,Gonzaga,104,West,unique historical name or reviewed alias
+2019,Fairleigh Dickinson,87,West,unique historical name or reviewed alias
+2019,Prairie View A&M,237,West,unique historical name or reviewed alias
+2019,Syracuse,292,West,unique historical name or reviewed alias
+2019,Baylor,21,West,unique historical name or reviewed alias
+2019,Marquette,161,West,unique historical name or reviewed alias
+2019,Murray St.,189,West,unique historical name or reviewed alias
+2019,Florida St.,92,West,unique historical name or reviewed alias
+2019,Vermont,341,West,unique historical name or reviewed alias
+2019,Buffalo,34,West,unique historical name or reviewed alias
+2019,Arizona St.,12,West,unique historical name or reviewed alias
+2019,St. John's,285,West,unique historical name or reviewed alias
+2019,Texas Tech,305,West,unique historical name or reviewed alias
+2019,Northern Kentucky,217,West,unique historical name or reviewed alias
+2019,Nevada,195,West,unique historical name or reviewed alias
+2019,Florida,88,West,unique historical name or reviewed alias
+2019,Michigan,173,West,unique historical name or reviewed alias
+2019,Montana,184,West,unique historical name or reviewed alias
+2021,Michigan,173,East,unique historical name or reviewed alias
+2021,Mount St. Mary's,188,East,unique historical name or reviewed alias
+2021,Texas Southern,303,East,unique historical name or reviewed alias
+2021,LSU,139,East,unique historical name or reviewed alias
+2021,St. Bonaventure,284,East,unique historical name or reviewed alias
+2021,Colorado,57,East,unique historical name or reviewed alias
+2021,Georgetown,99,East,unique historical name or reviewed alias
+2021,Florida St.,92,East,unique historical name or reviewed alias
+2021,UNC Greensboro,324,East,unique historical name or reviewed alias
+2021,BYU,19,East,unique historical name or reviewed alias
+2021,Michigan St.,174,East,unique historical name or reviewed alias
+2021,UCLA,319,East,unique historical name or reviewed alias
+2021,Texas,300,East,unique historical name or reviewed alias
+2021,Abilene Christian,1,East,unique historical name or reviewed alias
+2021,Connecticut,60,East,unique historical name or reviewed alias
+2021,Maryland,163,East,unique historical name or reviewed alias
+2021,Alabama,4,East,unique historical name or reviewed alias
+2021,Iona,126,East,unique historical name or reviewed alias
+2021,Illinois,120,Midwest,unique historical name or reviewed alias
+2021,Drexel,73,Midwest,unique historical name or reviewed alias
+2021,Loyola Chicago,155,Midwest,unique historical name or reviewed alias
+2021,Georgia Tech,103,Midwest,unique historical name or reviewed alias
+2021,Tennessee,296,Midwest,unique historical name or reviewed alias
+2021,Oregon St.,229,Midwest,unique historical name or reviewed alias
+2021,Oklahoma St.,225,Midwest,unique historical name or reviewed alias
+2021,Liberty,145,Midwest,unique historical name or reviewed alias
+2021,San Diego St.,264,Midwest,unique historical name or reviewed alias
+2021,Syracuse,292,Midwest,unique historical name or reviewed alias
+2021,West Virginia,351,Midwest,unique historical name or reviewed alias
+2021,Morehead St.,186,Midwest,unique historical name or reviewed alias
+2021,Clemson,53,Midwest,unique historical name or reviewed alias
+2021,Rutgers,251,Midwest,unique historical name or reviewed alias
+2021,Houston,114,Midwest,unique historical name or reviewed alias
+2021,Cleveland St.,54,Midwest,unique historical name or reviewed alias
+2021,Baylor,21,South,unique historical name or reviewed alias
+2021,Hartford,824,South,unique historical name or reviewed alias
+2021,North Carolina,205,South,unique historical name or reviewed alias
+2021,Wisconsin,359,South,unique historical name or reviewed alias
+2021,Villanova,342,South,unique historical name or reviewed alias
+2021,Winthrop,358,South,unique historical name or reviewed alias
+2021,Purdue,241,South,unique historical name or reviewed alias
+2021,North Texas,211,South,unique historical name or reviewed alias
+2021,Texas Tech,305,South,unique historical name or reviewed alias
+2021,Utah St.,334,South,unique historical name or reviewed alias
+2021,Arkansas,13,South,unique historical name or reviewed alias
+2021,Colgate,56,South,unique historical name or reviewed alias
+2021,Florida,88,South,unique historical name or reviewed alias
+2021,Virginia Tech,344,South,unique historical name or reviewed alias
+2021,Ohio St.,223,South,unique historical name or reviewed alias
+2021,Oral Roberts,227,South,unique historical name or reviewed alias
+2021,Gonzaga,104,West,unique historical name or reviewed alias
+2021,Norfolk St.,203,West,unique historical name or reviewed alias
+2021,Appalachian St.,10,West,unique historical name or reviewed alias
+2021,Oklahoma,224,West,unique historical name or reviewed alias
+2021,Missouri,181,West,unique historical name or reviewed alias
+2021,Creighton,63,West,unique historical name or reviewed alias
+2021,UC Santa Barbara,317,West,unique historical name or reviewed alias
+2021,Virginia,343,West,unique historical name or reviewed alias
+2021,Ohio,222,West,unique historical name or reviewed alias
+2021,USC,327,West,unique historical name or reviewed alias
+2021,Wichita St.,356,West,unique historical name or reviewed alias
+2021,Drake,72,West,unique historical name or reviewed alias
+2021,Kansas,133,West,unique historical name or reviewed alias
+2021,Eastern Washington,82,West,unique historical name or reviewed alias
+2021,Oregon,228,West,unique historical name or reviewed alias
+2021,VCU,337,West,unique historical name or reviewed alias
+2021,Iowa,127,West,unique historical name or reviewed alias
+2021,Grand Canyon,106,West,unique historical name or reviewed alias

@@ -1,0 +1,6 @@
+{
+  "ambiguity_sha256": "2c301dc55eb2282e1c307f5082181850e12ebffddec3cdf61a672a0e3e089805",
+  "eligibility_sha256": "58accbd7a6720144e10664ad28e9679566829a23cb30295387b6e2a46467324e",
+  "known_before": "Official published final bounds strictly earlier than the broadcast; stored pre-date finals in scope.",
+  "timestamp_rule": "Conservative scheduled broadcast start. A scheduled tip never proves game final availability."
+}

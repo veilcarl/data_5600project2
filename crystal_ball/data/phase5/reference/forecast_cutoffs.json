@@ -1,0 +1,8 @@
+{
+  "2021": {
+    "local_date": "2021-03-14",
+    "scheduled_utc": "2021-03-14T22:00:00Z",
+    "scope": "Scheduled CBS bracket release start, used as a conservative threshold. Exact release-by-game and game completion times are not inferred.",
+    "source": "https://www.cbssports.com/college-basketball/news/ncaa-tournament-2021-march-madness-tv-schedule-tip-off-times-and-selection-sunday-announced/"
+  }
+}

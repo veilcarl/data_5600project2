@@ -1,0 +1,20 @@
+{
+  "comparisons": 6904,
+  "denominator_checks": 6904,
+  "exact_reproduced_leading": true,
+  "folds": "LOSO uses grouped four-fold inner validation. Forward uses the last three earlier inner seasons.",
+  "grid": [
+    0.03,
+    0.3,
+    3.0
+  ],
+  "intercept_and_solver": "Existing Newton ridge and normalized sigmoid. Median and mean imputation estimated inside each fold.",
+  "inventory_sha256": "2a60da32a6b6847c098d0a343edb2e71a61539e9c5266bd933d7e02d527e3494",
+  "labels_sha256": "a66a5ff04fcf230f4c8e1c8c1503af6caa099d8d835aaf6f0726154b86d7d6aa",
+  "max_probability_sum_error": 6.661338147750939e-16,
+  "nested_decisions": 240,
+  "no_external_scoring_acquisition": true,
+  "q025_q975": true,
+  "reserved_outcomes_used": false,
+  "season_bootstrap_draws": 5000
+}

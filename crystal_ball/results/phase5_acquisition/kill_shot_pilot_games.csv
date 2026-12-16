@@ -1,0 +1,61 @@
+season,game_id,date,source,source_game_id,name,home_team_id,away_team_id,period_count,went_to_ot,home_score,away_score,era,archive_period_count,period_count_source,result,failure_reasons,repair_status,event_count,replay_home,replay_away,home_kill_shots,away_kill_shots,home_max_run,away_max_run
+2005,9728,2004-12-23,ncaa,243572579,South Carolina State Bulldogs at South Carolina Gamecocks,272,273,3,True,68,65,2005,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2005,9948,2004-12-30,ncaa,243650249,UT Martin Skyhawks at North Texas Mean Green,211,297,2,False,75,70,2005,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2005,10985,2005-01-23,ncaa,250220098,South Alabama Jaguars at Western Kentucky Hilltoppers,354,271,3,True,79,76,2005,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2005,11148,2005-01-28,ncaa,250272198,Murray State Racers at Eastern Kentucky Colonels,80,189,2,False,73,61,2005,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2005,11397,2005-02-02,ncaa,250322198,Morehead State Eagles at Eastern Kentucky Colonels,80,186,2,False,83,69,2005,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2005,11744,2005-02-10,ncaa,250400258,Florida State Seminoles at Virginia Cavaliers,343,92,2,False,56,55,2005,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2006,15501,2006-01-15,ncaa,260140204,Arizona State Sun Devils at Oregon State Beavers,229,12,3,True,63,65,2006–2009,,matched Phase 5 game export,invalid,final_score_mismatch,authoritative_event_sequence_required,69,63,63,,,,
+2006,16375,2006-02-04,ncaa,260350189,Ohio Bobcats at Bowling Green Falcons,29,222,4,True,90,93,2006–2009,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2006,16622,2006-02-10,ncaa,260402057,Jacksonville Dolphins at Belmont Bruins,23,130,2,False,83,65,2006–2009,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2006,16670,2006-02-11,ncaa,260420097,South Florida Bulls at Louisville Cardinals,154,276,2,False,57,54,2006–2009,,matched Phase 5 game export,valid,,,57,57,54,0,0,6,8
+2006,17712,2006-03-05,ncaa,260642244,Hofstra Pride at George Mason Patriots,97,112,2,False,49,58,2006–2009,,matched Phase 5 game export,valid,,,64,49,58,0,0,6,8
+2007,18267,2006-11-16,ncaa,263192193,Chattanooga Mocs at East Tennessee State Buccaneers,77,50,3,True,71,70,2006–2009,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2007,18617,2006-11-23,ncaa,263270079,Arkansas Razorbacks at Southern Illinois Salukis,280,13,3,True,53,61,2006–2009,,matched Phase 5 game export,valid,,,69,53,61,0,1,7,13
+2007,18933,2006-12-01,ncaa,263342113,Little Rock Trojans at Centenary (LA) Gentlemen,719,148,2,False,69,59,2006–2009,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2007,20134,2007-01-04,ncaa,270030130,Illinois Fighting Illini at Michigan Wolverines,173,120,2,False,71,61,2006–2009,,matched Phase 5 game export,valid,,,74,71,61,1,0,13,8
+2007,21216,2007-01-27,ncaa,270272430,Furman Paladins at UNC Greensboro Spartans,324,95,2,False,69,54,2006–2009,,matched Phase 5 game export,valid,,,67,69,54,2,0,16,6
+2008,24746,2007-12-20,ncaa,273530062,Louisiana Ragin' Cajuns at Hawai'i Rainbow Warriors,110,151,2,False,59,61,2006–2009,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2008,25518,2008-01-13,ncaa,280130227,Duquesne Dukes at Rhode Island Rams,246,75,2,False,80,78,2006–2009,,matched Phase 5 game export,valid,,,86,80,78,0,1,6,10
+2009,28832,2008-11-25,espn,283300084,Saint Joseph's Hawks at Indiana Hoosiers,124,257,2,False,54,80,2006–2009,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2009,29037,2008-11-29,espn,283340008,Florida A&M Rattlers at Arkansas Razorbacks,13,89,2,False,86,61,2006–2009,,matched Phase 5 game export,invalid,final_score_mismatch,authoritative_event_sequence_required,82,85,59,,,,
+2010,34830,2009-12-06,espn,293410104,Bucknell Bison at Boston University Terriers,28,33,2,False,63,53,2010–2014,,matched Phase 5 game export,invalid,final_score_mismatch,authoritative_event_sequence_required,49,54,33,,,,
+2010,37473,2010-02-07,espn,300382458,Northern Arizona Lumberjacks at Northern Colorado Bears,214,213,3,True,70,63,2010–2014,,matched Phase 5 game export,valid,,,78,70,63,2,1,11,13
+2010,37663,2010-02-14,espn,300442250,San Diego Toreros at Gonzaga Bulldogs,104,263,2,False,82,65,2010–2014,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2010,38017,2010-02-20,espn,300510290,Wofford Terriers at Georgia Southern Eagles,101,360,3,True,76,82,2010–2014,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2010,38814,2010-03-12,espn,300700239,Texas Longhorns at Baylor Bears,21,300,2,False,86,67,2010–2014,,matched Phase 5 game export,valid,,,89,86,67,2,0,13,7
+2011,39511,2010-11-20,espn,303242567,UC Riverside Highlanders at SMU Mustangs,253,315,3,True,69,73,2010–2014,,matched Phase 5 game export,valid,,,71,69,73,0,0,8,7
+2011,39737,2010-11-24,espn,303282747,Air Force Falcons at Wofford Terriers,360,2,3,True,66,72,2010–2014,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2011,42005,2011-01-20,espn,310190005,SMU Mustangs at UAB Blazers,312,253,2,False,67,53,2010–2014,,matched Phase 5 game export,invalid,running_score_mismatch,compare_independent_intermediate_scores_before_editing,63,67,53,,,,
+2011,42070,2011-01-21,espn,310202502,Weber State Wildcats at Portland State Vikings,236,349,2,False,71,69,2010–2014,,matched Phase 5 game export,valid,,,72,71,69,1,0,12,8
+2011,44056,2011-03-05,espn,310642132,Georgetown Hoyas at Cincinnati Bearcats,52,99,2,False,69,47,2010–2014,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2012,44928,2011-11-19,espn,313232086,Louisville Cardinals at Butler Bulldogs,35,154,2,False,53,69,2010–2014,,matched Phase 5 game export,valid,,,71,53,69,0,0,5,9
+2012,46098,2011-12-17,espn,313510339,Tennessee Tech Golden Eagles at Evansville Purple Aces,84,299,2,False,70,72,2010–2014,,matched Phase 5 game export,invalid,running_score_mismatch,compare_independent_intermediate_scores_before_editing,87,70,72,,,,
+2012,46347,2011-12-22,espn,313562635,Kennesaw State Owls at Tennessee Tech Golden Eagles,299,135,2,False,81,68,2010–2014,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2012,48504,2012-02-10,espn,320400023,Fresno State Bulldogs at San José State Spartans,266,94,4,True,79,71,2010–2014,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2012,48717,2012-02-15,espn,320450338,UT Martin Skyhawks at Kennesaw State Owls,135,297,3,True,75,76,2010–2014,,matched Phase 5 game export,valid,,,92,75,76,0,0,7,7
+2013,50936,2012-11-30,espn,323342351,Long Beach State Beach at Loyola Marymount Lions,157,149,2,False,70,73,2010–2014,,matched Phase 5 game export,valid,,,72,70,73,0,0,8,8
+2013,52066,2013-01-03,espn,330022382,Florida Gulf Coast Eagles at Mercer Bears,168,91,3,True,77,70,2010–2014,,matched Phase 5 game export,valid,,,77,77,70,0,1,7,10
+2013,54928,2013-03-08,espn,330662261,North Carolina Central Eagles at Hampton Pirates,108,207,2,False,64,68,2010–2014,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2014,55399,2013-11-09,espn,400503854,McNeese Cowboys at Michigan State Spartans,174,166,2,False,98,56,2010–2014,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2014,59827,2014-02-21,espn,400499196,East Tennessee State Buccaneers at Jacksonville Dolphins,130,77,2,False,91,86,2010–2014,,matched Phase 5 game export,invalid,running_score_mismatch,compare_independent_intermediate_scores_before_editing,97,91,86,,,,
+2015,63303,2015-01-06,espn,400595252,Texas State Bobcats at Georgia State Panthers,102,304,4,True,74,77,2015–2019,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2015,63332,2015-01-07,espn,400597316,Arkansas Razorbacks at Georgia Bulldogs,100,13,2,False,75,79,2015–2019,,matched Phase 5 game export,valid,,,83,75,79,0,0,5,7
+2015,63540,2015-01-10,espn,400588411,Xavier Musketeers at Butler Bulldogs,35,363,2,False,88,76,2015–2019,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2015,63830,2015-01-17,espn,400596475,New Hampshire Wildcats at Binghamton Bearcats,25,196,3,True,66,73,2015–2019,,matched Phase 5 game export,valid,,,82,66,73,0,0,9,8
+2016,67695,2015-12-04,espn,400841795,Northern Colorado Bears at UC Riverside Highlanders,315,214,2,False,77,66,2015–2019,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2016,70457,2016-02-06,espn,400847095,McNeese Cowboys at Nicholls Colonels,202,166,2,False,71,56,2015–2019,,matched Phase 5 game export,valid,,,71,71,56,1,0,11,5
+2016,71075,2016-02-20,espn,400841211,Army Black Knights at Navy Midshipmen,192,16,4,True,78,80,2015–2019,,matched Phase 5 game export,valid,,,91,78,80,0,0,8,8
+2016,71687,2016-03-05,espn,400841925,Western Michigan Broncos at Central Michigan Chippewas,46,355,3,True,82,91,2015–2019,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2017,75023,2017-01-14,espn,400919679,Seton Hall Pirates at Providence Friars,240,269,2,False,65,61,2015–2019,,matched Phase 5 game export,valid,,,66,65,61,1,1,15,12
+2018,81144,2018-01-21,espn,400992452,Cal State Fullerton Titans at Long Beach State Beach,149,39,2,False,81,73,2015–2019,,matched Phase 5 game export,valid,,,79,81,73,1,1,10,12
+2021,95059,2020-12-03,espn,401258895,Chicago State Cougars at Eastern Illinois Panthers,79,51,2,False,78,56,2021,2,matched Phase 5 game export,valid,,,70,78,56,0,0,9,8
+2021,95316,2020-12-10,espn,401262284,North Carolina A&T Aggies at VCU Rams,337,206,2,False,95,59,2021,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2021,95366,2020-12-11,espn,401263921,Portland Pilots at Oregon State Beavers,229,235,3,True,86,87,2021,3,matched Phase 5 game export,valid,,,97,86,87,0,1,7,10
+2021,96142,2021-01-02,espn,401257086,Texas State Bobcats at Louisiana Ragin' Cajuns,151,304,3,True,83,77,2021,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2021,96381,2021-01-06,espn,401264262,Tulsa Golden Hurricane at South Florida Bulls,276,311,2,False,51,61,2021,2,matched Phase 5 game export,valid,,,60,51,61,0,0,9,9
+2021,96464,2021-01-09,espn,401253928,California Baptist Lancers at Utah Valley Wolverines,336,36,2,False,77,50,2021,,matched Phase 5 game export,missing,no_scoring_array,authoritative_event_sequence_required,0,,,,,,
+2021,96871,2021-01-16,espn,401253426,East Tennessee State Buccaneers at Furman Paladins,95,77,2,False,78,66,2021,2,matched Phase 5 game export,valid,,,77,78,66,0,0,5,8
+2021,98254,2021-02-13,espn,401257045,Lamar Cardinals at Houston Christian Huskies,115,142,2,False,80,75,2021,3,matched Phase 5 game export,valid,,,86,80,75,1,1,15,11
+2021,98415,2021-02-19,espn,401253768,Saint Mary's Gaels at Gonzaga Bulldogs,104,259,2,False,87,65,2021,2,matched Phase 5 game export,valid,,,80,87,65,2,0,13,7
+2021,98876,2021-02-27,espn,401267054,Southern Illinois Salukis at Loyola Chicago Ramblers,155,280,3,True,65,58,2021,3,matched Phase 5 game export,valid,,,65,65,58,1,1,14,10

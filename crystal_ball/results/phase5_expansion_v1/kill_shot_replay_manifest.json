@@ -1,0 +1,310 @@
+{
+  "game_rows": 81926,
+  "local_only": true,
+  "possession_coverage": "valid observed possessions / all known possessions, scaled by the known-possession game fraction",
+  "prior_identity_conflicts_sha256": "85d7bf0c1a927856674926a7919ea0934c12710921f13ecbeaeec17350a66f3d",
+  "raw_and_outputs": {
+    "scoring/coverage_by_conference.csv": "7616d9ed154f1ef5603822c6254db9a85c0561758c712a5949a5ce0110b4d121",
+    "scoring/coverage_by_opponent_conference.csv": "afc0d2f0f0e926547f2a66076f9ba07801b817cb42b92edd21003e27a7cfb635",
+    "scoring/coverage_by_opponent_id.csv": "2e991bf02bd490fa03422e82735b31467c963d7710ce1938c0f306007dc5433a",
+    "scoring/coverage_by_provider.csv": "9ee9ea0318d4f07d6b59f1b5c28199577fbdbadc467b84af36da4b758736f1b2",
+    "scoring/coverage_by_site.csv": "4385e267bcdf1c804d12ec0c92e950079346cace4c4e654c01deee1e3c049ab7",
+    "scoring/game_scoring_coverage.csv": "930ccdeaf55e9825430905c2fd942c4b616448acfb0f3358519c56dea34b053a",
+    "scoring/team_kill_shot_coverage.csv": "7e2c05bd2417d07fa99ff45a32a4dc6786d0ad23814d722e09bc7927423fac46",
+    "scoring/team_kill_shot_features.csv": "b1464a3fa132e91f2d1de64f1687ab2699ddadab6931ec78856dbca1d9be48b2"
+  },
+  "recent_window_games": 5,
+  "run": "maximal uninterrupted points >= 10, across period boundaries, with period-reset sensitivity",
+  "season_batches": [
+    {
+      "conflicts": 28,
+      "games": 4696,
+      "inputs": {
+        "archive": "836310c5ced754d7c7562c4fb9cbfaa47e91db658c387cb16180609e5f794225",
+        "live": "004b1f6dac5f138630de2c1be7c7947a7129ad66de639d8bf83c7b5d17f3416d"
+      },
+      "season": 2005,
+      "sha256": [
+        "0ae41a1f2b4ee4a4d6da87e5e3299b2e72675d5fc8506d9cbe95721eb0801d36",
+        "b1c3b257a3d295c149ce36c9aaf8c8f2e58011e2090c8647f23558514134e5b5"
+      ],
+      "statuses": {
+        "missing": 4696
+      }
+    },
+    {
+      "conflicts": 31,
+      "games": 4752,
+      "inputs": {
+        "archive": "3fd80de5af90b65070b25dfaa18a91a39ed3dcb93f74965268b29ca29b4f6ae0",
+        "live": "5974076ca7356196b150a925899c966e7995620e0dc56bd7c3585dda9635bd23"
+      },
+      "season": 2006,
+      "sha256": [
+        "1ca8a0fe0f8fac1416b0bedd937df03ec15a218ba959bfecdc1f4e984ab8d645",
+        "fdd36c7f1d7566593ae789548f3c4b40b991031bc806320a9b717b058767fe75"
+      ],
+      "statuses": {
+        "invalid": 150,
+        "missing": 3732,
+        "valid": 870
+      }
+    },
+    {
+      "conflicts": 30,
+      "games": 5040,
+      "inputs": {
+        "archive": "b3bdbd9aa373a1ffb00421ec50d1fdee8e5b2ece9d47c9c3f277188827d2b6ed",
+        "live": "c3722e1ca88a6c55f37ad35a9e1491cf2d9652e4110255be2069fcb45c34f998"
+      },
+      "season": 2007,
+      "sha256": [
+        "e3f2e4466756a7e2ee1580febe9ea761673cb95fd5330d0b08bbc69c4744a894",
+        "f4db65b8e1e10fe915cd89667685f518c8ae076d1a5e3ad00b9a0ae3cfca0941"
+      ],
+      "statuses": {
+        "invalid": 150,
+        "missing": 3523,
+        "valid": 1367
+      }
+    },
+    {
+      "conflicts": 30,
+      "games": 5009,
+      "inputs": {
+        "archive": "a258ae829a8fc103fd8485cd01982e29af231ca347afb6f8641fb1eabb3f91db",
+        "live": "cef79dc71b363c98310b88b2b87d6009892b293f94069875baf2b8a73f57eeed"
+      },
+      "season": 2008,
+      "sha256": [
+        "385fcb1bcd95634e9abfe1cc37cadf2d6632b719e23649cce7a77a0ff83958f2",
+        "621ce1370a05631e57f5a08a78faa7148b51474d9df16a7479d35efa38f7e9a7"
+      ],
+      "statuses": {
+        "invalid": 212,
+        "missing": 2424,
+        "valid": 2373
+      }
+    },
+    {
+      "conflicts": 33,
+      "games": 5249,
+      "inputs": {
+        "archive": "d91006dcbe2000d1e76cd095c4edaaedacb4befcbe3a62d8105a07f8fde80460",
+        "live": "b084bba2c3bbb4e2f575ccf964b8052c05d843063426a5a7753f2e96c698519b"
+      },
+      "season": 2009,
+      "sha256": [
+        "12629407209db70c5cd359e50b09274f825acf04d2b800da3828d0d9e83e2666",
+        "bb75932886211ab39c2ac8f2841cf812293f6f5e772481e668241ac3d9aaa70e"
+      ],
+      "statuses": {
+        "invalid": 593,
+        "missing": 1898,
+        "valid": 2758
+      }
+    },
+    {
+      "conflicts": 30,
+      "games": 5264,
+      "inputs": {
+        "archive": "468ed6c9465e9d86ca37a9aadcddcbb5ff75e7eee90bdec403a7c4dbc5840103",
+        "live": "85592b058e4d0f21975e4639684b3186396e56a83c8542e960750e09b7110bf4"
+      },
+      "season": 2010,
+      "sha256": [
+        "2ecc6585dc012d520a08c4624553cb286dbe60648006a8f43c6bdcde2fae18fc",
+        "d6a57778e031abfe1a9099fb9ef60135dcd6247250a1507b948ab38586ed95b2"
+      ],
+      "statuses": {
+        "invalid": 410,
+        "missing": 1778,
+        "valid": 3076
+      }
+    },
+    {
+      "conflicts": 31,
+      "games": 5246,
+      "inputs": {
+        "archive": "b3fd3571169545c23b8b65691bfca3bdf40049cf6a87a5917b77eaf78ec0e6cd",
+        "live": "3861d412a1a669c418d94df23f99d101bb255499d40959b803f410c6d8633f75"
+      },
+      "season": 2011,
+      "sha256": [
+        "12bf7f00c5ee6cec6c3aa73236a410931534e6c15fda5e1b8f4e108bd57fc3c9",
+        "9c24fc9941824898d96e7f57464df8125327b895cbb35cdc9867f478a6e3eaf0"
+      ],
+      "statuses": {
+        "invalid": 567,
+        "missing": 1998,
+        "valid": 2681
+      }
+    },
+    {
+      "conflicts": 31,
+      "games": 5192,
+      "inputs": {
+        "archive": "6fd4968efc6cedd1e04b6c2916ce0803c9f91a11728e4e27a0b8b556485d4d61",
+        "live": "30f15f4e35ef2bea1d0383e812deabf92d7072ebee74d78c3bce0563756fee55"
+      },
+      "season": 2012,
+      "sha256": [
+        "095091a434e6c6f2b03caefb7e39083e21bcf4f85e8c042de761a9af2feccc3e",
+        "80bcd39e8a9d6d4a657d2be188222107d6d850e01068b01b5257aab3fb34f623"
+      ],
+      "statuses": {
+        "invalid": 309,
+        "missing": 2446,
+        "valid": 2437
+      }
+    },
+    {
+      "conflicts": 32,
+      "games": 5270,
+      "inputs": {
+        "archive": "301fe3bd52cb195d86247fba0980077ce3f719bed2d42b08565fc9883956f57b",
+        "live": "250ac99d0ab2fd4f0f07a9f1c9645a6f5acc7ee908bf9e4f5d58da53219b756b"
+      },
+      "season": 2013,
+      "sha256": [
+        "f45edd581b2b039c9b04380cd1629535943ab35e84bd4b7f94713f8ba2594577",
+        "393f814d3e918388b34a10a70d99aa6e9c33b07aacc821f7e36d75d3b98619bb"
+      ],
+      "statuses": {
+        "invalid": 290,
+        "missing": 2168,
+        "valid": 2812
+      }
+    },
+    {
+      "conflicts": 31,
+      "games": 5362,
+      "inputs": {
+        "archive": "81b056ed97d11c7dd6557e7eb403ff5b561a5f7bfc6e44b7bcf79d3afa14aca6",
+        "live": "0d2d10d73a60e59c38a69dcb8f1122827474ad5909050a4282e2bf4a0dc7f40c"
+      },
+      "season": 2014,
+      "sha256": [
+        "5f0d6dd77b19baf46169a4f0aa2d21d8592a0ba5d4ce62f91621f5397bfb2209",
+        "fec741966f129b554e164634afaea68c798e2ba114754033629d9a76c9e00d0d"
+      ],
+      "statuses": {
+        "invalid": 304,
+        "missing": 747,
+        "valid": 4311
+      }
+    },
+    {
+      "conflicts": 32,
+      "games": 5354,
+      "inputs": {
+        "archive": "f78565092b5fd1fc75763519a4a963a0cf7dbd008d894e396255a8db3888a647",
+        "live": "417bbf44881321f4eb310070feabff4ef8befd52a17aabe006436c95319bc290"
+      },
+      "season": 2015,
+      "sha256": [
+        "89dd305d48802937cc447174732b32231e360e0109472064bbb16a71db1569fe",
+        "d56d7a81dd9e9941c5db617c1c36d5cc3de48b5eb63788b885e77f471c220cb1"
+      ],
+      "statuses": {
+        "invalid": 642,
+        "missing": 618,
+        "valid": 4094
+      }
+    },
+    {
+      "conflicts": 31,
+      "games": 5369,
+      "inputs": {
+        "archive": "5ecda11db4c9d3bbeeb1816b4cd8f176340ce825e548341216deaffa3cb34bba",
+        "live": "fcad67fe5a3a568647e1322e0ad7a2c98e7f6e358991a699f2297df4a8c4e67e"
+      },
+      "season": 2016,
+      "sha256": [
+        "199c9cdfee551cc3ca6ccc6f7fddf5d1000de54354249e9cc99fec993a2dead8",
+        "674d70d14178242ea9959d4c93f656eee9dbc30b7e496d184a2e5aff72720a6c"
+      ],
+      "statuses": {
+        "invalid": 332,
+        "missing": 498,
+        "valid": 4539
+      }
+    },
+    {
+      "conflicts": 31,
+      "games": 5395,
+      "inputs": {
+        "archive": "bb495d468d44140405ece09aaf221a6e27e037d900defcde5ac261ce362b7f5c",
+        "live": "215d2297d83366c728d4ae53230787fc82100b5234988be971bf8ccf802eed92"
+      },
+      "season": 2017,
+      "sha256": [
+        "174dce6b2a016980c87c77c2dda24f1087c30bb2aaaf6f3eb2399a6b4327e45b",
+        "0db09c965d11784ead824c602eb2ff5947e011e40178a8c8d16e5bb1262abd46"
+      ],
+      "statuses": {
+        "invalid": 310,
+        "missing": 430,
+        "valid": 4655
+      }
+    },
+    {
+      "conflicts": 33,
+      "games": 5406,
+      "inputs": {
+        "archive": "dfb8215e42123396c0b9036a9d24a7fff249265a7c70fecaa207abd27e0a7cda",
+        "live": "e29ab35163bda3ac2500526855f93d194dc7c008c2c4ace8897d350722cf6d1a"
+      },
+      "season": 2018,
+      "sha256": [
+        "f61ffdd3db6ebaf94e9679fbb99eb6762f084396a26b12eeaeacfb37a1b1dc5e",
+        "56d6b71de814273a7844a0496e71cd4e1613d42dc7a0ccd0335b7e83ac3c56ea"
+      ],
+      "statuses": {
+        "invalid": 442,
+        "missing": 366,
+        "valid": 4598
+      }
+    },
+    {
+      "conflicts": 29,
+      "games": 5463,
+      "inputs": {
+        "archive": "c91be18533822ac86ba88d0b98e7902d72e02c046695abc916446a4961ef1f63",
+        "live": "59a9fdfd9a55dfeb0bb0b2cb3e4d5efb315a14f21d0639c22d41caf0dae7d0ab"
+      },
+      "season": 2019,
+      "sha256": [
+        "b546bfd1f2bb5113d1b2eb675772830318b64e6ec37fa1808d1c2f9052f467ea",
+        "4a2dd64dd4c66444f445371b773395d3ce8b832200af7f3f68288adf853d8b83"
+      ],
+      "statuses": {
+        "invalid": 831,
+        "missing": 518,
+        "valid": 4114
+      }
+    },
+    {
+      "conflicts": 20,
+      "games": 3859,
+      "inputs": {
+        "archive": "4887572b9218a3c63cba5ea951e79dc128c72e4504b6d3b2de4e85c555b4ed9a",
+        "live": "e9890d592677f539beb8c345acd2df587f922cf8b5f5941a04b0b9dd1d100e05"
+      },
+      "season": 2021,
+      "sha256": [
+        "7b9d839f41b5eb9d10bb9c460979b0ba219432175abc766137b7ed92dbfdff77",
+        "5214c4843c2563c7ea81b10c0c36b6e0e600656bb67fb0a58dff92cb7eb587c7"
+      ],
+      "statuses": {
+        "invalid": 814,
+        "missing": 232,
+        "valid": 2813
+      }
+    }
+  ],
+  "season_dual_90": 0,
+  "strict_cutoff_sha256": "58accbd7a6720144e10664ad28e9679566829a23cb30295387b6e2a46467324e",
+  "team_rows": 5531,
+  "team_seasons_dual_90": 705
+}

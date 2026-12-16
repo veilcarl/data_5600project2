@@ -1,0 +1,42 @@
+{
+  "sample_season": 2010,
+  "first_batch": {
+    "capture_elapsed_seconds": 13.96,
+    "capture_max_rss_kib": 100432,
+    "replay_elapsed_seconds": 5.31,
+    "replay_max_rss_kib": 896836,
+    "bytes": 16247219
+  },
+  "remaining_capture": {
+    "seconds": 122.47,
+    "max_rss_kib": 122536
+  },
+  "remaining_replay": {
+    "seconds": 66.78,
+    "max_rss_kib": 1172840
+  },
+  "team_box_export": {
+    "seconds": 6.49,
+    "max_rss_kib": 18316
+  },
+  "cutoff_first_build": {
+    "seconds": 9.33,
+    "max_rss_kib": 214976
+  },
+  "player_quality_final": {
+    "seconds": 31.07,
+    "max_rss_kib": 275788
+  },
+  "rating_prototype_final": {
+    "seconds": 48.83,
+    "max_rss_kib": 232516
+  },
+  "kaggle_game_reconciliation": {
+    "seconds": 6.71,
+    "max_rss_kib": 1110092
+  },
+  "kaggle_massey": {
+    "seconds": 7.85,
+    "max_rss_kib": 224816
+  }
+}

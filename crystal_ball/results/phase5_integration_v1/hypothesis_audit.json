@@ -1,0 +1,7 @@
+{
+  "descriptive_only": true,
+  "hard_eliminations": false,
+  "hypotheses": 33,
+  "positive_censoring_rule": "A positive lower bound can establish prior participation; a censored zero cannot establish none.",
+  "source_opener_parity_entrants": 1011
+}

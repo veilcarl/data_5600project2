@@ -1,0 +1,7 @@
+season,team,sampled_measurements,corroborated,provisional,point_or_minute_conflicts,missing_or_ambiguous,corroborated_minute_pct,timeline
+2005,Gonzaga,5,3,2,0,0,42.22,contemporaneous_pre_cutoff
+2006,George Mason,5,0,5,0,0,0.0,season_specific_roster_posted_after_cutoff
+2013,Florida Gulf Coast,5,5,0,0,0,68.91,season_specific_roster_page; table release time unknown
+2013,Indiana,6,6,0,0,0,81.84,season_specific_roster; contemporaneous team notes corroborate
+2021,Oral Roberts,5,4,1,0,0,56.15,season_specific_roster_page; table release time unknown
+2021,Gonzaga,5,5,0,0,0,71.82,season_specific_roster_page; table release time unknown

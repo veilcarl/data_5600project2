@@ -1,0 +1,19 @@
+{
+  "ncaa_di_records_ap": {
+    "url": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/D1.pdf",
+    "accessed_on": "2026-11-27",
+    "rights": "NCAA.org permits individual local personal noncommercial downloads with notices retained. Original private cache; only factual rank and date extracts for research.",
+    "terms_url": "https://www.ncaa.org/terms-of-service/"
+  },
+  "bracket_2013": {
+    "url": "https://fightingillini.com/documents/download/2013/3/17/ncaa-tournament-bracket-2013.pdf",
+    "accessed_on": "2026-11-27",
+    "rights": "Public university distribution of printable NCAA bracket, local research copy; no republication."
+  },
+  "bracket_2021": {
+    "url": "https://www.ncaa.com/_flysystem/public-s3/files/2021-03/2021-ncaa-bracket-march-madness.pdf",
+    "accessed_on": "2026-11-27",
+    "rights": "Public official printable bracket PDF, no commercial use without written NCAA permission. Local research copy only.",
+    "terms_url": "https://www.ncaa.com/tos"
+  }
+}

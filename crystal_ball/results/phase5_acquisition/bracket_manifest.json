@@ -1,0 +1,12 @@
+{
+  "field_rows": 269,
+  "graph_slots": 265,
+  "source_evidence": "data/raw/phase5/evidence/announced_bracket_evidence.json",
+  "validated_seasons": [
+    2005,
+    2013,
+    2019,
+    2021
+  ],
+  "validation": "Seed and play-in parity with v3; only announced left/right slot routing and sites"
+}

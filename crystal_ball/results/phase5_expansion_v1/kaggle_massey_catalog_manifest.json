@@ -1,0 +1,10 @@
+{
+  "distinct_system_codes": 197,
+  "first_source_season": 2003,
+  "last_source_season": 2026,
+  "post2021_or_2020_rank_values_processed": false,
+  "rows": 5865001,
+  "scope": "Header plus season, system code and labeled day only. No later ranks or outcomes applied.",
+  "season_system_pairs": 1385,
+  "selection_weight": 0
+}

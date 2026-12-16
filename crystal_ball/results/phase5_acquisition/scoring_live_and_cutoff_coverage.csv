@@ -1,0 +1,17 @@
+season,archive_array_missing_in_live,array_length_differences_on_matched_game,legacy_same_day_candidate_completion_field,legacy_same_day_completion_unverified,legacy_same_day_games,legacy_same_day_with_live_match,legacy_same_day_with_start,live_archive_numeric_id_conflicts,live_archive_verified_overlap,live_array_outside_archive_match,live_games,live_new_array_on_matched_game,live_normalized_event_games,live_other_play_arrays,live_scoring_arrays
+2005,0,0,0,11,11,11,0,28,4555,0,4696,0,0,0,0
+2006,0,0,0,12,12,12,0,31,4615,20,4752,0,0,0,1020
+2007,0,0,0,10,10,10,0,30,4897,23,5040,0,0,0,1517
+2008,0,0,0,10,10,10,0,30,4863,19,5009,0,0,0,2585
+2009,0,0,0,9,9,9,0,33,5101,32,5249,0,0,0,3351
+2010,0,0,0,10,10,10,0,30,5129,24,5264,0,0,0,3486
+2011,0,0,0,10,10,10,0,31,5129,26,5246,0,0,0,3248
+2012,0,0,0,11,11,11,0,31,5071,11,5192,0,0,0,2746
+2013,0,0,0,10,10,10,0,32,5147,16,5270,0,0,0,3102
+2014,0,0,0,11,11,11,0,31,5232,30,5362,0,0,0,4615
+2015,0,0,0,12,12,12,0,32,5227,30,5354,0,0,0,4736
+2016,0,0,0,12,12,12,0,31,5245,31,5369,0,0,0,4871
+2017,0,0,0,14,14,14,0,31,5271,31,5395,30,0,0,4965
+2018,0,0,0,13,13,13,0,33,5280,32,5406,0,0,0,5040
+2019,0,0,0,13,13,13,0,29,5336,28,5463,0,0,0,4945
+2021,0,0,0,13,13,13,0,20,3797,19,3859,0,0,0,3627

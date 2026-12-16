@@ -1,0 +1,31 @@
+{
+  "ambiguity": "Date only locates and corroborates candidate identities; unproven advances are not played wins.",
+  "classifier": "Explicit archived tournament ID or named tournament note",
+  "scope": [
+    {
+      "conference": "Big Ten",
+      "season": 2005,
+      "source": "https://nextgen.bigten.org/api/media/file/147055ea-2770-4dd4-bf33-9b7e369674c1-2025_20Big_20Ten_20Men_s_20Basketball_20Tournament_20Record_20Book.pdf"
+    },
+    {
+      "conference": "WCC",
+      "season": 2013,
+      "source": "https://wccsports.com/sports/2018/6/27/_ot_13_wcc_tournament_central_html.aspx"
+    },
+    {
+      "conference": "ACC",
+      "season": 2021,
+      "source": "https://theacc.com/stats.aspx?path=mbball&year=2020"
+    },
+    {
+      "conference": "Ivy",
+      "season": 2005,
+      "source": "https://ivyleague.com/news/2017/3/14/3_14_2017_859.aspx?path=mbball"
+    },
+    {
+      "conference": "Ivy",
+      "season": 2021,
+      "source": "https://ivyleague.com/news/2020/11/12/general-ivy-league-outlines-intercollegiate-athletics-plans-no-competition-for-winter-sports.aspx"
+    }
+  ]
+}

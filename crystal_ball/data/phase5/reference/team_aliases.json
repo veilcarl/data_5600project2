@@ -1,0 +1,27 @@
+{
+  "all": {
+    "uconn": "Connecticut",
+    "uni": "Northern Iowa",
+    "southerncalifornia": "USC",
+    "southerncal": "USC",
+    "southernill": "Southern Illinois",
+    "olemiss": "Mississippi",
+    "saintmarysca": "Saint Mary's",
+    "stjohnsny": "St. John's",
+    "middletenn": "Middle Tennessee",
+    "northcarolinastate": "NC State",
+    "fgcu": "Florida Gulf Coast",
+    "vmi": "VMI",
+    "lmut": "Loyola Marymount",
+    "michiganstate": "Michigan St.",
+    "arizonastate": "Arizona St.",
+    "ohiostate": "Ohio St.",
+    "mississippistate": "Mississippi St.",
+    "kansasstate": "Kansas St.",
+    "sandiegostate": "San Diego St.",
+    "oklahomastate": "Oklahoma St.",
+    "wichitastate": "Wichita St.",
+    "iowastate": "Iowa St.",
+    "floridastate": "Florida St."
+  }
+}

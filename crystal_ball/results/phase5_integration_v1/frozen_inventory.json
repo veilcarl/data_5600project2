@@ -1,0 +1,4365 @@
+{
+  "conservative_tolerance": 0.05,
+  "dictionary_sha256": "7094decfd2b547b9a6e7bbf25575840e5393c59280a322f697b829e3ae300fe9",
+  "fixed_penalty": 0.3,
+  "forward_minimum_years": {
+    "full": 8,
+    "restricted": 4
+  },
+  "inventory_source_sha256": "c9da815ee980d0e18f55973ac56220248c04a8ba444fd300843db669c21a7ec5",
+  "labels_loaded": false,
+  "nested_pools": {
+    "academic": [
+      "P03",
+      "P05",
+      "P06",
+      "B12_fixed",
+      "seed_efficiency",
+      "P03_raw_trap",
+      "P03_raw_trap+top2_unranked",
+      "P05_raw_trap",
+      "P05__group_A",
+      "P05__group_B",
+      "P05__group_C",
+      "P05__group_D",
+      "P05__group_E",
+      "P05__group_F",
+      "P05__group_G",
+      "P05__group_H",
+      "P05__group_I",
+      "P05__group_J",
+      "P05__group_K",
+      "P03_raw_trap+top2_unranked__group_A",
+      "P03_raw_trap+top2_unranked__group_B",
+      "P03_raw_trap+top2_unranked__group_C",
+      "P03_raw_trap+top2_unranked__group_D",
+      "P03_raw_trap+top2_unranked__group_E",
+      "P03_raw_trap+top2_unranked__group_F",
+      "P03_raw_trap+top2_unranked__group_G",
+      "P03_raw_trap+top2_unranked__group_H",
+      "P03_raw_trap+top2_unranked__group_I",
+      "P03_raw_trap+top2_unranked__group_J",
+      "P03_raw_trap+top2_unranked__group_K",
+      "P03_raw_trap+top2_unranked__career_and_conference",
+      "P03_raw_trap+top2_unranked__rotation_and_cast",
+      "P03_raw_trap+top2_unranked__star_and_continuity",
+      "P03_raw_trap+top2_unranked__balanced_level_and_movement",
+      "P03_raw_trap+top2_unranked__compact_mixed",
+      "P03_raw_trap+top2_unranked__compact_local",
+      "P05_raw_trap__career_and_conference",
+      "P05_raw_trap__rotation_and_cast",
+      "P05_raw_trap__star_and_continuity",
+      "P05_raw_trap__balanced_level_and_movement",
+      "P05_raw_trap__compact_mixed",
+      "P05_raw_trap__compact_local"
+    ],
+    "ap_free": [
+      "P05",
+      "B12_fixed",
+      "seed_efficiency",
+      "P05_raw_trap",
+      "P05__group_A",
+      "P05__group_B",
+      "P05__group_C",
+      "P05__group_D",
+      "P05__group_E",
+      "P05__group_F",
+      "P05__group_G",
+      "P05__group_H",
+      "P05__group_I",
+      "P05__group_J",
+      "P05_raw_trap__career_and_conference",
+      "P05_raw_trap__rotation_and_cast",
+      "P05_raw_trap__star_and_continuity",
+      "P05_raw_trap__balanced_level_and_movement",
+      "P05_raw_trap__compact_mixed",
+      "P05_raw_trap__compact_local"
+    ],
+    "balanced_consensus": [
+      "P03",
+      "P05",
+      "P06",
+      "B12_fixed",
+      "seed_efficiency",
+      "P03_raw_trap",
+      "P03_raw_trap+top2_unranked",
+      "P05_raw_trap",
+      "P05__group_A",
+      "P05__group_B",
+      "P05__group_C",
+      "P05__group_D",
+      "P05__group_E",
+      "P05__group_F",
+      "P05__group_G",
+      "P05__group_H",
+      "P05__group_J",
+      "P05__group_K",
+      "P03_raw_trap+top2_unranked__group_A",
+      "P03_raw_trap+top2_unranked__group_B",
+      "P03_raw_trap+top2_unranked__group_C",
+      "P03_raw_trap+top2_unranked__group_D",
+      "P03_raw_trap+top2_unranked__group_E",
+      "P03_raw_trap+top2_unranked__group_F",
+      "P03_raw_trap+top2_unranked__group_G",
+      "P03_raw_trap+top2_unranked__group_H",
+      "P03_raw_trap+top2_unranked__group_J",
+      "P03_raw_trap+top2_unranked__group_K",
+      "P03_raw_trap+top2_unranked__career_and_conference",
+      "P03_raw_trap+top2_unranked__rotation_and_cast",
+      "P03_raw_trap+top2_unranked__star_and_continuity",
+      "P03_raw_trap+top2_unranked__balanced_level_and_movement",
+      "P03_raw_trap+top2_unranked__compact_mixed",
+      "P03_raw_trap+top2_unranked__compact_local",
+      "P05_raw_trap__career_and_conference",
+      "P05_raw_trap__rotation_and_cast",
+      "P05_raw_trap__star_and_continuity",
+      "P05_raw_trap__balanced_level_and_movement",
+      "P05_raw_trap__compact_mixed",
+      "P05_raw_trap__compact_local"
+    ],
+    "macfax_only": [
+      "P05",
+      "P05_raw_trap",
+      "B12_fixed",
+      "seed_efficiency",
+      "P05__group_D",
+      "P05__group_E",
+      "P05__group_F",
+      "P05__group_G",
+      "P05__rotation_and_cast",
+      "P05__star_and_continuity",
+      "P05__compact_local",
+      "P05_raw_trap__rotation_and_cast",
+      "P05_raw_trap__star_and_continuity",
+      "P05_raw_trap__compact_local"
+    ],
+    "strict_snapshot": [
+      "snap_C_core",
+      "snap_C_trap",
+      "snap_C_recent",
+      "snap_C_geometry",
+      "snap_C_local_player",
+      "snap_C_local_star",
+      "snap_C_local_return"
+    ]
+  },
+  "predictors_sha256": "0835ddf719a30771fabf890d7ef69b8ee6a5bf32caee2707d21cf845db3751b5",
+  "primary_pool_has_no_kill_shots": true,
+  "quality_window_diagnostics": {
+    "kill_fraction_by_season": {
+      "2005": 0.0,
+      "2006": 0.0,
+      "2007": 0.046153846153846156,
+      "2008": 0.15384615384615385,
+      "2009": 0.03076923076923077,
+      "2010": 0.03076923076923077,
+      "2011": 0.0,
+      "2012": 0.0,
+      "2013": 0.0,
+      "2014": 0.4411764705882353,
+      "2015": 0.4117647058823529,
+      "2016": 0.6029411764705882,
+      "2017": 0.6617647058823529,
+      "2018": 0.6617647058823529,
+      "2019": 0.3382352941176471,
+      "2021": 0.14705882352941177
+    },
+    "starter_fraction_by_season": {
+      "2005": 0.0,
+      "2006": 0.1076923076923077,
+      "2007": 0.046153846153846156,
+      "2008": 0.3230769230769231,
+      "2009": 0.5230769230769231,
+      "2010": 0.49230769230769234,
+      "2011": 0.6470588235294118,
+      "2012": 0.10294117647058823,
+      "2013": 0.058823529411764705,
+      "2014": 1.0,
+      "2015": 1.0,
+      "2016": 1.0,
+      "2017": 1.0,
+      "2018": 0.9558823529411765,
+      "2019": 0.9411764705882353,
+      "2021": 0.9264705882352942
+    }
+  },
+  "ridge_grid": [
+    0.03,
+    0.3,
+    3.0
+  ],
+  "specs": {
+    "B12_fixed": {
+      "category": "reference",
+      "columns": [
+        "adj_em",
+        "wab_z",
+        "sos_rank"
+      ],
+      "preprocess": "median",
+      "reference": "B12_fixed",
+      "window": "full"
+    },
+    "P03": {
+      "category": "reference",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__ap_rank_change": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "ap_rank_change"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_first_observed": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_first_observed"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_first_program": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_first_program"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_prev_appearances": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_prev_appearances"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_prev_elite_eight": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_prev_elite_eight"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_prev_final_fours": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_prev_final_fours"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_prev_sweet_sixteen": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_prev_sweet_sixteen"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_prev_titles": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_prev_titles"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_prev_wins": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_prev_wins"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_program_year": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_program_year"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_years10": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_years10"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__coach_years_lower": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_years_lower"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__conf_admin": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "conf_admin"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__conf_advancement": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "conf_advancement"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__conf_first_lost": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "conf_first_lost"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__conf_margin": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "conf_margin"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__conf_margin_adjusted": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "conf_margin_adjusted"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__conf_rest": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__conf_title": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "conf_title"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_A": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_years_lower",
+        "coach_program_year",
+        "coach_first_program"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_B": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "coach_prev_appearances",
+        "coach_prev_final_fours"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_C": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "conf_first_lost",
+        "conf_margin_adjusted",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_D": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_rotation",
+        "pq_ts"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_E": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_star",
+        "pq_cast",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_F": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_return",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_G": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_bench"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_H": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_median",
+        "massey_bal_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_I": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_av_median",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_J": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_iqr",
+        "massey_bal_recent_rank_improvement_per_week",
+        "massey_bal_season_rank_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__group_K": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pre_rank",
+        "pre_ranked"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_av_mean": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_av_mean"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_av_median": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_av_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_av_top_10_share": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_early_rank_improvement": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_early_rank_improvement"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_field_rank_minus_seed_midpoint": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_field_rank_minus_seed_midpoint"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_iqr": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_iqr"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_mean": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_mean"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_median": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_recent_rank_improvement_per_week": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_recent_rank_improvement_per_week"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_sd": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_season_rank_sd": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_season_rank_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_top_10_share": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_top_25_share": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_top_25_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__massey_bal_top_5_share": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "massey_bal_top_5_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_bench": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_bench"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_cast": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_cast"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_depth": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_dispersion": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_dispersion"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_gap": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_gap"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_retained": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_return": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_return"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_rotation": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_rotation"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_second": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_second"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_star": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_star"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_top3": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_top3"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_top8": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_top8"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_transfer": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_transfer"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pq_ts": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pq_ts"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pre_rank": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pre_rank"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pre_ranked": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pre_ranked"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__pre_unranked_top2": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "pre_unranked_top2"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03__preseason_vote_points": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "preseason_vote_points"
+      ],
+      "preprocess": "median",
+      "reference": "P03",
+      "window": "full"
+    },
+    "P03_raw_trap": {
+      "category": "reference",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked": {
+      "category": "reference",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__ap_rank_change": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "ap_rank_change"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__balanced_level_and_movement": {
+      "category": "combined",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "massey_bal_recent_rank_improvement_per_week"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__career_and_conference": {
+      "category": "combined",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_first_observed": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_first_observed"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_first_program": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_first_program"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_prev_appearances": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_prev_appearances"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_prev_elite_eight": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_prev_elite_eight"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_prev_final_fours": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_prev_final_fours"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_prev_sweet_sixteen": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_prev_sweet_sixteen"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_prev_titles": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_prev_titles"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_prev_wins": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_prev_wins"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_program_year": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_program_year"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_years10": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years10"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__coach_years_lower": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__compact_local": {
+      "category": "combined",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation",
+        "pq_gap",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__compact_mixed": {
+      "category": "combined",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_program_year",
+        "conf_first_lost",
+        "pq_rotation",
+        "massey_bal_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__conf_admin": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "conf_admin"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__conf_advancement": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "conf_advancement"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__conf_first_lost": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "conf_first_lost"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__conf_margin": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "conf_margin"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__conf_margin_adjusted": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "conf_margin_adjusted"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__conf_rest": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__conf_title": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "conf_title"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_A": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_program_year",
+        "coach_first_program"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_B": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_prev_appearances",
+        "coach_prev_final_fours"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_C": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "conf_first_lost",
+        "conf_margin_adjusted",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_D": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation",
+        "pq_ts"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_E": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_star",
+        "pq_cast",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_F": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_return",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_G": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_bench"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_H": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_median",
+        "massey_bal_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_I": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_av_median",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_J": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_iqr",
+        "massey_bal_recent_rank_improvement_per_week",
+        "massey_bal_season_rank_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__group_K": {
+      "category": "family",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pre_rank",
+        "pre_ranked"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_av_mean": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_av_mean"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_av_median": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_av_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_av_top_10_share": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_early_rank_improvement": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_early_rank_improvement"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_field_rank_minus_seed_midpoint": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_field_rank_minus_seed_midpoint"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_iqr": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_iqr"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_mean": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_mean"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_median": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_recent_rank_improvement_per_week": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_recent_rank_improvement_per_week"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_sd": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_season_rank_sd": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_season_rank_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_top_10_share": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_top_25_share": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_top_25_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__massey_bal_top_5_share": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_top_5_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_bench": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_bench"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_cast": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_cast"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_depth": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_dispersion": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_dispersion"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_gap": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_gap"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_retained": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_return": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_return"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_rotation": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_second": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_second"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_star": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_star"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_top3": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_top3"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_top8": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_top8"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_transfer": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_transfer"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pq_ts": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_ts"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pre_rank": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pre_rank"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__pre_ranked": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pre_ranked"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__preseason_vote_points": {
+      "category": "individual",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "preseason_vote_points"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__rotation_and_cast": {
+      "category": "combined",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation",
+        "pq_gap",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked__star_and_continuity": {
+      "category": "combined",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_star",
+        "pq_cast",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked_available4_median": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_av_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked_available7_median": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_av7_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked_available4_median",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked_balanced4_median": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked_balanced7_median": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_bal7_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked_balanced4_median",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked_historical_roster_median": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "massey_prior_panel_median"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked_balanced4_median",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked_mean_impute": {
+      "category": "imputation_sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_star",
+        "pq_cast",
+        "pq_depth",
+        "pq_return",
+        "pq_retained"
+      ],
+      "preprocess": "mean",
+      "reference": "P03_raw_trap+top2_unranked_median_impute",
+      "window": "full"
+    },
+    "P03_raw_trap+top2_unranked_median_impute": {
+      "category": "imputation_sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_star",
+        "pq_cast",
+        "pq_depth",
+        "pq_return",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "P05": {
+      "category": "reference",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__ap_rank_change": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "ap_rank_change"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__balanced_level_and_movement": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "massey_bal_recent_rank_improvement_per_week"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__career_and_conference": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_first_observed": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_first_observed"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_first_program": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_first_program"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_prev_appearances": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_prev_appearances"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_prev_elite_eight": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_prev_elite_eight"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_prev_final_fours": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_prev_final_fours"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_prev_sweet_sixteen": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_prev_sweet_sixteen"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_prev_titles": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_prev_titles"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_prev_wins": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_prev_wins"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_program_year": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_program_year"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_years10": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_years10"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__coach_years_lower": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_years_lower"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__compact_local": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_rotation",
+        "pq_gap",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__compact_mixed": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_program_year",
+        "conf_first_lost",
+        "pq_rotation",
+        "massey_bal_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__conf_admin": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "conf_admin"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__conf_advancement": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "conf_advancement"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__conf_first_lost": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "conf_first_lost"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__conf_margin": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "conf_margin"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__conf_margin_adjusted": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "conf_margin_adjusted"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__conf_rest": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__conf_title": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "conf_title"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_A": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_years_lower",
+        "coach_program_year",
+        "coach_first_program"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_B": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "coach_prev_appearances",
+        "coach_prev_final_fours"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_C": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "conf_first_lost",
+        "conf_margin_adjusted",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_D": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_rotation",
+        "pq_ts"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_E": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_star",
+        "pq_cast",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_F": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_return",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_G": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_bench"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_H": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_median",
+        "massey_bal_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_I": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_av_median",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_J": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_iqr",
+        "massey_bal_recent_rank_improvement_per_week",
+        "massey_bal_season_rank_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__group_K": {
+      "category": "family",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pre_rank",
+        "pre_ranked"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_av_mean": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_av_mean"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_av_median": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_av_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_av_top_10_share": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_early_rank_improvement": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_early_rank_improvement"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_field_rank_minus_seed_midpoint": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_field_rank_minus_seed_midpoint"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_iqr": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_iqr"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_mean": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_mean"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_median": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_recent_rank_improvement_per_week": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_recent_rank_improvement_per_week"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_sd": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_season_rank_sd": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_season_rank_sd"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_top_10_share": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_top_25_share": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_top_25_share"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__massey_bal_top_5_share": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_top_5_share"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_bench": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_bench"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_cast": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_cast"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_depth": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_dispersion": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_dispersion"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_gap": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_gap"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_retained": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_return": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_return"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_rotation": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_rotation"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_second": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_second"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_star": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_star"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_top3": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_top3"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_top8": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_top8"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_transfer": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_transfer"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pq_ts": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_ts"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pre_rank": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pre_rank"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pre_ranked": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pre_ranked"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__pre_unranked_top2": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pre_unranked_top2"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__preseason_vote_points": {
+      "category": "individual",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "preseason_vote_points"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__rotation_and_cast": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_rotation",
+        "pq_gap",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05__star_and_continuity": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_star",
+        "pq_cast",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05_available4_median": {
+      "category": "sensitivity",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_av_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05_available7_median": {
+      "category": "sensitivity",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_av7_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05_available4_median",
+      "window": "full"
+    },
+    "P05_balanced4_median": {
+      "category": "sensitivity",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05_balanced7_median": {
+      "category": "sensitivity",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_bal7_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05_balanced4_median",
+      "window": "full"
+    },
+    "P05_historical_roster_median": {
+      "category": "sensitivity",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "massey_prior_panel_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05_balanced4_median",
+      "window": "full"
+    },
+    "P05_mean_impute": {
+      "category": "imputation_sensitivity",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_star",
+        "pq_cast",
+        "pq_depth",
+        "pq_return",
+        "pq_retained"
+      ],
+      "preprocess": "mean",
+      "reference": "P05_median_impute",
+      "window": "full"
+    },
+    "P05_median_impute": {
+      "category": "imputation_sensitivity",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "pq_star",
+        "pq_cast",
+        "pq_depth",
+        "pq_return",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05_plus_local_missingness": {
+      "category": "control",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "missing_D",
+        "missing_E",
+        "missing_F",
+        "missing_G"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05_plus_missingness": {
+      "category": "control",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "missing_A",
+        "missing_B",
+        "missing_C",
+        "missing_D",
+        "missing_E",
+        "missing_F",
+        "missing_G",
+        "missing_H",
+        "missing_I",
+        "missing_J",
+        "missing_K"
+      ],
+      "preprocess": "median",
+      "reference": "P05",
+      "window": "full"
+    },
+    "P05_raw_trap": {
+      "category": "reference",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid"
+      ],
+      "preprocess": "median",
+      "reference": "P05_raw_trap",
+      "window": "full"
+    },
+    "P05_raw_trap__balanced_level_and_movement": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "massey_bal_recent_rank_improvement_per_week"
+      ],
+      "preprocess": "median",
+      "reference": "P05_raw_trap",
+      "window": "full"
+    },
+    "P05_raw_trap__career_and_conference": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "conf_rest"
+      ],
+      "preprocess": "median",
+      "reference": "P05_raw_trap",
+      "window": "full"
+    },
+    "P05_raw_trap__compact_local": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pq_rotation",
+        "pq_gap",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P05_raw_trap",
+      "window": "full"
+    },
+    "P05_raw_trap__compact_mixed": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "coach_program_year",
+        "conf_first_lost",
+        "pq_rotation",
+        "massey_bal_median"
+      ],
+      "preprocess": "median",
+      "reference": "P05_raw_trap",
+      "window": "full"
+    },
+    "P05_raw_trap__rotation_and_cast": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pq_rotation",
+        "pq_gap",
+        "pq_depth"
+      ],
+      "preprocess": "median",
+      "reference": "P05_raw_trap",
+      "window": "full"
+    },
+    "P05_raw_trap__star_and_continuity": {
+      "category": "combined",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pq_star",
+        "pq_cast",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "P05_raw_trap",
+      "window": "full"
+    },
+    "P06": {
+      "category": "reference",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct"
+      ],
+      "preprocess": "median",
+      "reference": "P06",
+      "window": "full"
+    },
+    "P13_raw_recent": {
+      "category": "reference",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "adj_drb_pct",
+        "adj_orb_pct",
+        "raw_under10",
+        "game_recent10_change"
+      ],
+      "preprocess": "median",
+      "reference": "P13_raw_recent",
+      "window": "full"
+    },
+    "P15_raw_recent": {
+      "category": "reference",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "games_played",
+        "raw_under10",
+        "game_recent10_change"
+      ],
+      "preprocess": "median",
+      "reference": "P15_raw_recent",
+      "window": "full"
+    },
+    "P16_raw_recent": {
+      "category": "reference",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "adj_opp_tov_pct",
+        "adj_orb_pct",
+        "adj_drb_pct",
+        "raw_under10",
+        "game_recent10_change"
+      ],
+      "preprocess": "median",
+      "reference": "P16_raw_recent",
+      "window": "full"
+    },
+    "full_family_stress": {
+      "category": "ablation_reference",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "kill_P03_raw_trap+top2_unranked_controlled_g80": {
+      "category": "kill_exploratory",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L",
+        "kill_margin_per_100_possessions_g80"
+      ],
+      "preprocess": "median",
+      "reference": "kill_coverage_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_P03_raw_trap+top2_unranked_controlled_g90": {
+      "category": "kill_exploratory",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L",
+        "kill_margin_per_100_possessions_g90"
+      ],
+      "preprocess": "median",
+      "reference": "kill_coverage_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_P03_raw_trap+top2_unranked_controlled_g95": {
+      "category": "kill_exploratory",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L",
+        "kill_margin_per_100_possessions_g95"
+      ],
+      "preprocess": "median",
+      "reference": "kill_coverage_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_P03_raw_trap+top2_unranked_g80": {
+      "category": "kill_exploratory",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "kill_margin_per_100_possessions_g80"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_P03_raw_trap+top2_unranked_g90": {
+      "category": "kill_exploratory",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "kill_margin_per_100_possessions_g90"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_P03_raw_trap+top2_unranked_g95": {
+      "category": "kill_exploratory",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "kill_margin_per_100_possessions_g95"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_P03_raw_trap+top2_unranked_incidence": {
+      "category": "kill_exploratory",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "kill_pct_games_generated_g90"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_P05_controlled_g80": {
+      "category": "kill_exploratory",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L",
+        "kill_margin_per_100_possessions_g80"
+      ],
+      "preprocess": "median",
+      "reference": "kill_coverage_P05",
+      "window": "kill_restricted"
+    },
+    "kill_P05_controlled_g90": {
+      "category": "kill_exploratory",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L",
+        "kill_margin_per_100_possessions_g90"
+      ],
+      "preprocess": "median",
+      "reference": "kill_coverage_P05",
+      "window": "kill_restricted"
+    },
+    "kill_P05_controlled_g95": {
+      "category": "kill_exploratory",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L",
+        "kill_margin_per_100_possessions_g95"
+      ],
+      "preprocess": "median",
+      "reference": "kill_coverage_P05",
+      "window": "kill_restricted"
+    },
+    "kill_P05_g80": {
+      "category": "kill_exploratory",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "kill_margin_per_100_possessions_g80"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P05",
+      "window": "kill_restricted"
+    },
+    "kill_P05_g90": {
+      "category": "kill_exploratory",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "kill_margin_per_100_possessions_g90"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P05",
+      "window": "kill_restricted"
+    },
+    "kill_P05_g95": {
+      "category": "kill_exploratory",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "kill_margin_per_100_possessions_g95"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P05",
+      "window": "kill_restricted"
+    },
+    "kill_P05_incidence": {
+      "category": "kill_exploratory",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "kill_pct_games_generated_g90"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P05",
+      "window": "kill_restricted"
+    },
+    "kill_base_P03_raw_trap+top2_unranked": {
+      "category": "restricted_reference",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_base_P05": {
+      "category": "restricted_reference",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P05",
+      "window": "kill_restricted"
+    },
+    "kill_coverage_P03_raw_trap+top2_unranked": {
+      "category": "kill_control",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_coverage_P05": {
+      "category": "kill_control",
+      "columns": [
+        "adj_em",
+        "log_seed",
+        "ft_pct",
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P05",
+      "window": "kill_restricted"
+    },
+    "kill_onlycoverage_P03_raw_trap+top2_unranked": {
+      "category": "kill_control",
+      "columns": [
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P03_raw_trap+top2_unranked",
+      "window": "kill_restricted"
+    },
+    "kill_onlycoverage_P05": {
+      "category": "kill_control",
+      "columns": [
+        "kill_game_coverage",
+        "kill_valid_possession_coverage",
+        "missing_L"
+      ],
+      "preprocess": "median",
+      "reference": "kill_base_P05",
+      "window": "kill_restricted"
+    },
+    "lead_bench_sensitivity_80": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "bench_g80"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked__group_G",
+      "window": "full"
+    },
+    "lead_bench_sensitivity_95": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "bench_g95"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked__group_G",
+      "window": "full"
+    },
+    "lead_plus_missingness": {
+      "category": "control",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "missing_A",
+        "missing_B",
+        "missing_C",
+        "missing_D",
+        "missing_E",
+        "missing_F",
+        "missing_G",
+        "missing_H",
+        "missing_I",
+        "missing_J",
+        "missing_K"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "lead_pq_sensitivity_100": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation_100",
+        "pq_star_100",
+        "pq_cast_100"
+      ],
+      "preprocess": "median",
+      "reference": "lead_pq_sensitivity_primary",
+      "window": "full"
+    },
+    "lead_pq_sensitivity_400": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation_400",
+        "pq_star_400",
+        "pq_cast_400"
+      ],
+      "preprocess": "median",
+      "reference": "lead_pq_sensitivity_primary",
+      "window": "full"
+    },
+    "lead_pq_sensitivity_g80": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation_g80",
+        "pq_star_g80",
+        "pq_cast_g80"
+      ],
+      "preprocess": "median",
+      "reference": "lead_pq_sensitivity_primary",
+      "window": "full"
+    },
+    "lead_pq_sensitivity_g95": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation_g95",
+        "pq_star_g95",
+        "pq_cast_g95"
+      ],
+      "preprocess": "median",
+      "reference": "lead_pq_sensitivity_primary",
+      "window": "full"
+    },
+    "lead_pq_sensitivity_primary": {
+      "category": "sensitivity",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_rotation",
+        "pq_star",
+        "pq_cast"
+      ],
+      "preprocess": "median",
+      "reference": "P03_raw_trap+top2_unranked",
+      "window": "full"
+    },
+    "local_missingness_only": {
+      "category": "control",
+      "columns": [
+        "missing_D",
+        "missing_E",
+        "missing_F",
+        "missing_G"
+      ],
+      "preprocess": "median",
+      "reference": "uniform",
+      "window": "full"
+    },
+    "missingness_only": {
+      "category": "control",
+      "columns": [
+        "missing_A",
+        "missing_B",
+        "missing_C",
+        "missing_D",
+        "missing_E",
+        "missing_F",
+        "missing_G",
+        "missing_H",
+        "missing_I",
+        "missing_J",
+        "missing_K"
+      ],
+      "preprocess": "median",
+      "reference": "uniform",
+      "window": "full"
+    },
+    "seed_efficiency": {
+      "category": "reference",
+      "columns": [
+        "log_seed",
+        "adj_em"
+      ],
+      "preprocess": "median",
+      "reference": "seed_efficiency",
+      "window": "full"
+    },
+    "snap_A_core": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapA_adj_em",
+        "snapA_ft_d1"
+      ],
+      "preprocess": "median",
+      "reference": "snap_A_core",
+      "window": "full"
+    },
+    "snap_A_geometry": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapA_adj_em",
+        "snapA_balance_floor",
+        "snapA_trap"
+      ],
+      "preprocess": "median",
+      "reference": "snap_A_geometry",
+      "window": "full"
+    },
+    "snap_A_recent": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapA_adj_em",
+        "snapA_ft_d1",
+        "snapA_under10",
+        "snapA_form_recent10"
+      ],
+      "preprocess": "median",
+      "reference": "snap_A_recent",
+      "window": "full"
+    },
+    "snap_A_trap": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapA_adj_em",
+        "snapA_ft_d1",
+        "snapA_under10",
+        "snapA_trap"
+      ],
+      "preprocess": "median",
+      "reference": "snap_A_trap",
+      "window": "full"
+    },
+    "snap_B_core": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapB_adj_em",
+        "snapB_ft_d1"
+      ],
+      "preprocess": "median",
+      "reference": "snap_A_core",
+      "window": "full"
+    },
+    "snap_B_geometry": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapB_adj_em",
+        "snapB_balance_floor",
+        "snapB_trap"
+      ],
+      "preprocess": "median",
+      "reference": "snap_A_geometry",
+      "window": "full"
+    },
+    "snap_B_recent": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapB_adj_em",
+        "snapB_ft_d1",
+        "snapB_under10",
+        "snapB_form_recent10"
+      ],
+      "preprocess": "median",
+      "reference": "snap_A_recent",
+      "window": "full"
+    },
+    "snap_B_trap": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapB_adj_em",
+        "snapB_ft_d1",
+        "snapB_under10",
+        "snapB_trap"
+      ],
+      "preprocess": "median",
+      "reference": "snap_A_trap",
+      "window": "full"
+    },
+    "snap_C_core": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapC_adj_em",
+        "snapC_ft_d1"
+      ],
+      "preprocess": "median",
+      "reference": "snap_B_core",
+      "window": "full"
+    },
+    "snap_C_geometry": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapC_adj_em",
+        "snapC_balance_floor",
+        "snapC_trap"
+      ],
+      "preprocess": "median",
+      "reference": "snap_B_geometry",
+      "window": "full"
+    },
+    "snap_C_local_player": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapC_adj_em",
+        "snapC_ft_d1",
+        "pq_rotation",
+        "pq_ts"
+      ],
+      "preprocess": "median",
+      "reference": "snap_C_core",
+      "window": "full"
+    },
+    "snap_C_local_return": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapC_adj_em",
+        "snapC_ft_d1",
+        "pq_retained"
+      ],
+      "preprocess": "median",
+      "reference": "snap_C_core",
+      "window": "full"
+    },
+    "snap_C_local_star": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapC_adj_em",
+        "snapC_ft_d1",
+        "pq_star",
+        "pq_cast"
+      ],
+      "preprocess": "median",
+      "reference": "snap_C_core",
+      "window": "full"
+    },
+    "snap_C_recent": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapC_adj_em",
+        "snapC_ft_d1",
+        "snapC_under10",
+        "snapC_form_recent10"
+      ],
+      "preprocess": "median",
+      "reference": "snap_B_recent",
+      "window": "full"
+    },
+    "snap_C_trap": {
+      "category": "snapshot",
+      "columns": [
+        "log_seed",
+        "snapC_adj_em",
+        "snapC_ft_d1",
+        "snapC_under10",
+        "snapC_trap"
+      ],
+      "preprocess": "median",
+      "reference": "snap_B_trap",
+      "window": "full"
+    },
+    "starter_matched_base": {
+      "category": "restricted_reference",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2"
+      ],
+      "preprocess": "median",
+      "reference": "starter_matched_base",
+      "window": "starter_supported"
+    },
+    "starter_primary_90": {
+      "category": "starter_window",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "pq_bench"
+      ],
+      "preprocess": "median",
+      "reference": "starter_matched_base",
+      "window": "starter_supported"
+    },
+    "starter_sensitivity_80": {
+      "category": "starter_window",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "bench_g80"
+      ],
+      "preprocess": "median",
+      "reference": "starter_primary_90",
+      "window": "starter_supported"
+    },
+    "starter_sensitivity_95": {
+      "category": "starter_window",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "bench_g95"
+      ],
+      "preprocess": "median",
+      "reference": "starter_primary_90",
+      "window": "starter_supported"
+    },
+    "stress_without_A": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_B": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_C": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_D": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_E": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_F": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_G": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_H": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_iqr",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_I": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "pre_rank"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_J": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "pre_rank",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_K": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ap_poll_week6",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "pre_unranked_top2",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "stress_without_all_AP": {
+      "category": "ablation",
+      "columns": [
+        "log_seed",
+        "ft_pct",
+        "raw_under10",
+        "inside_trapezoid",
+        "coach_years_lower",
+        "coach_prev_wins",
+        "conf_first_lost",
+        "pq_rotation",
+        "pq_gap",
+        "pq_return",
+        "pq_bench",
+        "massey_bal_median",
+        "massey_bal_iqr",
+        "massey_av_top_10_share"
+      ],
+      "preprocess": "median",
+      "reference": "full_family_stress",
+      "window": "full"
+    },
+    "uniform": {
+      "category": "control",
+      "columns": [],
+      "preprocess": "median",
+      "reference": "uniform",
+      "window": "full"
+    }
+  },
+  "windows": {
+    "full": [
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2021
+    ],
+    "kill_restricted": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "starter_supported": [
+      2011,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2021
+    ]
+  }
+}

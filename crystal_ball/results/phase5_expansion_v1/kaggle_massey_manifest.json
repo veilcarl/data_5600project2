@@ -1,0 +1,43 @@
+{
+  "balanced_systems": [
+    "COL",
+    "DOL",
+    "MOR",
+    "POM",
+    "SAG",
+    "WLK"
+  ],
+  "continuity": "System codes are consistent identifiers subject to undocumented provider methodology changes.",
+  "historical_documentation": "https://www.kaggle.com/competitions/march-machine-learning-mania-2023/data",
+  "main_source": "https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data",
+  "min_complete": 0.95,
+  "min_systems": 3,
+  "panel": "Balanced intersection of season-eligible systems. Available panel retains per-season counts and fixed gates.",
+  "publisher_notice": "https://www.kaggle.com/competitions/march-machine-learning-mania-2026/discussion/680419",
+  "range": "Development only for candidate predictors.",
+  "raw_audit_years": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "release_guard_days": 4,
+  "systems_through_2021": 184,
+  "timing": "Kaggle date convention, not timestamp proof for individual publishers. DayNum 132 and 133 excluded.",
+  "window_days": 21
+}

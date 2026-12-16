@@ -1,0 +1,100 @@
+hypothesis,feature,group,entrants,champions,final_four
+Ten or more completed D1 head-coaching seasons,coach_years10,yes,556,15,54
+Ten or more completed D1 head-coaching seasons,coach_years10,no,4,0,0
+Ten or more completed D1 head-coaching seasons,coach_years10,unavailable,510,1,10
+First observed head-coaching season at this program,coach_first_program,yes,90,0,0
+First observed head-coaching season at this program,coach_first_program,no,976,16,64
+First observed head-coaching season at this program,coach_first_program,unavailable,4,0,0
+First observed D1 head-coaching season in data,coach_first_observed,yes,38,0,0
+First observed D1 head-coaching season in data,coach_first_observed,no,1032,16,64
+First observed D1 head-coaching season in data,coach_first_observed,unavailable,0,0,0
+Independently verified first actual D1 head-coaching season,coach_first_actual,yes,0,0,0
+Independently verified first actual D1 head-coaching season,coach_first_actual,no,1032,16,64
+Independently verified first actual D1 head-coaching season,coach_first_actual,unavailable,38,0,0
+At least one prior NCAA appearances,coach_prev_appearances,yes,857,15,61
+At least one prior NCAA appearances,coach_prev_appearances,no,213,1,3
+At least one prior NCAA appearances,coach_prev_appearances,unavailable,0,0,0
+At least one prior NCAA wins,coach_prev_wins,yes,679,15,60
+At least one prior NCAA wins,coach_prev_wins,no,389,1,4
+At least one prior NCAA wins,coach_prev_wins,unavailable,2,0,0
+At least one prior NCAA sweet sixteen,coach_prev_sweet_sixteen,yes,541,15,58
+At least one prior NCAA sweet sixteen,coach_prev_sweet_sixteen,no,527,1,6
+At least one prior NCAA sweet sixteen,coach_prev_sweet_sixteen,unavailable,2,0,0
+At least one prior NCAA elite eight,coach_prev_elite_eight,yes,374,15,53
+At least one prior NCAA elite eight,coach_prev_elite_eight,no,692,1,11
+At least one prior NCAA elite eight,coach_prev_elite_eight,unavailable,4,0,0
+At least one prior NCAA final fours,coach_prev_final_fours,yes,268,12,41
+At least one prior NCAA final fours,coach_prev_final_fours,no,797,4,23
+At least one prior NCAA final fours,coach_prev_final_fours,unavailable,5,0,0
+At least one prior NCAA titles,coach_prev_titles,yes,128,8,25
+At least one prior NCAA titles,coach_prev_titles,no,909,8,37
+At least one prior NCAA titles,coach_prev_titles,unavailable,33,0,2
+Lost the first played conference tournament game,conf_first_lost,yes,164,0,8
+Lost the first played conference tournament game,conf_first_lost,no,847,16,56
+Lost the first played conference tournament game,conf_first_lost,unavailable,59,0,0
+Won conference tournament,conf_title,yes,274,1,14
+Won conference tournament,conf_title,no,481,8,26
+Won conference tournament,conf_title,unavailable,315,7,24
+Advanced by at least one played conference tournament win,conf_advancement,yes,591,9,32
+Advanced by at least one played conference tournament win,conf_advancement,no,164,0,8
+Advanced by at least one played conference tournament win,conf_advancement,unavailable,315,7,24
+Positive conference tournament scoring margin,conf_margin,yes,478,7,27
+Positive conference tournament scoring margin,conf_margin,no,277,2,13
+Positive conference tournament scoring margin,conf_margin,unavailable,315,7,24
+Positive conference tournament adjusted margin,conf_margin_adjusted,yes,592,9,33
+Positive conference tournament adjusted margin,conf_margin_adjusted,no,64,0,4
+Positive conference tournament adjusted margin,conf_margin_adjusted,unavailable,414,7,27
+At least one verified administrative advance,conf_admin,yes,5,0,0
+At least one verified administrative advance,conf_admin,no,1053,16,64
+At least one verified administrative advance,conf_admin,unavailable,12,0,0
+Conference did not stage a tournament,conf_no_tournament,yes,12,0,0
+Conference did not stage a tournament,conf_no_tournament,no,1058,16,64
+Conference did not stage a tournament,conf_no_tournament,unavailable,0,0,0
+At least three local calendar days since last tournament game,conf_rest,yes,349,0,14
+At least three local calendar days since last tournament game,conf_rest,no,406,9,26
+At least three local calendar days since last tournament game,conf_rest,unavailable,315,7,24
+Qualified rotation PQ200 above the season entrant median,pq_rotation,yes,441,14,41
+Qualified rotation PQ200 above the season entrant median,pq_rotation,no,445,0,15
+Qualified rotation PQ200 above the season entrant median,pq_rotation,unavailable,184,2,8
+Star PQ200 above the season entrant median,pq_star,yes,441,12,41
+Star PQ200 above the season entrant median,pq_star,no,445,2,15
+Star PQ200 above the season entrant median,pq_star,unavailable,184,2,8
+Supporting cast PQ200 above the season entrant median,pq_cast,yes,441,13,40
+Supporting cast PQ200 above the season entrant median,pq_cast,no,445,1,16
+Supporting cast PQ200 above the season entrant median,pq_cast,unavailable,184,2,8
+Star-to-cast gap above the season entrant median,pq_gap,yes,441,9,36
+Star-to-cast gap above the season entrant median,pq_gap,no,445,5,20
+Star-to-cast gap above the season entrant median,pq_gap,unavailable,184,2,8
+Productive depth above the season entrant median,pq_depth,yes,441,11,34
+Productive depth above the season entrant median,pq_depth,no,445,3,22
+Productive depth above the season entrant median,pq_depth,unavailable,184,2,8
+Returning production share above the season entrant median,pq_return,yes,173,0,8
+Returning production share above the season entrant median,pq_return,no,178,5,16
+Returning production share above the season entrant median,pq_return,unavailable,719,11,40
+Transfer production share above the season entrant median,pq_transfer,yes,31,1,2
+Transfer production share above the season entrant median,pq_transfer,no,320,4,22
+Transfer production share above the season entrant median,pq_transfer,unavailable,719,11,40
+Prior retained value share above the season entrant median,pq_retained,yes,355,4,19
+Prior retained value share above the season entrant median,pq_retained,no,357,7,26
+Prior retained value share above the season entrant median,pq_retained,unavailable,358,5,19
+True nonstarter production above the season entrant median,pq_bench,yes,305,9,30
+True nonstarter production above the season entrant median,pq_bench,no,311,2,12
+True nonstarter production above the season entrant median,pq_bench,unavailable,454,5,22
+Balanced rank number above the season entrant median,massey_bal_median,yes,530,0,5
+Balanced rank number above the season entrant median,massey_bal_median,no,540,16,59
+Balanced rank number above the season entrant median,massey_bal_median,unavailable,0,0,0
+Available rank number above the season entrant median,massey_av_median,yes,528,0,6
+Available rank number above the season entrant median,massey_av_median,no,542,16,58
+Available rank number above the season entrant median,massey_av_median,unavailable,0,0,0
+Balanced rank IQR above the season entrant median,massey_bal_iqr,yes,527,0,7
+Balanced rank IQR above the season entrant median,massey_bal_iqr,no,543,16,57
+Balanced rank IQR above the season entrant median,massey_bal_iqr,unavailable,0,0,0
+Balanced early-to-late improvement above the season entrant median,massey_bal_early_rank_improvement,yes,493,3,23
+Balanced early-to-late improvement above the season entrant median,massey_bal_early_rank_improvement,no,509,12,37
+Balanced early-to-late improvement above the season entrant median,massey_bal_early_rank_improvement,unavailable,68,1,4
+Balanced recent improvement above the season entrant median,massey_bal_recent_rank_improvement_per_week,yes,487,2,17
+Balanced recent improvement above the season entrant median,massey_bal_recent_rank_improvement_per_week,no,515,13,43
+Balanced recent improvement above the season entrant median,massey_bal_recent_rank_improvement_per_week,unavailable,68,1,4
+Balanced rank instability above the season entrant median,massey_bal_season_rank_sd,yes,498,0,10
+Balanced rank instability above the season entrant median,massey_bal_season_rank_sd,no,504,15,50
+Balanced rank instability above the season entrant median,massey_bal_season_rank_sd,unavailable,68,1,4

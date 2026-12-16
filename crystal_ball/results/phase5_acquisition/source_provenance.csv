@@ -1,0 +1,79 @@
+package,material,source_url,permitted_scope,access_status,audit_date
+A,announced field,https://fightingillini.com/documents/download/2013/3/17/ncaa-tournament-bracket-2013.pdf,"Historical factual slots only, with local evidence and documented field validation.",document_or_metadata_verified,2026-11-27
+A,announced field,https://www.kstatesports.com/documents/download/2019/3/17/2019_NCAA_Division_I_Men_s_Basketball_Championship_Bracket_3_17_19_GAME_TIMES.pdf,"Historical factual slots only, with local evidence and documented field validation.",document_or_metadata_verified,2026-11-27
+A,announced field,https://www.ncaa.com/_flysystem/public-s3/files/2021-03/2021-ncaa-bracket-march-madness.pdf,"Historical factual slots only, with local evidence and documented field validation.",document_or_metadata_verified,2026-11-27
+A,announced field,https://www.sfgate.com/sports/article/2005-NCAA-Division-I-men-s-basketball-2723396.php,"Historical factual slots only, with local evidence and documented field validation.",document_or_metadata_verified,2026-11-27
+A,bracket_2013,https://fightingillini.com/documents/download/2013/3/17/ncaa-tournament-bracket-2013.pdf,"Public university distribution of printable NCAA bracket, local research copy; no republication.",cached_pdf,2026-11-27
+A,bracket_2021,https://www.ncaa.com/_flysystem/public-s3/files/2021-03/2021-ncaa-bracket-march-madness.pdf,"Public official printable bracket PDF, no commercial use without written NCAA permission. Local research copy only.",cached_pdf,2026-11-27
+A,legacy source restrictions,https://www.sports-reference.com/data_use.html,Vendor terms restrict prediction-model use. Independent NCAA and school-based reconstruction used.,document_or_metadata_verified,2026-11-27
+A,ncaa_di_records_ap,https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/D1.pdf,NCAA.org permits individual local personal noncommercial downloads with notices retained. Original private cache; only factual rank and date extracts for research.,cached_pdf,2026-11-27
+A,preseason_source,https://arizonawildcats.com/sports/2004/11/8/207963993,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://goduke.com/news/2005/11/7/211610,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://goheels.com/news/2007/11/2/205486876,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://iuhoosiers.com/news/2012/10/26/AP_Basketball_Poll_Indiana_is_Preseason_No_1,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://rolltide.com/news/2006/11/6/Tide_No_11_in_AP_Preseason_College_Basketball_Poll,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://soonersports.com/news/2008/10/31/208395723,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1069,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1089,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1205,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,preseason_source,https://www.collegepollarchive.com/basketball/men/first-poll-dates.cfm,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://uconnhuskies.com/documents/download/2018/6/22/001_Western_Carolina_0809.pdf,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1011,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1030,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1069,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1089,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1108,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1127,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1146,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1165,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,votes_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=992,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,week6_source,https://iuhoosiers.com/news/2018/12/10/mens-basketball-indiana-ranked-25th-in-associated-press-top-25-poll,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,week6_source,https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/cubuffs.com/documents/2021/1/2/at_UCLA.pdf?timestamp=20210102021609,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,week6_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1016,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A,week6_source,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=901&seasonid=2005,Dated factual record for private coursework; copyright material kept local.,document_or_metadata_verified,2026-11-27
+A/C/E,Kaggle 2021 file listing and educator terms,https://www.kaggle.com/competitions/ncaam-march-mania-2021/rules,Exact edition terms and authenticated files unverified. Anonymous API listing HTTP 401.,blocked,2026-11-27
+A/C/E,Kaggle 2026 academic use clause,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/rules,Academic use allowed with rules and controls on sharing. Anonymous API listing HTTP 401; no files acquired.,terms_verified_files_blocked,2026-11-27
+B,read-only local PostgreSQL,local:macfax,Local exports; raw and manifests are private.,queried,2026-11-27
+C,automatic qualifier,https://fightingillini.com/news/2005/4/3/North_Carolina_Illinois_Preview,Pilot factual qualifier adjudication.,document_or_metadata_verified,2026-11-27
+C,automatic qualifier,https://gozags.com/news/2013/3/11/zags_gaels_on_familiar_ground_in_wcc_title_game_monday,Pilot factual qualifier adjudication.,document_or_metadata_verified,2026-11-27
+C,automatic qualifier,https://pennathletics.com/news/2005/3/3/5771ab46e4b0028e7235e584_131492722489531065.aspx,Pilot factual qualifier adjudication.,document_or_metadata_verified,2026-11-27
+C,automatic qualifier,https://theacc.com/news/2021/3/13/mens-basketball-georgia-tech-crowned-2021-new-york-life-acc-tournament-champions.aspx,Pilot factual qualifier adjudication.,document_or_metadata_verified,2026-11-27
+C,cancellation evidence,https://theacc.com/news/2021/3/11/duke-vs-florida-state-acc-mens-basketball-tournament-quarterfinal-game-canceled.aspx,Pilot factual advancement decision.,document_or_metadata_verified,2026-11-27
+C,cancellation evidence,https://theacc.com/news/2021/3/12/virginia-vs-georgia-tech-acc-mens-basketball-tournament-quarterfinal-game-canceled.aspx,Pilot factual advancement decision.,document_or_metadata_verified,2026-11-27
+C,league tournament history,https://ivyleague.com/news/2017/3/14/3_14_2017_859.aspx?path=mbball,Pilot factual classification and rounds.,document_or_metadata_verified,2026-11-27
+C,league tournament history,https://ivyleague.com/news/2020/11/12/general-ivy-league-outlines-intercollegiate-athletics-plans-no-competition-for-winter-sports.aspx,Pilot factual classification and rounds.,document_or_metadata_verified,2026-11-27
+C,league tournament history,https://nextgen.bigten.org/api/media/file/147055ea-2770-4dd4-bf33-9b7e369674c1-2025_20Big_20Ten_20Men_s_20Basketball_20Tournament_20Record_20Book.pdf,Pilot factual classification and rounds.,document_or_metadata_verified,2026-11-27
+C,league tournament history,https://theacc.com/stats.aspx?path=mbball&year=2020,Pilot factual classification and rounds.,document_or_metadata_verified,2026-11-27
+C,league tournament history,https://wccsports.com/sports/2018/6/27/_ot_13_wcc_tournament_central_html.aspx,Pilot factual classification and rounds.,document_or_metadata_verified,2026-11-27
+D,archive scoring arrays,local:data/raw/macfax.dump,"Offline archive, no PostgreSQL restore target.",streamed,2026-11-27
+D,repair investigation,https://thesundevils.com/oregon-state-stats-55,Read-only comparison; no scored event altered.,document_or_metadata_verified,2026-11-27
+E,coach assignment,https://goduke.com/documents/download/2012/11/17/988485.pdf,Approved small factual pilot.,document_or_metadata_verified,2026-11-27
+E,coach assignment,https://gomason.com/news/2004/3/31/205048222,Approved small factual pilot.,document_or_metadata_verified,2026-11-27
+E,coach assignment,https://gozags.com/news/2004/11/18/Men_s_Basketball_Opens_Real_Season,Approved small factual pilot.,document_or_metadata_verified,2026-11-27
+E,coach assignment,https://gozags.com/sports/mens-basketball/roster/2020-21,Approved small factual pilot.,document_or_metadata_verified,2026-11-27
+E,coach assignment,https://guhoyas.com/news/2017/4/3/Patrick_Ewing_Named_Head_Men_s_Basketball_Coach_at_Georgetown,Approved small factual pilot.,document_or_metadata_verified,2026-11-27
+E,coach assignment,https://iuhoosiers.com/documents/download/2015/5/21/iuhoosiers_cstv_com_ind_m_baskbl__bigten.pdf,Approved small factual pilot.,document_or_metadata_verified,2026-11-27
+E,coach assignment,https://oruathletics.com/sports/mens-basketball/roster/2020-21,Approved small factual pilot.,document_or_metadata_verified,2026-11-27
+E,prior career history,https://fgcuathletics.com/sports/mens-basketball/roster/coaches/andy-enfield/5504,Chronology limited to completed prior seasons.,document_or_metadata_verified,2026-11-27
+E,prior career history,https://iuhoosiers.com/news/2008/3/18/Indiana_Takes_On_Arkansas_In_NCAA_First_Round,Chronology limited to completed prior seasons.,document_or_metadata_verified,2026-11-27
+E,prior career history,https://oruathletics.com/sports/mens-basketball/roster/coaches/paul-mills/8,Chronology limited to completed prior seasons.,document_or_metadata_verified,2026-11-27
+E,prior career history,https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/gozags.com/documents/2025/3/28/2024-25_Record_Book_Final.pdf,Chronology limited to completed prior seasons.,document_or_metadata_verified,2026-11-27
+E,prior career history,https://static.gomason.com/custompages/pdf/1112-mbb-infoguide.pdf,Chronology limited to completed prior seasons.,document_or_metadata_verified,2026-11-27
+E,prior career history,https://www.bigeast.com/news/2021/3/13/mens-basketball-ewing-georgetown-take-big-east-ncaa-bid.aspx,Chronology limited to completed prior seasons.,document_or_metadata_verified,2026-11-27
+F,historical measurements,https://fgcuathletics.com/sports/mens-basketball/roster/2012-13,Season-specific facts kept local.,document_or_metadata_verified,2026-11-27
+F,historical measurements,https://gomason.com/news/2006/6/19/205050023,Season-specific facts kept local.,document_or_metadata_verified,2026-11-27
+F,historical measurements,https://gozags.com/news/2004/11/18/Men_s_Basketball_Opens_Real_Season,Season-specific facts kept local.,document_or_metadata_verified,2026-11-27
+F,historical measurements,https://gozags.com/sports/mens-basketball/roster/2020-21,Season-specific facts kept local.,document_or_metadata_verified,2026-11-27
+F,historical measurements,https://iuhoosiers.com/sports/mens-basketball/roster/2012-13,Season-specific facts kept local.,document_or_metadata_verified,2026-11-27
+F,historical measurements,https://oruathletics.com/sports/mens-basketball/roster/2020-21,Season-specific facts kept local.,document_or_metadata_verified,2026-11-27
+F,independent same-season game anchor,https://fgcuathletics.com/sports/mens-basketball/stats/2012-13/duke/boxscore/3683,Identity and date corroboration only.,document_or_metadata_verified,2026-11-27
+F,independent same-season game anchor,https://gozags.com/news/2004/11/19/bulldogs_open_new_arena_with_win.aspx,Identity and date corroboration only.,document_or_metadata_verified,2026-11-27
+F,independent same-season game anchor,https://gozags.com/sports/mens-basketball/stats/2020/byu/boxscore/7867,Identity and date corroboration only.,document_or_metadata_verified,2026-11-27
+F,independent same-season game anchor,https://iuhoosiers.com/documents/download/2013/1/27/stats_20130127aaa.pdf,Identity and date corroboration only.,document_or_metadata_verified,2026-11-27
+F,independent same-season game anchor,https://masonlibraries.gmu.edu/masonhistory/exhibits/show/presence/the-season-of-a-lifetime--geor,Identity and date corroboration only.,document_or_metadata_verified,2026-11-27
+F,independent same-season game anchor,https://oruathletics.com/sports/mens-basketball/stats/2020-21/north-dakota/boxscore/6192,Identity and date corroboration only.,document_or_metadata_verified,2026-11-27
+G,external historical impact method,https://blog.evanmiya.com/p/bayesian-performance-rating,Public methodology checked; comparable original Selection Sunday snapshots and usage rights unverified.,documentation_only,2026-11-27
+Timing,scheduled bracket announcement,https://guhoyas.com/news/2013/3/16/georgetown_men_s_basketball_to_appear_on_cbs_during_ncaa_selection_sunday.aspx,Public schedule for cutoff corroboration.,document_or_metadata_verified,2026-11-27
+Timing,scheduled bracket announcement,https://press.wbd.com/us/media-release/cbs-sports-and-turner-sports-prepare-madness-2019-ncaa-march-madness-selection-show?language_content_entity=en,Public schedule for cutoff corroboration.,document_or_metadata_verified,2026-11-27
+Timing,scheduled bracket announcement,https://www.cbssports.com/college-basketball/news/ncaa-tournament-2021-march-madness-tv-schedule-tip-off-times-and-selection-sunday-announced/,Public schedule for cutoff corroboration.,document_or_metadata_verified,2026-11-27
+Timing,scheduled bracket announcement,https://www.paramountpressexpress.com/cbs-entertainment/releases/?view=8121,Public schedule for cutoff corroboration.,document_or_metadata_verified,2026-11-27

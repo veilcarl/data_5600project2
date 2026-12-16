@@ -1,0 +1,859 @@
+{
+  "acquired_2020_for_continuity_only": true,
+  "as_of": "2026-11-27",
+  "development": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021
+  ],
+  "kaggle_metadata_requests": 2,
+  "kaggle_payload_files_acquired": 0,
+  "local_cache": [
+    {
+      "bytes": 376,
+      "path": "data/raw/phase5/archive_cache_manifest.json",
+      "sha256": "4c399c1026d9a08d601849958d91db8e132d4e5a60526d07066af8f3090371bf"
+    },
+    {
+      "bytes": 345,
+      "path": "data/raw/phase5/documents/bracket_2013.json",
+      "sha256": "6b60737574e0f8a09e9b5b3223516f9cdfc9f3904f3b09cdc4c658f991e7143a"
+    },
+    {
+      "bytes": 75588,
+      "path": "data/raw/phase5/documents/bracket_2013.pdf",
+      "sha256": "f11638c5762545314a80349440473c47af06b05b8411238e0da204cae5c9ff4e"
+    },
+    {
+      "bytes": 411,
+      "path": "data/raw/phase5/documents/bracket_2021.json",
+      "sha256": "817629f548cf32e5c581df6016ff9779803a3fda68afb08ae90db7585f26ec30"
+    },
+    {
+      "bytes": 131950,
+      "path": "data/raw/phase5/documents/bracket_2021.pdf",
+      "sha256": "ca061d03742f041c641472bdf3e65fcdca4397dbd41ed99e6b1deec7963e8c01"
+    },
+    {
+      "bytes": 453,
+      "path": "data/raw/phase5/documents/ncaa_di_records_ap.json",
+      "sha256": "1503a98bb93cb1b3da33d262c324a7acdf849963d8cc4601d82bc5c569c99b53"
+    },
+    {
+      "bytes": 4931751,
+      "path": "data/raw/phase5/documents/ncaa_di_records_ap.pdf",
+      "sha256": "77a11cb822248bfa11df0b4aa7ca473ca31a4e95570e2ce1829c169eaf075ee1"
+    },
+    {
+      "bytes": 12060,
+      "path": "data/raw/phase5/evidence/announced_bracket_evidence.json",
+      "sha256": "7396e0d7ac8e8d41a20a726aa394c7c1adf905f47449b66af9f892c90ecf508e"
+    },
+    {
+      "bytes": 25069,
+      "path": "data/raw/phase5/evidence/ap_evidence.json",
+      "sha256": "d58c690a82d29b8e3bb47d936f7fe01ec62c35c809a5f8d8574864b338818142"
+    },
+    {
+      "bytes": 506,
+      "path": "data/raw/phase5/evidence/ap_rank_verified_before_votes/ap_manifest.json",
+      "sha256": "5159eaee2dee30187bfd497867b85e0b091e06d690bffc4e267e1900a8a04ef0"
+    },
+    {
+      "bytes": 1986334,
+      "path": "data/raw/phase5/evidence/ap_rank_verified_before_votes/ap_polls.csv",
+      "sha256": "39831230401e5ae0011de935459f499c46400324026ac7a17a73f7495153b94f"
+    },
+    {
+      "bytes": 1366,
+      "path": "data/raw/phase5/evidence/ap_rank_verified_before_votes/ap_season_coverage.csv",
+      "sha256": "d270196e5c7db5be6c3d2314fd5a17dafdd6db124960fd616e274bbbf5a73c28"
+    },
+    {
+      "bytes": 56,
+      "path": "data/raw/phase5/evidence/ap_rank_verified_before_votes/ap_week6_mismatches.csv",
+      "sha256": "5a186e6f94bc8077aa4d95a921a2e21ea4136ec95f48fc2b71655a4718021b3d"
+    },
+    {
+      "bytes": 506,
+      "path": "data/raw/phase5/evidence/ap_recordbook_only_check/ap_manifest.json",
+      "sha256": "5159eaee2dee30187bfd497867b85e0b091e06d690bffc4e267e1900a8a04ef0"
+    },
+    {
+      "bytes": 1945386,
+      "path": "data/raw/phase5/evidence/ap_recordbook_only_check/ap_polls.csv",
+      "sha256": "4f15e5ba5eb3aaf7572b7b14b2d5da43f0f902853808f8962b715b81887db81a"
+    },
+    {
+      "bytes": 1366,
+      "path": "data/raw/phase5/evidence/ap_recordbook_only_check/ap_season_coverage.csv",
+      "sha256": "8fdedce66ca4115b1f05cecf6db4211f4ada66ad01cd7888acdcf8c7663cf4c9"
+    },
+    {
+      "bytes": 150,
+      "path": "data/raw/phase5/evidence/ap_recordbook_only_check/ap_week6_mismatches.csv",
+      "sha256": "ce67df03f0ebea0c061fd392c900b2ec9d73286842f7dac0ad3b9e30b7165d8d"
+    },
+    {
+      "bytes": 27711,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/acquisition_manifest.json",
+      "sha256": "ba85491a4ca9d06041bc4ec9d7a57b4728f02bd6854d4e04a970231edf117ad9"
+    },
+    {
+      "bytes": 8886,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/announced_bracket_evidence.json",
+      "sha256": "4ee0d17815a8880339d58fe71c4c9b763b3998994faccce50411e062067c20e4"
+    },
+    {
+      "bytes": 13476,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/bracket_identity_matching.csv",
+      "sha256": "90b4d991b31224c9840b62d46ca222f64acc791b9a6bffaa12b6f1b6f3872f11"
+    },
+    {
+      "bytes": 287,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/bracket_manifest.json",
+      "sha256": "b62d4d4980399ee1a8c9562dfa02e0d5d328c6c433b344003870ea3ad2b80537"
+    },
+    {
+      "bytes": 33117,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/bracket_nodes.csv",
+      "sha256": "b4fd382343874e8c67c3f6ad055e13cd44d7b9166357e641213a89f42e2ff332"
+    },
+    {
+      "bytes": 965,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/bracket_season_coverage.csv",
+      "sha256": "c1668a73895f8187e7865efba5278ea7582507c75695929ae62a2452aff95cb7"
+    },
+    {
+      "bytes": 28663,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/bracket_sites.csv",
+      "sha256": "525efa5946eff38c9811373b909ba544ce757b2b74b4d1ac18eb06f20733f307"
+    },
+    {
+      "bytes": 41123,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/bracket_teams.csv",
+      "sha256": "9dc53216f96e812c18f63d79e7381802201debb7d53cce1dcb53635831807839"
+    },
+    {
+      "bytes": 15406,
+      "path": "data/raw/phase5/evidence/bracket_three_edition_check/source_provenance.csv",
+      "sha256": "d5fac06f4c47664bd7d220e0e4b4debec63ee4a0bb43dd1968e394c364e68d3e"
+    },
+    {
+      "bytes": 4816,
+      "path": "data/raw/phase5/evidence/coaching_evidence.json",
+      "sha256": "fe9378994ced0c75a28b5e7736cf980569e201b2af35339bfe86317bf23fa85d"
+    },
+    {
+      "bytes": 8429,
+      "path": "data/raw/phase5/evidence/conference_evidence.json",
+      "sha256": "69b252a7701a66ea9fb36036ffd44fd9f84f6b332e456e7de90d99aa9099894a"
+    },
+    {
+      "bytes": 29615,
+      "path": "data/raw/phase5/evidence/conference_initial_check/acquisition_manifest.json",
+      "sha256": "e0a3eea1c65baf61901528392aa398cecf7394ff83d93e793c83896d0c87e685"
+    },
+    {
+      "bytes": 8300,
+      "path": "data/raw/phase5/evidence/conference_initial_check/conference_evidence.json",
+      "sha256": "93fc76e2013f857b2e773a08c4e9890191e332523eef8a891c107fe4be215859"
+    },
+    {
+      "bytes": 7878,
+      "path": "data/raw/phase5/evidence/conference_initial_check/conference_games.csv",
+      "sha256": "12879b0fc832cf242885c0971d5b119f2dfc09579f12a5c39b485e119e8c97f7"
+    },
+    {
+      "bytes": 3964,
+      "path": "data/raw/phase5/evidence/conference_initial_check/conference_identity_matching.csv",
+      "sha256": "3d46bff94fe3a8ecb2b1f9bef5c6736bba6323ea54c3b65187b0a8a09de25b48"
+    },
+    {
+      "bytes": 571,
+      "path": "data/raw/phase5/evidence/conference_initial_check/conference_pilot_coverage.csv",
+      "sha256": "1994e65f8f808af89ce1d693314367c8b8b3e37fb2eb7274baaac99f4dd0fe90"
+    },
+    {
+      "bytes": 1099,
+      "path": "data/raw/phase5/evidence/conference_initial_check/conference_pilot_manifest.json",
+      "sha256": "9be3aa832ad49c56b37764b5acaad33e56ab732bde35d2839253659520054a74"
+    },
+    {
+      "bytes": 6389,
+      "path": "data/raw/phase5/evidence/conference_initial_check/conference_team_status.csv",
+      "sha256": "56821ac53096ffbcf83311f7e9fe5d06a353e83d44a6fe70062853e4b046d0ed"
+    },
+    {
+      "bytes": 15691,
+      "path": "data/raw/phase5/evidence/conference_initial_check/source_provenance.csv",
+      "sha256": "e33e5c1ba9d967d7310ddcd8941c2e96e0fb32d0067bf621e8fa919c475ee6d2"
+    },
+    {
+      "bytes": 6113,
+      "path": "data/raw/phase5/evidence/height_evidence.json",
+      "sha256": "6c98df009a62f9c233d28e87e7a39d4cf2f7d020674fc9c243f6802deb7aca7f"
+    },
+    {
+      "bytes": 59623251,
+      "path": "data/raw/phase5/macfax/archive_scoring_candidates.jsonl.gz",
+      "sha256": "8b49bb9e7cba6b6dd008ae20e60e7265c3693f4bf11c95609d70d614729e935a"
+    },
+    {
+      "bytes": 171985,
+      "path": "data/raw/phase5/macfax/conference_candidates.csv",
+      "sha256": "e3878cb8abe9b56f84d21e584ac731aae09cf8803d73f787fba6595e29d0be84"
+    },
+    {
+      "bytes": 4621,
+      "path": "data/raw/phase5/macfax/legacy_week6_ranks.csv",
+      "sha256": "d79b7c306c14b8d8f56f74387659efa18c8975a9c995185e6faf27af31202907"
+    },
+    {
+      "bytes": 24658,
+      "path": "data/raw/phase5/macfax/live_archive_conflicts.csv",
+      "sha256": "9e25b38488c4ef04e86874f1055ac499542c8530ae5f94a3321fd5e4d33d6f86"
+    },
+    {
+      "bytes": 6154368,
+      "path": "data/raw/phase5/macfax/live_game_metadata.csv",
+      "sha256": "f43c5b3fb4ed31ed135ef4f5f60163c3fe4b15ff777817d2d08048c7ce9e8cbb"
+    },
+    {
+      "bytes": 215,
+      "path": "data/raw/phase5/macfax/live_game_metadata.json",
+      "sha256": "1bef35c7e9eec97029e58a32c0de74c8870efbb76363b7002e6c69ab810d14a6"
+    },
+    {
+      "bytes": 2276104,
+      "path": "data/raw/phase5/macfax/player_boxes/2005.csv.gz",
+      "sha256": "418ef3a3c8f1dbafbb69549efec810b0de08ccc2c33a4963f36567df7187f157"
+    },
+    {
+      "bytes": 244,
+      "path": "data/raw/phase5/macfax/player_boxes/2005.json",
+      "sha256": "910296638e35ede78952815dc37aa8cec01b02f333db4a71b9c6051b517c7e56"
+    },
+    {
+      "bytes": 2516823,
+      "path": "data/raw/phase5/macfax/player_boxes/2006.csv.gz",
+      "sha256": "a9713c6a49f8eb659a528d59390c8e0dc32a11d850e1d74e7d050e02b76c4c6d"
+    },
+    {
+      "bytes": 244,
+      "path": "data/raw/phase5/macfax/player_boxes/2006.json",
+      "sha256": "9633ad0a54169069834936e7ca9ab4ccf5f14a38cd21550aad47e62c08a373b3"
+    },
+    {
+      "bytes": 2695679,
+      "path": "data/raw/phase5/macfax/player_boxes/2007.csv.gz",
+      "sha256": "ef43f72bac05fd0e5437187cce1842b627ba4eca961085c34f07200f18f376e2"
+    },
+    {
+      "bytes": 244,
+      "path": "data/raw/phase5/macfax/player_boxes/2007.json",
+      "sha256": "2f3bf639f7b31ef6da6251d60cc782d9765314547dd35b007bfc931c1c73512a"
+    },
+    {
+      "bytes": 2791899,
+      "path": "data/raw/phase5/macfax/player_boxes/2008.csv.gz",
+      "sha256": "331f10f10c72c55b12e249ee72c6fda566f73e93b5c3a5d0b4cff96cd1113706"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2008.json",
+      "sha256": "6db9a8d0e559cdc751c20232617ae2dcc6436d162f3c236a5ec53176429a938d"
+    },
+    {
+      "bytes": 2902735,
+      "path": "data/raw/phase5/macfax/player_boxes/2009.csv.gz",
+      "sha256": "dca2f14791f2f70bc3807b617c19a6a00187f8455aa0418202ea419bf30f6c98"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2009.json",
+      "sha256": "f1debbc10db139f557c7e76bf720b4025473d1fcda6381f7cf5de7cab1ab2cdf"
+    },
+    {
+      "bytes": 2959305,
+      "path": "data/raw/phase5/macfax/player_boxes/2010.csv.gz",
+      "sha256": "9b7160ed3cd7e0f103381433b1b6c7c0b7998d24a311c536a0484e4815adbf30"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2010.json",
+      "sha256": "aca8d50f24c6ccb61aa18a3e2d1b7b75552f234fbccdd95c22b7ade722910482"
+    },
+    {
+      "bytes": 2922800,
+      "path": "data/raw/phase5/macfax/player_boxes/2011.csv.gz",
+      "sha256": "51cd8da088cae32cf31519d3c76a229b9cfa8f745a96880cbf2a687780468cb8"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2011.json",
+      "sha256": "2f3b60aa6a4289e2e10025e194ca7da9816199871aae56001ad753c41d51bec9"
+    },
+    {
+      "bytes": 2557719,
+      "path": "data/raw/phase5/macfax/player_boxes/2012.csv.gz",
+      "sha256": "65aaeca73f91d1e8102fef0845d69a1a1ae6336bbc86f28c11b69e3da7f4deb9"
+    },
+    {
+      "bytes": 244,
+      "path": "data/raw/phase5/macfax/player_boxes/2012.json",
+      "sha256": "d99f88f124b3fb0834d5fb74dd483df66ca384b83884a0099e886b5df2feab2f"
+    },
+    {
+      "bytes": 2529752,
+      "path": "data/raw/phase5/macfax/player_boxes/2013.csv.gz",
+      "sha256": "10df25a1c9462515ee684799984d8081ebb57fec81edcbf71eab51817a1b7ab4"
+    },
+    {
+      "bytes": 244,
+      "path": "data/raw/phase5/macfax/player_boxes/2013.json",
+      "sha256": "452cd8db3d617ace23d848ce3a480ca6338466c343aa156ff3f55de1ffc6bf4c"
+    },
+    {
+      "bytes": 2945893,
+      "path": "data/raw/phase5/macfax/player_boxes/2014.csv.gz",
+      "sha256": "1396327e3e0ce4059765c003b0040dd558e42845ff266fadab9d76338151d229"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2014.json",
+      "sha256": "253b13feac29b04799668e40a17adbcbb5e3d0d3f8dc29b91c00468dce2e1971"
+    },
+    {
+      "bytes": 2877666,
+      "path": "data/raw/phase5/macfax/player_boxes/2015.csv.gz",
+      "sha256": "d5b85e3f52c168ec3d2a38f3eb93102b920aee2171b43b7a89fb73eebc2a5668"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2015.json",
+      "sha256": "3618dfefe74dbd4c32b088d8cf579a0c0062042b970a39bd5abc7e55c8b0d763"
+    },
+    {
+      "bytes": 2948067,
+      "path": "data/raw/phase5/macfax/player_boxes/2016.csv.gz",
+      "sha256": "2d5ace159f39fd943a81784220e8e015db87f1ec785dd6468c1333ffcc06ff25"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2016.json",
+      "sha256": "29e51ec370876949fd583093c3cc16819bc26845471a2c8fb5a72a22f3b65ae9"
+    },
+    {
+      "bytes": 3027053,
+      "path": "data/raw/phase5/macfax/player_boxes/2017.csv.gz",
+      "sha256": "76f1bad3b1abe1aeff13271bddddeeb0b05d4903717581859bede0e655c36ad9"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2017.json",
+      "sha256": "cec5477689147c76a500a3220de0085025fafa68cbc6c91812c76fdcf9a94683"
+    },
+    {
+      "bytes": 3015073,
+      "path": "data/raw/phase5/macfax/player_boxes/2018.csv.gz",
+      "sha256": "1427e4003ae703ce0e8577226856995404c87481c30e48c4fb30e3fa7e2f810e"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2018.json",
+      "sha256": "e1551d0c74720cd2759f768a85ee2d1e4ac7a5ecf089c0fd62744efff684b259"
+    },
+    {
+      "bytes": 3051443,
+      "path": "data/raw/phase5/macfax/player_boxes/2019.csv.gz",
+      "sha256": "2f917801ecc501aaf6548b7faffabe05ecf312f3c4081972bebf20012c259afa"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2019.json",
+      "sha256": "e56f38d175faaf7f09bac3cdf485c830c6973d893cbb0f862e486d74974c79bb"
+    },
+    {
+      "bytes": 2950025,
+      "path": "data/raw/phase5/macfax/player_boxes/2020.csv.gz",
+      "sha256": "a27f421ede7a7c2340603b13a6b8a8088acc1b7b8357b405ca4f585e3ed4d052"
+    },
+    {
+      "bytes": 245,
+      "path": "data/raw/phase5/macfax/player_boxes/2020.json",
+      "sha256": "5ec45fa5f69d033a48c7c7fcc811d5f38b139fdb746d51ade69751c8fa3956df"
+    },
+    {
+      "bytes": 2188037,
+      "path": "data/raw/phase5/macfax/player_boxes/2021.csv.gz",
+      "sha256": "f2ca691160d4332767fbf2a2f4047766b626fa127156ad28494cceb3fab5c5a6"
+    },
+    {
+      "bytes": 264,
+      "path": "data/raw/phase5/macfax/player_boxes/2021.json",
+      "sha256": "f99be540393cd8212878cf3bfb1ca52eeba977b6a134fdb7d5bd0486196b1219"
+    },
+    {
+      "bytes": 10022,
+      "path": "data/raw/phase5/macfax/selection_sunday_timing_review.csv",
+      "sha256": "af12a197ba95f673811ee2cadd72007d0ee5d75f2d18c7a4d9f46bc2659b730b"
+    },
+    {
+      "bytes": 2034714,
+      "path": "data/raw/phase5/processed/ap_polls.csv",
+      "sha256": "fe6ac28d3ac5a4f2f7e57df581e2228284c15e6274c5268d2a869aa7b7e11964"
+    },
+    {
+      "bytes": 47406,
+      "path": "data/raw/phase5/processed/bracket_nodes.csv",
+      "sha256": "87f6ba927ed86061521e8f3c5b6f3631544b13497c72fb97f0f881bbbff47d36"
+    },
+    {
+      "bytes": 40996,
+      "path": "data/raw/phase5/processed/bracket_sites.csv",
+      "sha256": "078fcaf23088d7c7b762ea490697cd621a9cab2e891109b394966526218fda84"
+    },
+    {
+      "bytes": 58436,
+      "path": "data/raw/phase5/processed/bracket_teams.csv",
+      "sha256": "673c011cad6c21f09abade705c1e74f2ba04a664c5fc916c06a246f06a37e4d0"
+    },
+    {
+      "bytes": 3046,
+      "path": "data/raw/phase5/processed/coach_selection_features.csv",
+      "sha256": "89dc7652cc6eafe266e0ab91d48fd03c7af6763e6dfbd94854a13012657db61b"
+    },
+    {
+      "bytes": 7878,
+      "path": "data/raw/phase5/processed/conference_games.csv",
+      "sha256": "12879b0fc832cf242885c0971d5b119f2dfc09579f12a5c39b485e119e8c97f7"
+    },
+    {
+      "bytes": 6508,
+      "path": "data/raw/phase5/processed/conference_team_status.csv",
+      "sha256": "8f94fc2ad9ae8300d5facb27833c15e9495e02d8824b96dacbb2223997413a40"
+    },
+    {
+      "bytes": 232443,
+      "path": "data/raw/phase5/processed/player_box_inputs/2005.csv",
+      "sha256": "ac501a8a89759ec94213c00b21fa06a18021b866ca7e5ccd52cfa15f0ffb1ba8"
+    },
+    {
+      "bytes": 261757,
+      "path": "data/raw/phase5/processed/player_box_inputs/2006.csv",
+      "sha256": "99083614dc99693ed8268d2b36539e75a49613944c96954b0406e9390fa2f1d6"
+    },
+    {
+      "bytes": 347330,
+      "path": "data/raw/phase5/processed/player_box_inputs/2007.csv",
+      "sha256": "9b18681e8ca2adba5e005eb6d14cb22bb3f9a08d7d10db54ebd43b788be973fb"
+    },
+    {
+      "bytes": 443902,
+      "path": "data/raw/phase5/processed/player_box_inputs/2008.csv",
+      "sha256": "a1926912327ff1b0eeabe57eea6a44c2c989fa42f515cb61afa7e767abdc4673"
+    },
+    {
+      "bytes": 473121,
+      "path": "data/raw/phase5/processed/player_box_inputs/2009.csv",
+      "sha256": "7c097d95588a0294ef947445c121c89d356d369143282a1e636bd9fb68044c08"
+    },
+    {
+      "bytes": 482322,
+      "path": "data/raw/phase5/processed/player_box_inputs/2010.csv",
+      "sha256": "dfcca2b539b317232d8449705a72c075fce961a60cda69301e2115e2ca656053"
+    },
+    {
+      "bytes": 471174,
+      "path": "data/raw/phase5/processed/player_box_inputs/2011.csv",
+      "sha256": "6c88539c08c6660586897c2d95d4d9e0ac1e400e03f7014f1f2077b2c5eac8ec"
+    },
+    {
+      "bytes": 470681,
+      "path": "data/raw/phase5/processed/player_box_inputs/2012.csv",
+      "sha256": "0f4a23aa7cd32413b2044b08229efdd4cd462e77d188738cf2ac685f207d9f90"
+    },
+    {
+      "bytes": 472664,
+      "path": "data/raw/phase5/processed/player_box_inputs/2013.csv",
+      "sha256": "2cd878cb0b705c080d035ea06a6520bcbbf1bc32e5117c812e6e6a8692e00fcd"
+    },
+    {
+      "bytes": 499357,
+      "path": "data/raw/phase5/processed/player_box_inputs/2014.csv",
+      "sha256": "f19eb322144d912256efca10664ee582bf9d77b13c0039ad7989c2e3e53f6c58"
+    },
+    {
+      "bytes": 502786,
+      "path": "data/raw/phase5/processed/player_box_inputs/2015.csv",
+      "sha256": "4da065ab1fedf494e6d78a107d8ab0dbb8a1970eade39ebdf8bee43fea2116bd"
+    },
+    {
+      "bytes": 502976,
+      "path": "data/raw/phase5/processed/player_box_inputs/2016.csv",
+      "sha256": "67f65396e1aaf2c7f68c1e9adce72385a9ea3c23fbb69c4dd062a964a67cd815"
+    },
+    {
+      "bytes": 507259,
+      "path": "data/raw/phase5/processed/player_box_inputs/2017.csv",
+      "sha256": "e45061ef38b01dfa45d50c1a74fa5545e64e9b88471737c7a23b87f81ad0881b"
+    },
+    {
+      "bytes": 494257,
+      "path": "data/raw/phase5/processed/player_box_inputs/2018.csv",
+      "sha256": "a679e1358fbc4b542256af7309530c2c4ee53f69dd5ed1caabb9143567c7528c"
+    },
+    {
+      "bytes": 475374,
+      "path": "data/raw/phase5/processed/player_box_inputs/2019.csv",
+      "sha256": "f30b4236b791ef13f5b2fe70e4790ee8639e16a2d0db63b7aef4319bc6c33ed4"
+    },
+    {
+      "bytes": 487657,
+      "path": "data/raw/phase5/processed/player_box_inputs/2021.csv",
+      "sha256": "1fa1b54a9e74371319f7d4513e2134420ddd67bd1ea46275b53f7e6b55cc7146"
+    },
+    {
+      "bytes": 8891,
+      "path": "data/raw/phase5/processed/player_season_measurements.csv",
+      "sha256": "c63ce0e6b095254369de258d0716e24e274d3f8c048f80eb95b2376ddc471d51"
+    },
+    {
+      "bytes": 16843,
+      "path": "data/raw/phase5/processed/selection_sunday_start_comparison.csv",
+      "sha256": "22b91474d3c0ed9e3ddd51b11a89f6a3d015d500c6e973eb1e5efc3f1a8e960d"
+    },
+    {
+      "bytes": 1410,
+      "path": "data/raw/phase5/scoring/archive_period_initial_check/kill_shot_pilot_breakdown.csv",
+      "sha256": "b3d86f67a276d4f25e59cd03773db5836c118c3492063ebe41c80d00044f1be4"
+    },
+    {
+      "bytes": 11969,
+      "path": "data/raw/phase5/scoring/archive_period_initial_check/kill_shot_pilot_games.csv",
+      "sha256": "b7601ca6465983dee0b518ce82310a4eabd98bca7864c0e2a7795bb6d34aa0ce"
+    },
+    {
+      "bytes": 596,
+      "path": "data/raw/phase5/scoring/archive_period_initial_check/kill_shot_pilot_manifest.json",
+      "sha256": "d0df6daf1af51c16e67ba911f8993b8fe349309fa7a09284bb55bd275bee3eea"
+    },
+    {
+      "bytes": 156358,
+      "path": "data/raw/phase5/scoring/archive_period_initial_check/pilot_events.csv",
+      "sha256": "2de17ba9156e22a8edfaa923f653dfdc4744ef3e37041ce7d885e2091e14ad65"
+    },
+    {
+      "bytes": 153164,
+      "path": "data/raw/phase5/scoring/pilot_events.csv",
+      "sha256": "9a54e8d19174d52e84ad315f55e532cf4c4664f95eb44a5b507cdac9b24f7a80"
+    }
+  ],
+  "modeling_dataset_sha256": "a3552be6ec23fdca798838df04557a001aa78ce9254b8af82c2b623b1206f11a",
+  "public_downloads": 3,
+  "reference": [
+    {
+      "bytes": 891,
+      "path": "data/phase5/reference/broadcast_timing_evidence.json",
+      "sha256": "e028416c9926da3e777223a8be3ced8a1f54105b3ec32358063930e7662cf467"
+    },
+    {
+      "bytes": 1006,
+      "path": "data/phase5/reference/document_sources.json",
+      "sha256": "4243e41110694607b0cfc9ca529cf90a30a8c2d579cdd80e149d78104b196c04"
+    },
+    {
+      "bytes": 409,
+      "path": "data/phase5/reference/forecast_cutoffs.json",
+      "sha256": "56da19bf2d69c004f1490d369d74d0347da708e94f378ee7823816c5bd37f8a5"
+    },
+    {
+      "bytes": 527,
+      "path": "data/phase5/reference/scoring_repair_findings.json",
+      "sha256": "290db341a3fb0a0b527fd22839ce99023eaad64f946c75d3771bcf284d952818"
+    },
+    {
+      "bytes": 781,
+      "path": "data/phase5/reference/team_aliases.json",
+      "sha256": "9b5c106e4115883f44e9d1a1575ccf6558f4afaec5a9850581ff46290c967cdf"
+    }
+  ],
+  "reserved_tournament_outcomes_used": false,
+  "results": [
+    {
+      "bytes": 506,
+      "path": "results/phase5_acquisition/ap_manifest.json",
+      "sha256": "5159eaee2dee30187bfd497867b85e0b091e06d690bffc4e267e1900a8a04ef0"
+    },
+    {
+      "bytes": 1374,
+      "path": "results/phase5_acquisition/ap_season_coverage.csv",
+      "sha256": "5988a07a75bfd76be89540eddd5eef53c7fd06a6ff77a2172080f1c56040b355"
+    },
+    {
+      "bytes": 56,
+      "path": "results/phase5_acquisition/ap_week6_mismatches.csv",
+      "sha256": "5a186e6f94bc8077aa4d95a921a2e21ea4136ec95f48fc2b71655a4718021b3d"
+    },
+    {
+      "bytes": 17961,
+      "path": "results/phase5_acquisition/bracket_identity_matching.csv",
+      "sha256": "73dc0455366de3c204e74b48cf205f08632d838a90480aaa5baca09449ffacde"
+    },
+    {
+      "bytes": 297,
+      "path": "results/phase5_acquisition/bracket_manifest.json",
+      "sha256": "4798fc80dfb4fe37a69a7fb168bf9526e529cc15d647f8aec1fd43d6b4c77ada"
+    },
+    {
+      "bytes": 1088,
+      "path": "results/phase5_acquisition/bracket_season_coverage.csv",
+      "sha256": "97d317b00dd9c3dbdd70abb7e48650d40a21c92ec6c61ce45f4e7400f209f38a"
+    },
+    {
+      "bytes": 964,
+      "path": "results/phase5_acquisition/coach_identity_matching.csv",
+      "sha256": "13535e6192bf2e2348403e0a8d8d3cb145ef7f893a2904148f429fc406f6ee22"
+    },
+    {
+      "bytes": 245,
+      "path": "results/phase5_acquisition/coach_pilot_coverage.csv",
+      "sha256": "65aacc79e611b90d23f601ed271550771319563d95dc7b9881ca50dc7e7097f0"
+    },
+    {
+      "bytes": 106,
+      "path": "results/phase5_acquisition/coach_pilot_manifest.json",
+      "sha256": "8ab97b800947e1f89f6a8fe964f0ceee45530a56b330f7cde870b9bda58282ef"
+    },
+    {
+      "bytes": 3964,
+      "path": "results/phase5_acquisition/conference_identity_matching.csv",
+      "sha256": "3d46bff94fe3a8ecb2b1f9bef5c6736bba6323ea54c3b65187b0a8a09de25b48"
+    },
+    {
+      "bytes": 560,
+      "path": "results/phase5_acquisition/conference_pilot_coverage.csv",
+      "sha256": "58f36f362f433cd7b8fa6cabfe3de84b9b1319461b071fc3be91232d958d08c7"
+    },
+    {
+      "bytes": 1099,
+      "path": "results/phase5_acquisition/conference_pilot_manifest.json",
+      "sha256": "9be3aa832ad49c56b37764b5acaad33e56ab732bde35d2839253659520054a74"
+    },
+    {
+      "bytes": 6047,
+      "path": "results/phase5_acquisition/height_identity_matching.csv",
+      "sha256": "d9509202e67af7261fc7bc39fd0039527d53cfb7424406fe5b2a751916d98b05"
+    },
+    {
+      "bytes": 632,
+      "path": "results/phase5_acquisition/height_pilot_coverage.csv",
+      "sha256": "5b338771fb3050510a90dfda7576c9ef4cba75712798fac1ceced3a2086a1a9d"
+    },
+    {
+      "bytes": 266,
+      "path": "results/phase5_acquisition/height_pilot_manifest.json",
+      "sha256": "4ab1ca7ddd7db6d5ea30c08b9995b4d533c823ffa0566de736148ba279e5a094"
+    },
+    {
+      "bytes": 1003,
+      "path": "results/phase5_acquisition/kill_shot_pilot_breakdown.csv",
+      "sha256": "e7465cb280599dcd9ef2e5b58532cf621bb6069c96ed675f1c00789f47c55b37"
+    },
+    {
+      "bytes": 12001,
+      "path": "results/phase5_acquisition/kill_shot_pilot_games.csv",
+      "sha256": "e9216f27392e96b34c8f9df0e64af800a9c5d5505e77ee3ce2ce9a1e3eb9aefe"
+    },
+    {
+      "bytes": 687,
+      "path": "results/phase5_acquisition/kill_shot_pilot_manifest.json",
+      "sha256": "fc992f4a19ffa712c4d34e2d5f74936b51d2be1d3f97254949ad006b7492be1d"
+    },
+    {
+      "bytes": 365,
+      "path": "results/phase5_acquisition/live_game_metadata_manifest.json",
+      "sha256": "685bb95bc19d5a59ba6c1e51fb14b7fbe5ad462466b366577c4a06b8c10220d6"
+    },
+    {
+      "bytes": 2197,
+      "path": "results/phase5_acquisition/player_box_coverage.csv",
+      "sha256": "acfec063e78e5c2d611ff58f8b2e99ce75bf703ffd730d8a293d9e00192074c5"
+    },
+    {
+      "bytes": 2468,
+      "path": "results/phase5_acquisition/player_box_manifest.json",
+      "sha256": "89705cacc2157db56de44a9f13765ef747acb8c65816b5bdfb787bab09e35b02"
+    },
+    {
+      "bytes": 871,
+      "path": "results/phase5_acquisition/scoring_archive_season_coverage.csv",
+      "sha256": "cd1ee0fa970e05fb364b95a74b36b9c0971f2fe07518050cfa28b39803167727"
+    },
+    {
+      "bytes": 1228,
+      "path": "results/phase5_acquisition/scoring_live_and_cutoff_coverage.csv",
+      "sha256": "10fed526c1891cc72383f4be996fa0449309a627230487d1cbd402e23713458c"
+    },
+    {
+      "bytes": 598,
+      "path": "results/phase5_acquisition/selection_sunday_cutoff_coverage.csv",
+      "sha256": "13da3d5d18324ae5b49fe549ad25a46bbd035c5affa57a12820ccb5b2938cbc9"
+    },
+    {
+      "bytes": 15881,
+      "path": "results/phase5_acquisition/source_provenance.csv",
+      "sha256": "50cb587b59ea57c29b032b253e58730ed8c27aad094c4caf0449b0b84049c184"
+    },
+    {
+      "bytes": 412,
+      "path": "results/phase5_acquisition/week6_live_verification.csv",
+      "sha256": "968f36e445bb0bedb165394758c8ad1d824210e0c428d684ef692a8341460cc0"
+    }
+  ],
+  "reviewed_evidence": [
+    {
+      "bytes": 12060,
+      "path": "data/raw/phase5/evidence/announced_bracket_evidence.json",
+      "sha256": "7396e0d7ac8e8d41a20a726aa394c7c1adf905f47449b66af9f892c90ecf508e"
+    },
+    {
+      "bytes": 25069,
+      "path": "data/raw/phase5/evidence/ap_evidence.json",
+      "sha256": "d58c690a82d29b8e3bb47d936f7fe01ec62c35c809a5f8d8574864b338818142"
+    },
+    {
+      "bytes": 4816,
+      "path": "data/raw/phase5/evidence/coaching_evidence.json",
+      "sha256": "fe9378994ced0c75a28b5e7736cf980569e201b2af35339bfe86317bf23fa85d"
+    },
+    {
+      "bytes": 8429,
+      "path": "data/raw/phase5/evidence/conference_evidence.json",
+      "sha256": "69b252a7701a66ea9fb36036ffd44fd9f84f6b332e456e7de90d99aa9099894a"
+    },
+    {
+      "bytes": 6113,
+      "path": "data/raw/phase5/evidence/height_evidence.json",
+      "sha256": "6c98df009a62f9c233d28e87e7a39d4cf2f7d020674fc9c243f6802deb7aca7f"
+    }
+  ],
+  "scripts": [
+    {
+      "bytes": 6560,
+      "path": "scripts/phase5/archive_game_payloads.py",
+      "sha256": "b047d632b217d853c8ad434cd8861a6d9d91fbc03684ed53e4dec081f976e141"
+    },
+    {
+      "bytes": 6521,
+      "path": "scripts/phase5/audit_live_game_metadata.py",
+      "sha256": "a58bcaf0e1cc86b5099fa9d65362038a8bf588259dfa51f478d624f61dc0b4b5"
+    },
+    {
+      "bytes": 4776,
+      "path": "scripts/phase5/audit_week6_and_cutoffs.py",
+      "sha256": "25435caaf68bdbfe5dc154b28df8a13dd01874f3898ab065d4ab31f03039cf25"
+    },
+    {
+      "bytes": 3139,
+      "path": "scripts/phase5/build_coach_history.py",
+      "sha256": "0aa8c59d0996e0ad6634a7c4047c0c9bb41dd3219e7a50b46c3368c2f0f4b690"
+    },
+    {
+      "bytes": 8668,
+      "path": "scripts/phase5/build_conference_tournaments.py",
+      "sha256": "45681036e1432165b961a1dd80733ca878f070dd37dbe6104b31a7b6dc7c080d"
+    },
+    {
+      "bytes": 9465,
+      "path": "scripts/phase5/build_player_features.py",
+      "sha256": "396ac50cd2dcc83cafc004b043b4ccdadd99d4ecf97caee8bec8911ed724e44c"
+    },
+    {
+      "bytes": 1603,
+      "path": "scripts/phase5/cache_sources.py",
+      "sha256": "95c9bdde7663aa2cbc64d924b951815c2d254e98c04fec573f73ca3277092bd1"
+    },
+    {
+      "bytes": 3144,
+      "path": "scripts/phase5/common.py",
+      "sha256": "2bcbf7c81906b190e56026270909e812b16488b0a0876ecc1abe09a3128506a3"
+    },
+    {
+      "bytes": 2411,
+      "path": "scripts/phase5/export_game_metadata.sql",
+      "sha256": "e14ac7a01658da42390d641e421a0ffafbd01821b1d387fcc695510b84e539db"
+    },
+    {
+      "bytes": 3181,
+      "path": "scripts/phase5/export_player_boxes.py",
+      "sha256": "970ec72d208ef26bbb211d9116f4943076616487b6c19c444b062b04bf8a5ca2"
+    },
+    {
+      "bytes": 3168,
+      "path": "scripts/phase5/export_player_boxes.sql",
+      "sha256": "9e98024d8f750c56ca4e8d482e2b0039b53d1cc99938a64aa90a85c4a6ca3e50"
+    },
+    {
+      "bytes": 628,
+      "path": "scripts/phase5/export_week6_audit.sql",
+      "sha256": "26972297183c27467a904da928e2805fed987ad8e23e8c51da8c3e1f919058fb"
+    },
+    {
+      "bytes": 2140,
+      "path": "scripts/phase5/inspect_kaggle_tables.py",
+      "sha256": "9bb3b8f3107258860d7fbd195412f978177c4085ef8b07cdf1acab7467cc9029"
+    },
+    {
+      "bytes": 8141,
+      "path": "scripts/phase5/parse_announced_brackets.py",
+      "sha256": "4d02cff80addc9c3c4ea30b8db2a0ae825a41e901ebd0fdf735dd71b53d8b758"
+    },
+    {
+      "bytes": 4879,
+      "path": "scripts/phase5/parse_historical_rosters.py",
+      "sha256": "e65da8a457fb5663fc95a77a98ae83dd32822ea28badffaf52539e305e3c29f5"
+    },
+    {
+      "bytes": 8161,
+      "path": "scripts/phase5/parse_preseason_ap.py",
+      "sha256": "056245a213159201d35d80d367da3628dffe3320080218e81ea7cd57704fe2a1"
+    },
+    {
+      "bytes": 7122,
+      "path": "scripts/phase5/validate_and_join.py",
+      "sha256": "d30d7000fba031e445c290b07634592034fb3a4ced20c9a0e6cec4b361bfc542"
+    },
+    {
+      "bytes": 9079,
+      "path": "scripts/phase5/validate_scoring_sequences.py",
+      "sha256": "99fb1959dffd5665f05367944647d4c09ced7647857ba2b0529fd719cd3156bb"
+    }
+  ],
+  "sources": "source_provenance.csv",
+  "total_private_file_bytes": 132198819,
+  "verified": {
+    "boxes": 1699719,
+    "bracket_nodes": 265,
+    "poll_rows": 11062,
+    "replay": {
+      "invalid": 6,
+      "missing": 27,
+      "valid": 27
+    }
+  }
+}

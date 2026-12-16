@@ -1,0 +1,17 @@
+season,teams,slots,status,independent_nodes,seed_region_mismatches,seed_round_reference_matches,seed_round_reference_tests
+2005,65,64,independent_announced_parity,64,0,392,392
+2006,65,64,retrospective_kaggle_topology,0,0,392,392
+2007,65,64,retrospective_kaggle_topology,0,0,392,392
+2008,65,64,retrospective_kaggle_topology,0,0,392,392
+2009,65,64,independent_announced_parity,64,0,392,392
+2010,65,64,retrospective_kaggle_topology,0,0,392,392
+2011,68,67,independent_announced_parity,67,0,416,416
+2012,68,67,independent_announced_parity,67,0,416,416
+2013,68,67,independent_announced_parity,67,0,416,416
+2014,68,67,retrospective_kaggle_topology,0,0,416,416
+2015,68,67,retrospective_kaggle_topology,0,0,416,416
+2016,68,67,independent_announced_parity,67,0,416,416
+2017,68,67,independent_announced_parity,67,0,416,416
+2018,68,67,independent_announced_parity,67,0,416,416
+2019,68,67,independent_announced_parity,67,0,416,416
+2021,68,67,independent_announced_parity,67,0,416,416

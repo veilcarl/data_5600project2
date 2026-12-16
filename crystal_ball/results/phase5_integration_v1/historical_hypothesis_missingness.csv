@@ -1,0 +1,41 @@
+hypothesis,feature,reason,entrants,champions,final_four
+Ten or more completed D1 head-coaching seasons,coach_years10,career_threshold_unverified,510,1,10
+First observed head-coaching season at this program,coach_first_program,left_censored,4,0,0
+Independently verified first actual D1 head-coaching season,coach_first_actual,career_origin_unverified,38,0,0
+At least one prior NCAA wins,coach_prev_wins,left_censored,2,0,0
+At least one prior NCAA sweet sixteen,coach_prev_sweet_sixteen,left_censored,2,0,0
+At least one prior NCAA elite eight,coach_prev_elite_eight,left_censored,4,0,0
+At least one prior NCAA final fours,coach_prev_final_fours,left_censored,5,0,0
+At least one prior NCAA titles,coach_prev_titles,left_censored,33,0,2
+Lost the first played conference tournament game,conf_first_lost,opener_or_cutoff_unverified,47,0,0
+Lost the first played conference tournament game,conf_first_lost,structural_no_tournament,12,0,0
+Won conference tournament,conf_title,opener_or_cutoff_unverified,303,7,24
+Won conference tournament,conf_title,structural_no_tournament,12,0,0
+Advanced by at least one played conference tournament win,conf_advancement,opener_or_cutoff_unverified,303,7,24
+Advanced by at least one played conference tournament win,conf_advancement,structural_no_tournament,12,0,0
+Positive conference tournament scoring margin,conf_margin,opener_or_cutoff_unverified,303,7,24
+Positive conference tournament scoring margin,conf_margin,structural_no_tournament,12,0,0
+Positive conference tournament adjusted margin,conf_margin_adjusted,opener_or_cutoff_unverified,402,7,27
+Positive conference tournament adjusted margin,conf_margin_adjusted,structural_no_tournament,12,0,0
+At least one verified administrative advance,conf_admin,structural_no_tournament,12,0,0
+At least three local calendar days since last tournament game,conf_rest,opener_or_cutoff_unverified,303,7,24
+At least three local calendar days since last tournament game,conf_rest,structural_no_tournament,12,0,0
+Qualified rotation PQ200 above the season entrant median,pq_rotation,general_90_gate_failed,184,2,8
+Star PQ200 above the season entrant median,pq_star,general_90_gate_failed,184,2,8
+Supporting cast PQ200 above the season entrant median,pq_cast,general_90_gate_failed,184,2,8
+Star-to-cast gap above the season entrant median,pq_gap,general_90_gate_failed,184,2,8
+Productive depth above the season entrant median,pq_depth,general_90_gate_failed,184,2,8
+Returning production share above the season entrant median,pq_return,general_90_gate_failed,184,2,8
+Returning production share above the season entrant median,pq_return,historical_origin_unverified,376,6,21
+Returning production share above the season entrant median,pq_return,prior_coverage_gate_failed,159,3,11
+Transfer production share above the season entrant median,pq_transfer,general_90_gate_failed,184,2,8
+Transfer production share above the season entrant median,pq_transfer,historical_origin_unverified,376,6,21
+Transfer production share above the season entrant median,pq_transfer,prior_coverage_gate_failed,159,3,11
+Prior retained value share above the season entrant median,pq_retained,general_90_gate_failed,184,2,8
+Prior retained value share above the season entrant median,pq_retained,historical_origin_unverified,9,0,0
+Prior retained value share above the season entrant median,pq_retained,prior_coverage_gate_failed,159,3,11
+Prior retained value share above the season entrant median,pq_retained,prior_program_coverage_or_identity_unverified,6,0,0
+True nonstarter production above the season entrant median,pq_bench,starter_90_gate_failed,454,5,22
+Balanced early-to-late improvement above the season entrant median,massey_bal_early_rank_improvement,insufficient_rank_systems_or_dates,68,1,4
+Balanced recent improvement above the season entrant median,massey_bal_recent_rank_improvement_per_week,insufficient_rank_systems_or_dates,68,1,4
+Balanced rank instability above the season entrant median,massey_bal_season_rank_sd,insufficient_rank_systems_or_dates,68,1,4

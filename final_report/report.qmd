@@ -1,0 +1,4014 @@
+---
+title: "NCAA Crystal Ball Report"
+author:
+   - Spencer McEntire
+   - Truman Wells
+   - Carly Veile
+format:
+   pdf:
+       toc: true
+       number-sections: true
+jupyter: python3
+execute:
+   echo: true
+   output: true
+---
+
+
+**Executive Summary**
+
+
+In our model, we used a Principal Component Analysis (PCA) combined with ridge regression to handle loss. We used PCA to control multicollinearity and overlapping variables. In basketball, there are many metrics that are tracked that overlap with each other. For example, points and plus/minus overlap, or FG% and 3PT%. The purpose of PCA in this situation was to combine overlapping variables into new predictors that could be used in our model. We used ridge as a way to penalize the predictors that made the model worse. Our loss function was FP + 10FN, meaning that we assigned a penalty 10x more severe to a false negative than a false positive. We decided it would be much more impactful for the model to incorrectly predict a champion than incorrectly predict a non-champion. 
+
+
+	After we performed PCA + ridge regression, our next goal was to perform tests. We performed a comparison of a seed-only model vs a model with multiple predictors, and noticed a 31.9% lower prediction loss than the seed-only model. 
+
+
+	We also ran tests on 21 seasons of data, having the model choose a Top 5 shortlist, a Top 10 Shortlist, and a Top 1 shortlist. Using the Top 5 shortlist, our model had a champion in the Top 5 90.5% (or 19 out of 21 tests) of the time, with the only two outliers being 2011 and 2014 UConn. The Top 10 shortlist contained every single champion in the list the model picked, leading to a 100% success rate. The Top 1 shortlist we did for fun, but it yielded a better result than we expected. The model’s #1 pick was the winner of the tournament 43% of the time, which is still a pretty solid result. 
+
+
+	Overall, the model can’t guarantee success due to how the game changes so frequently, but we built a very solid foundation for future model predictions. 
+
+
+**Plan**
+
+
+## Business Problem
+
+
+- Predicting the NCAA men's basketball national champion is difficult.
+- Historical team characteristics may help identify legitimate championship contenders.
+- Our project develops a statistical model that estimates championship probabilities.
+
+
+## Stakeholders
+
+
+- College basketball analysts
+- Sports media outlets
+- NCAA tournament bracket participants
+- College basketball fans
+- Sports analytics platforms
+
+
+## Business Objectives
+
+
+- Estimate the probability that each NCAA tournament
+ participant wins the national championship.
+- Identify the team characteristics most strongly
+ associated with championship success.
+- Compare competing statistical models.
+- Develop a reliable shortlist of championship contenders.
+- Minimize the risk of excluding the eventual champion.
+
+
+## Ideal Data
+
+
+The ideal dataset would contain one observation per NCAA
+tournament team per season, including:
+
+
+- National championship outcome
+- Pre-tournament adjusted efficiency ratings
+- Offensive and defensive performance
+- Shooting and four-factor statistics
+- Rankings and strength of schedule
+- Historical roster and player-quality measurements
+- Team consistency and recent performance
+- Announced tournament seed and bracket difficulty
+
+
+All predictors should be measured using information
+available before the tournament begins.
+
+
+## Data Generating Process
+
+
+MacFax collects college basketball game statistics and
+calculates advanced team-performance measurements.
+
+
+The response is a binary indicator of whether an NCAA
+tournament participant wins the national championship.
+
+
+# Build
+
+
+## Objective Function
+
+
+The statistical objective is to estimate championship
+probabilities using historical tournament data.
+
+
+Model performance is primarily evaluated using
+championship log loss:
+
+
+$$
+L_{\text{prediction}}
+= -\frac{1}{T}\sum_{t=1}^{T}\log(p_{c_t,t})
+$$
+
+
+
+
+where:
+
+
+- $T$ is the number of evaluated tournaments.
+- $c_t$ is the actual national champion in tournament $t$.
+- $p_{c_t,t}$ is the predicted championship probability
+ assigned to that team.
+
+
+## Asymmetric Loss Function
+
+
+Missing the eventual national champion is considered
+more costly than including a team that does not win.
+
+
+| Decision | Actual Champion | Actual Non-Champion |
+|---|---:|---:|
+| Included | 0 | 1 |
+| Excluded | 10 | 0 |
+
+
+The final decision loss function is:
+
+
+$$
+L_{\text{decision}} = FP + 10FN
+$$
+
+
+where $FP$ represents false positives and $FN$ represents
+false negatives.
+
+
+For a team with estimated championship probability $p$:
+
+
+$$
+E[L \mid \text{include}] = 1-p
+$$
+
+
+$$
+E[L \mid \text{exclude}] = 10p
+$$
+
+
+Without a shortlist size constraint, inclusion is
+preferred when:
+
+
+$$
+p > \frac{1}{11} \approx 0.0909
+$$
+
+
+For a fixed five-team shortlist, the expected loss is
+minimized by selecting the five teams with the highest
+estimated championship probabilities.
+
+
+
+
+## Simulated Data
+
+
+The original simulation represents a simplified version
+of the championship data generating process.
+
+
+We simulate 4,800 hypothetical teams using the three
+groups of MacFax checklist criteria. A latent team-quality
+variable influences the number of criteria each team passes.
+
+
+The championship outcome is generated using a Bernoulli
+distribution with known logistic regression parameters.
+
+
+```{python}
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+
+# Reproduce the original simulation
+rng = np.random.default_rng(5600)
+n = 4800
+quality = rng.normal(size=n)
+
+
+def logistic(v):
+   return 1 / (1 + np.exp(-v))
+
+
+# Simulate the three groups of checklist criteria
+strength = rng.binomial(
+   5, logistic(-0.65 + 0.90 * quality)
+)
+
+
+resume = rng.binomial(
+   3, logistic(-0.85 + 0.90 * quality)
+)
+
+
+fundamentals = rng.binomial(
+   7, logistic(-0.85 + 0.55 * quality)
+)
+
+
+# Construct the predictor matrix
+x = sm.add_constant(
+   pd.DataFrame({
+       "strength_checks": strength,
+       "resume_checks": resume,
+       "four_factor_shooting_checks": fundamentals
+   }),
+   has_constant="add"
+)
+
+
+# Known population parameters
+true = pd.Series({
+   "const": -5.90,
+   "strength_checks": 0.38,
+   "resume_checks": 0.30,
+   "four_factor_shooting_checks": 0.18
+})
+
+
+# Generate championship probabilities and outcomes
+probability = logistic(x @ true)
+champion = rng.binomial(1, probability, size=n)
+
+
+print(f"Simulated teams: {n:,}")
+print(f"Champion flags: {champion.sum()}")
+print(f"Championship rate: {champion.mean():.2%}")
+```
+
+
+## Parameter Recovery
+
+
+
+
+Using the simulated data, we estimate the logistic
+regression parameters and compare the estimates with
+the known population parameters.
+
+
+```{python}
+# Fit the simulated logistic regression
+fit = sm.GLM(
+   champion,
+   x,
+   family=sm.families.Binomial()
+).fit()
+
+
+# Calculate confidence intervals
+ci = fit.conf_int()
+
+
+# Compare estimated and true parameters
+recovery = pd.DataFrame({
+   "true": true,
+   "estimated": fit.params,
+   "ci_lower": ci[0],
+   "ci_upper": ci[1]
+})
+
+
+recovery["CI_contains_true"] = (
+   (recovery.ci_lower <= recovery.true)
+   & (recovery.true <= recovery.ci_upper)
+)
+
+
+print(recovery.round(3).to_string())
+
+
+print(
+   "True values in all 95% confidence intervals:",
+   bool(recovery.CI_contains_true.all())
+)
+```
+
+
+## Logistic Regression Framework
+
+
+
+
+Because the response variable is binary, we use
+logistic regression to model championship outcomes.
+
+
+$$
+Y_i \sim \text{Bernoulli}(p_i)
+$$
+
+
+$$
+\log\left(\frac{p_i}{1-p_i}\right)
+= \beta_0 + \sum_{j=1}^{k}\beta_jx_{ij}
+$$
+
+
+The inverse-logit function converts the linear predictor
+into an estimated binary championship probability:
+
+
+$$
+p_i =
+\frac{1}{1+\exp(-\eta_i)}
+$$
+
+
+where:
+
+
+$$
+\eta_i = \beta_0 + \sum_{j=1}^{k}\beta_jx_{ij}
+$$
+
+
+The original simulation used three checklist-based
+predictors. The final model extends this framework
+through principal component analysis and ridge
+regularization.
+
+
+The final championship forecasting procedure also
+calibrates and normalizes the logistic scores across
+each tournament field.
+
+
+
+
+**Explore**
+
+
+## Data Sources
+
+
+The source of our college basketball data is
+MacFax, a sports analytics platform that collects game,
+team, and player statistics and calculates advanced
+basketball metrics.
+
+
+
+
+
+
+## Data Collection and Feature Engineering
+
+
+Our modeling dataset uses pre-tournament data adn predictor values
+
+
+The corrected national rating calculations use
+107,018 eligible Division I games with reconciled
+team box scores.
+
+
+Games included in the corrected rating calculations
+were required to:
+
+
+- Have an archived final status.
+- Have a stored date before Selection Sunday.
+- Have valid, positive, unequal final scores.
+- Not represent administrative or unplayed results.
+
+
+Tournament seed and announced bracket information
+are included as information known at the forecast
+origin.
+
+
+The tournament outcomes are used as response
+variables and evaluation labels rather than
+predictors.
+
+
+
+
+```{python}
+from pathlib import Path
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+
+# Locate the project repository
+root = next(
+   p for p in [Path.cwd(), *Path.cwd().parents]
+   if (p / "crystal_ball").is_dir()
+)
+
+
+raw = root / "crystal_ball/data/raw"
+
+
+# Load corrected development predictors
+development = pd.read_csv(
+   raw / "phase14_remediation_v1/development_predictors.csv"
+)
+
+
+# Load historical development outcome labels
+labels = pd.read_csv(
+   raw / "phase5_integration_v1/evaluation_labels.csv"
+)
+
+
+# Join predictors and outcomes
+development = development.merge(
+   labels[["season", "team_id", "y"]],
+   on=["season", "team_id"],
+   validate="one_to_one"
+)
+
+
+# Verify the development sample
+assert len(development) == 1070
+assert development["y"].sum() == 16
+
+
+development.shape
+```
+
+
+
+
+```{python}
+import sys
+
+
+# Load corrected regional elite predictor
+regional = pd.read_csv(
+   raw / "phase14_remediation_v1/deterministic_bracket_predictors.csv"
+)
+
+
+development = development.merge(
+   regional[["season", "team_id", "d_em_region_elite"]],
+   on=["season", "team_id"],
+   validate="one_to_one"
+)
+
+
+# Import existing bracket modeling functions
+sys.path.insert(
+   0,
+   str(root / "crystal_ball/scripts/phase6_bracket_v1")
+)
+
+
+from bracket import graph_data
+from pairwise import Pairwise
+
+
+# Load historical bracket structures
+graphs = graph_data(validate=False)
+
+
+years = tuple(sorted(development["season"].unique()))
+
+
+# Construct corrected team-strength vectors
+vectors = {
+   int(season): {
+       "em": group.sort_values("team_id")["adj_em"].to_numpy(float),
+       "seed": -np.log(
+           group.sort_values("team_id")["tournament_seed"].to_numpy(float)
+       )
+   }
+   for season, group in development.groupby("season")
+}
+
+
+# Load development tournament game outcomes
+games = pd.read_csv(
+   raw / "phase6_bracket_v1/development_slot_outcomes.csv",
+   dtype={"winner": str, "loser": str}
+)
+
+
+pair = Pairwise(graphs, vectors, games)
+
+
+# Reconstruct expected opponent difficulty
+path_features = []
+
+
+for season in years:
+   teams = (
+       development.loc[development["season"] == season]
+       .sort_values("team_id")
+   )
+
+
+   assert tuple(teams["team_id"].astype(str)) == graphs[season][0].teams
+
+
+   features = pair.features(
+       "em", season, years, "forward"
+   )
+
+
+   path_features.append(
+       pd.DataFrame({
+           "season": season,
+           "team_id": teams["team_id"].to_numpy(),
+           "x_em_burden": features["burden"].to_numpy()
+       })
+   )
+
+
+development = development.merge(
+   pd.concat(path_features, ignore_index=True),
+   on=["season", "team_id"],
+   validate="one_to_one"
+)
+
+
+assert len(development) == 1070
+
+
+# Final CB12 predictors
+cb12_predictors = [
+   "log_seed",
+   "ap_poll_week6",
+   "ap_ranked",
+   "ft_pct",
+   "raw_under10",
+   "inside_trapezoid",
+   "pre_unranked_top2",
+   "d_em_region_elite",
+   "x_em_burden"
+]
+
+
+print(development[cb12_predictors].shape)
+```
+
+
+## Actual vs. Ideal Data
+
+
+The final dataset contains NCAA men's basketball
+tournament entrants from the 2005 through 2026
+seasons, excluding the canceled 2020 tournament.
+
+
+The development period consists of the 2005 through
+2021 tournaments, excluding 2020.
+
+
+The reconstructed retrospective evaluation period
+consists of the 2022 through 2026 tournaments.
+
+
+The unit of observation is one NCAA tournament
+participant in one tournament season.
+
+
+Ideally our data could differ in a bunch of ways
+
+
+| Ideal data | Actual data and limitations |
+|---|---|
+| Complete historical team statistics | Some older box-score records are incomplete |
+| Verified pre-tournament snapshots | Retrospectively reconstructed predictor values |
+| Complete player-quality information | Historical roster and player coverage varies |
+| Exact source availability timestamps | Some historical timestamps cannot be certified |
+| Large number of championship outcomes | Only 21 observed national champions |
+| Independent observations | Teams compete within the same tournament |
+
+
+
+
+```{python}
+data_summary = pd.DataFrame({
+   "Development": [16, 1070, 16, 1054],
+   "Retrospective": [5, 340, 5, 335],
+   "Total": [21, 1410, 21, 1389]
+}, index=[
+   "Tournaments",
+   "Observations",
+   "Champions",
+   "Non-Champions"
+])
+
+
+display(data_summary)
+```
+
+
+## Response Variable
+
+
+The dependent variable is a binary indicator of
+whether a team won the national championship.
+
+
+$$
+Y_i =
+\begin{cases}
+1 & \text{if team } i \text{ wins the championship}\\
+0 & \text{otherwise}
+\end{cases}
+$$
+
+
+There are 21 championship outcomes among 1,410
+historical tournament entrants.
+
+
+The observed championship rate is:
+
+
+$$
+\frac{21}{1410} \approx 0.0149
+$$
+
+
+Approximately 1.49% of observations represent
+national champions, making championship prediction
+a rare-event classification problem.
+
+
+## Candidate Predictors
+
+
+Throughout the research process, we evaluated
+predictors from several categories:
+
+
+- Adjusted offensive and defensive efficiency
+- Team shooting performance
+- Four-factor statistics
+- Strength of schedule and wins above bubble
+- AP rankings and tournament seed
+- Recent performance and team consistency
+- Coaching and historical tournament experience
+- Roster depth and player quality
+- Conference strength
+- Tournament bracket and expected opponent difficulty
+
+
+Candidate predictors were evaluated for data coverage,
+redundancy, predictive performance and suitability
+for pre-tournament forecasting.
+
+
+Not all candidate predictors were retained in the
+final model.
+
+
+
+
+## Exploratory Data Analysis
+
+
+### Adjusted Efficiency Margin
+
+
+```{python}
+# Separate teams by championship outcome
+non_champions = development.loc[
+   development["y"] == 0, "adj_em"
+].dropna()
+
+
+champions = development.loc[
+   development["y"] == 1, "adj_em"
+].dropna()
+
+
+# Compare adjusted efficiency margins
+fig, ax = plt.subplots(figsize=(8, 5))
+
+
+ax.boxplot(
+   [non_champions, champions],
+   patch_artist=True,
+   widths=0.3,
+   boxprops={"facecolor": "#DAE5F1"},
+   medianprops={"color": "#23476A", "linewidth": 2}
+)
+
+
+ax.set_xticks(
+   [1, 2],
+   [
+       f"Non-Champions\n(n={len(non_champions)})",
+       f"Champions\n(n={len(champions)})"
+   ]
+)
+
+
+ax.set(
+   title="Adjusted Efficiency Margin",
+   ylabel="Points per 100 possessions"
+)
+
+
+ax.grid(axis="y", alpha=0.2)
+ax.set_axisbelow(True)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+### Champions by Seed
+
+
+Historical championship outcomes are heavily
+concentrated among higher tournament seeds.
+
+
+```{python}
+seed_counts = (
+   development.loc[development["y"] == 1]
+   .groupby("tournament_seed")
+   .size()
+   .reindex(range(1, 17), fill_value=0)
+)
+
+
+fig, ax = plt.subplots(figsize=(8, 4))
+
+
+ax.bar(seed_counts.index, seed_counts.values)
+
+
+ax.set(
+   title="Championships by Tournament Seed",
+   xlabel="Tournament Seed",
+   ylabel="Championships",
+   xticks=range(1, 17)
+)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+Early-season AP rankings provide information about
+team quality but are insufficient by themselves to
+identify the eventual champion.
+
+
+
+
+### Week 6 AP Rankings
+
+
+```{python}
+ap_data = development.dropna(
+   subset=["ap_poll_week6"]
+).copy()
+
+
+ap_data["AP Group"] = pd.cut(
+   ap_data["ap_poll_week6"],
+   bins=[0, 12, 25, 26],
+   labels=["Top 12", "13–25", "Unranked"]
+)
+
+
+ap_summary = (
+   ap_data.groupby("AP Group", observed=True)
+   .agg(
+       Teams=("y", "size"),
+       Champions=("y", "sum")
+   )
+)
+
+
+ap_summary["Championship Rate"] = (
+   ap_summary["Champions"] / ap_summary["Teams"]
+)
+
+
+display(ap_summary)
+
+
+fig, ax = plt.subplots(figsize=(7, 4))
+
+
+ax.bar(
+   ap_summary.index.astype(str),
+   ap_summary["Championship Rate"] * 100
+)
+
+
+ax.set(
+   title="Championship Rate by Week 6 AP Ranking",
+   xlabel="Week 6 AP Ranking",
+   ylabel="Championship Rate (%)"
+)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+### Free-Throw Percentage
+
+
+Free-throw percentage was investigated as a potential
+indicator of championship success.
+
+
+```{python}
+# Separate teams by championship outcome
+non_champion_ft = development.loc[
+   development["y"] == 0, "ft_pct"
+].dropna()
+
+
+champion_ft = development.loc[
+   development["y"] == 1, "ft_pct"
+].dropna()
+
+
+# Convert proportions to percentages if necessary
+if development["ft_pct"].max() <= 1:
+   non_champion_ft = non_champion_ft * 100
+   champion_ft = champion_ft * 100
+
+
+# Compare free-throw percentages
+fig, ax = plt.subplots(figsize=(8, 5))
+
+
+ax.boxplot(
+   [non_champion_ft, champion_ft],
+   patch_artist=True,
+   widths=0.3,
+   boxprops={"facecolor": "#DAE5F1"},
+   medianprops={"color": "#23476A", "linewidth": 2}
+)
+
+
+ax.set_xticks(
+   [1, 2],
+   [
+       f"Non-Champions\n(n={len(non_champion_ft)})",
+       f"Champions\n(n={len(champion_ft)})"
+   ]
+)
+
+
+ax.set(
+   title="Free Throw Percentage",
+   ylabel="Free throw percentage (%)"
+)
+
+
+ax.grid(axis="y", alpha=0.2)
+ax.set_axisbelow(True)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+### Trapezoid of Excellence
+
+
+
+
+The Trapezoid of Excellence summarizes a region of
+adjusted efficiency margin and adjusted tempo
+associated with championship-caliber teams.
+
+
+```{python}
+# Load corrected national ratings
+national = pd.read_csv(
+   raw / "phase14_remediation_v1/national_rating_snapshots.csv.gz"
+)
+
+
+# Select the 2012 season, matching the presentation
+season = 2012
+
+
+trap = national.loc[
+   (national["season"] == season)
+   & (~national["is_reclassifying"])
+].copy()
+
+
+trap = trap.dropna(subset=["adj_em", "adj_tempo"])
+
+
+# Original Phase 5A boundary calculation
+e = trap["adj_em"].to_numpy(float)
+p = trap["adj_tempo"].to_numpy(float)
+
+
+floor = np.quantile(e, 0.97)
+top = e.max() + max(0.5, 0.02 * (e.max() - floor))
+
+
+elite = p[e >= floor]
+pool = elite if len(elite) >= 10 else p
+
+
+def bounds(values):
+   return (
+       values.min() - 0.75,
+       np.quantile(values, 0.30),
+       np.quantile(values, 0.75),
+       values.max() + 0.75
+   )
+
+
+a, b, c, d = bounds(pool)
+
+
+if not a < b < c < d:
+   a, b, c, d = bounds(p)
+
+
+assert a < b < c < d
+
+
+# Verify against corrected membership indicator
+lower = np.where(
+   p <= b,
+   top + (floor - top) * (p - a) / (b - a),
+   np.where(
+       p < c,
+       floor,
+       floor + (top - floor) * (p - c) / (d - c)
+   )
+)
+
+
+inside = (
+   (p >= a) & (p <= d)
+   & (e >= lower) & (e <= top)
+)
+
+
+known = trap["inside_trapezoid"].notna()
+
+
+print(
+   "Membership agreement:",
+   np.mean(
+       inside[known.to_numpy()]
+       == trap.loc[known, "inside_trapezoid"]
+   )
+)
+
+
+# Attach tournament membership and outcomes
+trap = trap.merge(
+   development[["season", "team_id", "y"]],
+   on=["season", "team_id"],
+   how="left",
+   validate="one_to_one"
+)
+
+
+fig, ax = plt.subplots(figsize=(9, 6))
+
+
+# Plot each team group
+for mask, label, color, size in [
+   (trap["y"].isna(), "Non-Tournament Teams", "lightgray", 15),
+   (trap["y"] == 0, "Tournament Entrants", "slateblue", 25),
+   (trap["y"] == 1, "National Champion", "darkorange", 80)
+]:
+   group = trap.loc[mask]
+
+
+   ax.scatter(
+       group["adj_tempo"],
+       group["adj_em"],
+       label=label,
+       color=color,
+       s=size,
+       alpha=0.8
+   )
+
+
+# Draw the trapezoid
+ax.plot(
+   [a, b, c, d, a],
+   [top, floor, floor, top, top],
+   color="indigo",
+   linewidth=2,
+   label="Trapezoid of Excellence"
+)
+
+
+ax.set(
+   title="Trapezoid of Excellence — 2012",
+   xlabel="Adjusted Tempo (Possessions per 40 Minutes)",
+   ylabel="Adjusted Efficiency Margin"
+)
+
+
+ax.legend()
+ax.grid(alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+### Tourney Path Difficulty
+
+
+A team's championship probability may also depend
+on the quality of opponents it could face throughout
+the announced tournament bracket.
+
+
+```{python}
+fig, ax = plt.subplots(figsize=(9, 5))
+
+
+# Non-champions
+non_champs = development[development["y"] == 0]
+
+
+ax.scatter(
+   non_champs["tournament_seed"],
+   non_champs["x_em_burden"],
+   alpha=0.25,
+   s=20,
+   label="Non-Champions"
+)
+
+
+# Champions
+champs = development[development["y"] == 1]
+
+
+ax.scatter(
+   champs["tournament_seed"],
+   champs["x_em_burden"],
+   color="darkorange",
+   s=45,
+   label="Champions",
+   zorder=3
+)
+
+
+# Median opponent difficulty by seed
+seed_medians = (
+   development.groupby("tournament_seed")["x_em_burden"]
+   .median()
+)
+
+
+ax.plot(
+   seed_medians.index,
+   seed_medians.values,
+   color="black",
+   linestyle="--",
+   label="Seed Median"
+)
+
+
+ax.set(
+   title="Tournament Seed vs. Expected Opponent Difficulty",
+   xlabel="Tournament Seed",
+   ylabel="Expected Opponent AdjEM",
+   xticks=range(1, 17)
+)
+
+
+ax.legend()
+ax.grid(alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+## Final Predictor Definitions
+
+
+The selected CB12 model uses nine original predictors
+representing rankings, team performance and
+tournament path difficulty.
+
+
+| Predictor | Description |
+|---|---|
+| `log_seed` | Natural logarithm of tournament seed |
+| `ap_poll_week6` | Week 6 AP ranking; 26 represents verified unranked teams |
+| `ap_ranked` | Indicator of Week 6 AP ranked status |
+| `pre_unranked_top2` | Indicator of a preseason team being ranked (Every Top 2 seed team that was unranked preseason has never won ever) |
+| `ft_pct` | Team free-throw percentage |
+| `raw_under10` | Proportion of eligible games with substantial negative performance residuals below -10 |
+| `inside_trapezoid` | Indicator of membership in the Trapezoid of Excellence |
+| `d_em_region_elite` | Number of other teams in the same region at or above the tournament field's tenth-highest adjusted efficiency margin |
+| `x_em_burden` | Conditional expected opponent adjusted efficiency margin, averaged across six main tournament rounds |
+
+
+The nine predictors are standardized and transformed
+into five principal components before fitting the
+final ridge logistic regression model.
+
+
+
+
+# Reconcile
+
+
+## Validity
+
+
+We need to ensure that our data was relevant to our objection to predicting the Champion before the tournament began. Our predictors were chosen to measure the traits we thought were associated with success.
+
+
+We verified that our development dataset contained 1,070 unique team-season observations across 16 tournaments, with exactly one national champion per tournament. One of the biggest concerns we identified throughout our research was data leakage within our original adjusted efficiency calculations. Some of the underlying national averages incorporated games played after Selection Sunday, meaning that information unavailable at the time of prediction was indirectly influencing our predictors.
+
+
+To address this, we reconstructed the metrics using a consistent cutoff. Although this improved the validity of our data, limitation of our availability for some of our predictors still exist
+
+
+
+
+```{python}
+validity_checks = pd.Series({
+   "Total development observations": len(development),
+   "Unique team-season observations": (
+       development[["season", "team_id"]]
+       .drop_duplicates()
+       .shape[0]
+   ),
+   "Duplicate observations": (
+       development.duplicated(
+           ["season", "team_id"]
+       ).sum()
+   ),
+   "Development tournaments": (
+       development["season"].nunique()
+   ),
+   "Championship outcomes": development["y"].sum(),
+   "Valid binary response": (
+       development["y"].isin([0, 1]).all()
+   ),
+   "Exactly one champion per tournament": (
+       development.groupby("season")["y"]
+       .sum()
+       .eq(1)
+       .all()
+   )
+})
+
+
+print(validity_checks.to_string())
+```
+
+
+## Representativeness
+
+
+```{python}
+season_coverage = (
+   development.groupby("season")
+   .agg(
+       Observations=("team_id", "size"),
+       Champions=("y", "sum")
+   )
+)
+
+
+print(season_coverage.to_string())
+
+
+fig, ax = plt.subplots(figsize=(9, 4))
+
+
+ax.bar(
+   season_coverage.index.astype(str),
+   season_coverage["Observations"]
+)
+
+
+ax.set(
+   title="Development Dataset Coverage by Season",
+   xlabel="Tournament Season",
+   ylabel="Tournament Entrants"
+)
+
+
+ax.tick_params(axis="x", rotation=45)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+Our data is pretty representative of the population because it includes complete NCAA tournament fields instead than a selected sample of teams. Our data includes tournaments from 2005 through 2026, excluding the canceled 2020 tournament.
+One limitation of our dataset is that college basketball has changed significantly over this period. Changes involving NIL, the transfer portal, roster construction, and playing styles may influence the characteristics associated with winning a national championship.
+To help account for this, we evaluated our model using both leave-one-season-out cross-validation and forward validation.
+
+
+
+
+## Independence
+
+
+```{python}
+team_frequency = (
+   development.groupby("team_id")
+   .size()
+)
+
+
+independence_summary = pd.Series({
+   "Team-season observations": len(development),
+   "Unique programs": development["team_id"].nunique(),
+   "Programs appearing more than once": (
+       (team_frequency > 1).sum()
+   ),
+   "Maximum appearances by one program": (
+       team_frequency.max()
+   )
+})
+
+
+print(independence_summary.to_string())
+```
+
+
+The independence assumption isn’t fully satisfied because of the nature of the tournament. Teams within the same tournament are directly competing against one another, and only one team can win the national championship. Additionally, several programs appear multiple times throughout our dataset, creating potential dependence between observations across seasons.
+
+
+To address this, we did ross-validation at the tournament-season level rather than randomly splitting individual team observations. This ensured that all teams from a given tournament were held out together during validation.
+
+
+## Linearity in the Logit
+Because our response variable is binary, the linearity assumption applies to the relationship between our predictors and the log-odds of winning the national championship rather than the championship probability itself.
+Throughout the modeling process, we explored different predictor transformations and interaction effects to account for potentially nonlinear relationships. One example was using the natural logarithm of tournament seed rather than the original seed value.
+Our final CB12 model assumes that the log-odds of winning the national championship can be represented as a linear combination of five principal components. Although we evaluated alternative model specifications, we did not conclusively establish that every continuous predictor satisfies the linearity assumption. Therefore, potential nonlinear relationships remain a limitation of our final model.
+
+
+## Identifiability and Multicollinearity
+
+
+```{python}
+# Pairwise available-case correlations
+correlations = development[cb12_predictors].corr()
+
+
+fig, ax = plt.subplots(figsize=(9, 8))
+
+
+im = ax.imshow(
+   correlations,
+   cmap="RdBu_r",
+   vmin=-1,
+   vmax=1
+)
+
+
+ax.set_xticks(
+   range(len(cb12_predictors)),
+   cb12_predictors,
+   rotation=45,
+   ha="right"
+)
+
+
+ax.set_yticks(
+   range(len(cb12_predictors)),
+   cb12_predictors
+)
+
+
+# Annotate correlation coefficients
+for i in range(len(cb12_predictors)):
+   for j in range(len(cb12_predictors)):
+       value = correlations.iloc[i, j]
+
+
+       ax.text(
+           j,
+           i,
+           f"{value:.2f}",
+           ha="center",
+           va="center",
+           fontsize=8,
+           color="white" if abs(value) > 0.6 else "black"
+       )
+
+
+fig.colorbar(im, ax=ax, label="Pearson Correlation")
+
+
+ax.set_title("Correlation Matrix of CB12 Predictors")
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+Multicollinearity was big issue throughout our modeling process because many of our stats measure similar things. For example highly ranked teams are generally more likely to receive favorable tournament seeds, creating correlations between several of our predictors.
+
+
+So, we used a correlation matrix to see relationships between predictors.
+
+
+To address multicollinearity we explored several penalized regression techniques, including ridge, LASSO, and elastic net regression. We ultimately incorporated principal component analysis into our final CB12 model, reducing our nine original predictors into five orthogonal principal components while retaining 83.49% of the standardized predictor variance.
+
+
+## Missing Data
+
+
+```{python}
+missing_summary = pd.DataFrame({
+   "Missing": development[cb12_predictors].isna().sum(),
+   "Available": development[cb12_predictors].notna().sum(),
+   "Missing (%)": (
+       development[cb12_predictors].isna().mean() * 100
+   )
+})
+
+
+print(missing_summary.round(2).to_string())
+
+
+fig, ax = plt.subplots(figsize=(8, 5))
+
+
+missing_summary["Missing (%)"].sort_values().plot(
+   kind="barh",
+   ax=ax
+)
+
+
+ax.set(
+   title="Missing Data by CB12 Predictor",
+   xlabel="Missing Observations (%)",
+   ylabel="Predictor"
+)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+Even though our data has complete tournament fields, some stats were unavailable due to incomplete box-score coverage and our data-quality requirements. Of the nine predictors included in CB12, free-throw percentage and the underperformance rate each contained 158 missing observations, representing approximately 14.77% of the development dataset.
+Rather than removing these observations and potentially reducing the representativeness of our sample, we used median imputation to replace missing values. During cross-validation, imputation values were calculated using only the training data to prevent information from the validation sample from influencing the model.
+
+
+
+
+## Revalidation and Remaining Limitations
+
+
+```{python}
+import json
+
+
+with open(
+   raw / "phase14_remediation_v1/independent_validation.json"
+) as f:
+   independent_validation = json.load(f)
+
+
+print(json.dumps(independent_validation, indent=2))
+```
+
+
+# Fit
+
+
+## Baseline Logistic Regression
+
+
+We started by fitting two models that are our baseline. The first model has only the log of the seed, and the second model includes adjem, win above bubble and strength of schedule. These models kinda gave us a foundation for seeing whether adding more stats and complex techniques improve our results
+
+
+```{python}
+import sys
+from scipy.special import expit
+from sklearn.decomposition import PCA
+
+
+# Import the original optimization functions
+sys.path.insert(
+   0,
+   str(root / "final_report/code")
+)
+
+
+from report_penalties import fit_model
+
+
+# Sort observations consistently with the frozen model
+development = development.sort_values(
+   ["season", "team_id"]
+).reset_index(drop=True)
+
+
+target = development["y"].to_numpy(float)
+
+
+# Original baseline model specifications
+baseline_specs = {
+   "Seed": ["log_seed"],
+   "B12": ["adj_em", "wab_z", "sos_rank"]
+}
+
+
+# Original median imputation and standardization
+def standardize_predictors(frame, predictors):
+   A = frame[predictors].to_numpy(float)
+   A = np.where(np.isfinite(A), A, np.nan)
+
+
+   med = np.nanmedian(A, axis=0)
+   med = np.where(np.isfinite(med), med, 0)
+
+
+   A = np.where(np.isfinite(A), A, med)
+
+
+   mu = A.mean(axis=0)
+   sd = A.std(axis=0)
+   sd[sd < 1e-12] = 1
+
+
+   return (A - mu) / sd, med, mu, sd
+
+
+# Estimate baseline unpenalized models
+baseline_results = []
+
+
+for name, predictors in baseline_specs.items():
+
+
+   A, _, _, _ = standardize_predictors(
+       development, predictors
+   )
+
+
+   coefficients, stable, error = fit_model(
+       A, target, "unpenalized", 1.0, 0.0
+   )
+
+
+   for term, estimate in zip(
+       ["Intercept"] + predictors,
+       coefficients
+   ):
+       baseline_results.append({
+           "Model": name,
+           "Term": term,
+           "Estimate": estimate,
+           "Stable": stable
+       })
+
+
+baseline_table = pd.DataFrame(baseline_results)
+
+
+print(baseline_table.round(4).to_string(index=False))
+```
+
+
+
+
+## Maximum Likelihood Estimation
+
+
+$$
+\eta_i = \beta_0 + \mathbf{x}_i^\top\boldsymbol{\beta}
+$$
+
+
+$$
+p_i = \frac{1}{1+\exp(-\eta_i)}
+$$
+
+
+### Bernoulli Likelihood
+
+
+$$
+L(\boldsymbol{\beta}) =
+\prod_{i=1}^{n}
+p_i^{y_i}(1-p_i)^{1-y_i}
+$$
+
+
+### Log-Likelihood
+
+
+$$
+\ell(\boldsymbol{\beta}) =
+\sum_{i=1}^{n}
+\left[
+y_i\log(p_i)
++
+(1-y_i)\log(1-p_i)
+\right]
+$$
+
+
+### Maximum Likelihood Estimator
+
+
+$$
+\hat{\boldsymbol{\beta}}_{\text{MLE}}
+=
+\arg\max_{\boldsymbol{\beta}}
+\ell(\boldsymbol{\beta})
+$$
+
+
+Because our outcome has a binary structure, we made a Bernoulli likelihood function. Taking the log of the likelihood function allows the parameters to be estimated through numerical optimization
+
+
+But, because only 16 of 1070 of our teams are champions, unpenalized maximum likelihood estimation may produce unstable coefficient estimates. Additionally, tournament outcomes are not independent within seasons. We therefore used the Bernoulli likelihood as a working estimation objective and explored penalized regression techniques to improve parameter stability.
+
+
+
+
+## Penalized Regression
+
+
+Given how small of an outcome it is to win a championship and the relationships between a bunch of our predictors, we are definitely implementing penalized regression for this. 
+
+
+Before fitting our models, we did median imputation and standardized our predictors. Standardization was particularly important because our predictors were measured on different scales, and we wanted the regularization penalty to be applied consistently across predictors.
+
+
+Then compared between ridge, LASSO, and elastic net.
+
+
+```{python}
+# Prepare the nine original CB12 predictors
+Z, medians, means, scales = standardize_predictors(
+   development,
+   cb12_predictors
+)
+
+
+print("Observations:", Z.shape[0])
+print("Predictors:", Z.shape[1])
+
+
+preprocessing_table = pd.DataFrame({
+   "Predictor": cb12_predictors,
+   "Imputation Median": medians,
+   "Mean": means,
+   "Scale": scales
+})
+
+
+print(
+   preprocessing_table.round(4)
+   .to_string(index=False)
+)
+```
+
+
+### Ridge Regression
+
+
+$$
+\hat{\boldsymbol{\beta}}_{\text{ridge}}
+=
+\arg\min_{\boldsymbol{\beta}}
+\left[
+-\ell(\boldsymbol{\beta})
++
+\frac{1}{2C}\sum_{j=1}^{k}\beta_j^2
+\right]
+$$
+
+
+```{python}
+# L2-penalized logistic regression
+ridge_coef, ridge_stable, ridge_error = fit_model(
+   Z, target, "ridge", 0.3, 0.0
+)
+
+
+ridge_results = pd.Series(
+   ridge_coef,
+   index=["Intercept"] + cb12_predictors
+)
+
+
+print(ridge_results.round(4).to_string())
+```
+
+We considered ridge regression because several of our basketball metrics contain overlapping information. By shrinking the coefficients, ridge regression can improve parameter stability and reduce the potential for overfitting while retaining information from correlated predictors. Ridge regression ultimately became the regularization method used in our final CB12 model.
+
+
+
+
+### LASSO Regression
+
+
+$$
+\hat{\boldsymbol{\beta}}_{\text{LASSO}}
+=
+\arg\min_{\boldsymbol{\beta}}
+\left[
+-\ell(\boldsymbol{\beta})
++
+\frac{1}{C}\sum_{j=1}^{k}|\beta_j|
+\right]
+$$
+
+
+```{python}
+# L1-penalized logistic regression
+lasso_coef, lasso_stable, lasso_error = fit_model(
+   Z, target, "lasso", 0.3, 1.0
+)
+
+
+lasso_results = pd.Series(
+   lasso_coef,
+   index=["Intercept"] + cb12_predictors
+)
+
+
+print(lasso_results.round(4).to_string())
+
+
+print(
+   "Predictors reduced to zero:",
+   np.sum(lasso_coef[1:] == 0)
+)
+```
+
+We explored LASSO regression to determine whether championship prediction could be simplified by removing less informative predictors. This allowed us to investigate whether a smaller subset of our original basketball statistics could provide similar predictive performance while reducing model complexity.
+
+
+
+
+### Elastic Net Regression
+
+
+$$
+\hat{\boldsymbol{\beta}}_{\text{EN}}
+=
+\arg\min_{\boldsymbol{\beta}}
+\left[
+-\ell(\boldsymbol{\beta})
++
+\frac{\alpha}{C}\sum_{j=1}^{k}|\beta_j|
++
+\frac{1-\alpha}{2C}\sum_{j=1}^{k}\beta_j^2
+\right]
+$$
+
+
+```{python}
+# Combined L1 and L2 penalty
+elastic_coef, elastic_stable, elastic_error = fit_model(
+   Z, target, "elasticnet", 0.3, 0.5
+)
+
+
+elastic_results = pd.Series(
+   elastic_coef,
+   index=["Intercept"] + cb12_predictors
+)
+
+
+print(elastic_results.round(4).to_string())
+```
+
+We explored elastic net regression as an alternative to ridge and LASSO because it incorporates advantages from both methods. The mixing parameter determines the relative contribution of the L1 and L2 penalties, allowing us to investigate different levels of regularization and variable selection.
+
+
+
+
+```{python}
+penalty_comparison = pd.DataFrame({
+   "Ridge": ridge_coef[1:],
+   "LASSO": lasso_coef[1:],
+   "Elastic Net": elastic_coef[1:]
+}, index=cb12_predictors)
+
+
+print(penalty_comparison.round(4).to_string())
+
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+
+penalty_comparison.plot(
+   kind="barh",
+   ax=ax
+)
+
+
+ax.axvline(0, color="black", linewidth=0.8)
+
+
+ax.set(
+   title="Comparison of Penalized Logistic Coefficients",
+   xlabel="Standardized Coefficient",
+   ylabel="Predictor"
+)
+
+
+ax.grid(axis="x", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+To demonstrate the differences between these regularization techniques, we fitted all three models using the same nine standardized predictors and a fixed regularization parameter of 0.3. For elastic net, we used an equal weighting of the L1 and L2 penalties. This comparison illustrates how different penalty functions influence the magnitude and selection of estimated coefficients. The predictive performance and hyperparameter selection of the competing models are evaluated in the following section.
+
+
+## Principal Component Analysis
+
+
+
+
+### Explained Variance
+
+
+```{python}
+# Original full-SVD PCA specification
+pca = PCA(
+   svd_solver="full",
+   whiten=False
+)
+
+
+pc_scores = pca.fit_transform(Z)
+
+
+explained_variance = pca.explained_variance_ratio_
+cumulative_variance = np.cumsum(explained_variance)
+
+
+pca_summary = pd.DataFrame({
+   "Component": [
+       f"PC{i+1}" for i in range(len(explained_variance))
+   ],
+   "Variance (%)": explained_variance * 100,
+   "Cumulative (%)": cumulative_variance * 100
+})
+
+
+print(pca_summary.round(2).to_string(index=False))
+```
+
+
+### Scree Plot
+
+
+```{python}
+components = np.arange(
+   1, len(explained_variance) + 1
+)
+
+
+fig, ax = plt.subplots(figsize=(8, 5))
+
+
+ax.bar(
+   components,
+   explained_variance * 100,
+   alpha=0.7,
+   label="Individual Variance"
+)
+
+
+ax.plot(
+   components,
+   cumulative_variance * 100,
+   marker="o",
+   color="darkorange",
+   label="Cumulative Variance"
+)
+
+
+ax.axvline(
+   5,
+   color="black",
+   linestyle="--",
+   label="Selected Components"
+)
+
+
+ax.set(
+   title="CB12 Principal Component Analysis",
+   xlabel="Principal Component",
+   ylabel="Explained Variance (%)",
+   xticks=components,
+   ylim=(0, 105)
+)
+
+
+ax.legend()
+ax.grid(axis="y", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+
+
+print(
+   f"Variance retained by five components: "
+   f"{cumulative_variance[4]:.2%}"
+)
+```
+
+To find out how many principal components should be kept, we examined the individual and cumulative explained variance of each component. Our model retained 5 principal components, which accounted for about 83.49% of the variation within our predictors.
+
+
+This allowed us to reduce the dimensionality of our model from nine predictors to five components while preserving a substantial portion of the original predictor information. The number of retained components was ultimately determined through model validation rather than explained variance alone.
+
+
+### Principal Component Loadings
+
+
+```{python}
+# Retain the first five component directions
+loadings = pd.DataFrame(
+   pca.components_[:5].T,
+   index=cb12_predictors,
+   columns=["PC1", "PC2", "PC3", "PC4", "PC5"]
+)
+
+
+print(loadings.round(3).to_string())
+
+
+fig, ax = plt.subplots(figsize=(8, 7))
+
+
+im = ax.imshow(
+   loadings,
+   cmap="RdBu_r",
+   vmin=-1,
+   vmax=1
+)
+
+
+ax.set_xticks(
+   range(5),
+   loadings.columns
+)
+
+
+ax.set_yticks(
+   range(len(cb12_predictors)),
+   cb12_predictors
+)
+
+
+for i in range(len(cb12_predictors)):
+   for j in range(5):
+       value = loadings.iloc[i, j]
+
+
+       ax.text(
+           j, i,
+           f"{value:.2f}",
+           ha="center",
+           va="center",
+           fontsize=9,
+           color="white" if abs(value) > 0.6 else "black"
+       )
+
+
+fig.colorbar(im, ax=ax, label="Component Weight")
+
+
+ax.set_title("CB12 Principal Component Directions")
+
+
+plt.tight_layout()
+plt.show()
+```
+
+We then looked into the weights of the principal components to understand more of how the original stats contributed to each component. These show us the relative contribution and direction of each predictor.
+
+
+The five components were orthogonal and had full column rank within the dataset. This helped us fix the multicollinearity issue. But one thing we need to note of PCA is that principal components are less directly interpretable than the original basketball statistics, requiring us to transform the estimated coefficients back into the original predictor space for interpretation.
+
+
+
+
+```{python}
+# Verify orthogonality and rank
+retained_scores = pc_scores[:, :5]
+
+
+pca_checks = pd.Series({
+   "Original predictors": Z.shape[1],
+   "Retained components": retained_scores.shape[1],
+   "Retained component rank": (
+       np.linalg.matrix_rank(retained_scores)
+   ),
+   "Variance retained (%)": (
+       explained_variance[:5].sum() * 100
+   ),
+   "Orthogonal component directions": np.allclose(
+       pca.components_[:5] @ pca.components_[:5].T,
+       np.eye(5)
+   )
+})
+
+
+print(pca_checks.to_string())
+```
+
+
+
+
+## Interaction Effects
+
+
+We looked into interactions to see if a relationship with certain predictors depend on other team traits or stats. 
+
+
+So one alternative model we made (CB14), has an interaction between roster depth and expected opponent difficulty. The logic behind this was that roster depth may be really important for teams that face more challenging paths in the tournament.
+
+
+We included both the individual predictor effects and the interaction term within the model. This allowed us to evaluate whether incorporating more complex relationships between predictors improved championship prediction compared to the additive specifications.
+
+
+
+
+### CB14 Interaction Specification
+
+
+$$
+\eta_i =
+\beta_0
++
+\sum_{j=1}^{k}\beta_jz_{ij}
++
+\gamma_1z_{\text{depth},i}
++
+\gamma_2z_{\text{depth}\times\text{burden},i}
+$$
+
+
+```{python}
+# Load the existing corrected frozen model specifications
+import json
+
+
+with open(
+   raw / "phase14_corrected_finalists_v1/fitted_parameters.json"
+) as f:
+   frozen_bundle = json.load(f)
+
+
+frozen_cb14 = frozen_bundle[
+   "championship_models"
+]["CB14"]
+
+
+print("Model: CB14")
+print("Predictors:", frozen_cb14["features"])
+print("Interaction:", frozen_cb14["products"])
+print("Selected C:", frozen_cb14["C"])
+```
+
+
+## Bayesian and Multilevel Alternatives
+
+
+We thought that Bayesian logistic regression and multilevel models could be a big win for this project considering how often they are used in sports. 
+
+
+We also looked into multilevel specifications that incorporated conference-level effects. These models allowed conference-specific estimates to share information through partial pooling rather than estimating each conference independently.
+
+
+Our Bayesian experiments used Gaussian prior distributions and a Laplace approximation to estimate the posterior distribution. Although these new models gave us different methods for incorporating uncertainty, the other model that was simpler is the one we choose for this.
+
+
+### Bayesian Logistic Regression
+
+
+$$
+Y_i \sim \operatorname{Bernoulli}(p_i)
+$$
+
+
+$$
+\operatorname{logit}(p_i)
+=
+\beta_0+\mathbf{x}_i^\top\boldsymbol{\beta}
+$$
+
+
+$$
+\beta_j \sim N(0,C)
+$$
+
+
+### Conference-Level Partial Pooling
+
+
+$$
+\operatorname{logit}(p_{ig})
+=
+\beta_0
++
+\mathbf{x}_{ig}^\top\boldsymbol{\beta}
++
+u_g
+$$
+
+
+$$
+u_g \sim N(0,\tau^2)
+$$
+
+
+### Phase 10 Model Specifications
+
+
+| Component | Specification |
+|---|---|
+| Coefficient prior | Gaussian |
+| Intercept prior | Normal with mean logit(1/68), SD 2 |
+| Grouping | Conference; other grouping alternatives also tested |
+| Group prior SD candidates | 0.35 and 0.80 |
+| Posterior approximation | Laplace approximation |
+| Inner predictive draws | 256 |
+| Outer predictive draws | 1,024 |
+| Sensitivity draws | 4,096 |
+
+
+
+
+## Final CB12 Model Specification
+
+
+
+
+$$
+\eta_i =
+\beta_0 +
+\sum_{j=1}^{5}\beta_j PC_{ij}
+$$
+
+
+```{python}
+# Retrieve the original frozen CB12 specification
+frozen_cb12 = frozen_bundle[
+   "championship_models"
+]["CB12"]
+
+
+assert frozen_cb12["features"] == cb12_predictors
+
+
+selected_C = frozen_cb12["C"]
+selected_k = frozen_cb12["k"]
+
+
+temperature = frozen_bundle[
+   "championship_temperatures"
+]["CB12"]
+
+
+# Retain the selected principal components
+X_cb12 = pc_scores[:, :selected_k]
+
+
+# Reproduce the final ridge model
+cb12_coef, cb12_stable, cb12_error = fit_model(
+   X_cb12,
+   target,
+   "ridge",
+   selected_C,
+   0.0
+)
+
+
+print("Model: CB12")
+print("Training observations:", len(X_cb12))
+print("Training champions:", int(target.sum()))
+print("Principal components:", selected_k)
+print("Ridge C:", selected_C)
+print("Temperature:", temperature)
+print("Optimization error:", cb12_error)
+```
+
+Following the development and evaluation of numerous alternative model specifications, we selected CB12 as the final model for our project. CB12 combines principal component analysis with ridge logistic regression to address both multicollinearity and the potential for overfitting.
+The model begins with nine original predictors representing national rankings, team performance, shooting, consistency, and tournament path difficulty. Missing values are addressed through median imputation, after which the predictors are standardized and transformed into five principal components.
+These five principal components are then used as predictors within a ridge logistic regression model. The model estimates a linear combination of the principal components, which is transformed through the inverse-logit function to generate binary championship scores.
+Finally, we apply temperature calibration and normalize the resulting scores across the tournament field. This ensures that the final championship probabilities across all participating teams sum to one, reflecting the structure of the NCAA tournament in which only one team can win the national championship.
+The primary hyperparameters associated with CB12 were the number of retained principal components, the strength of ridge regularization, and the temperature calibration parameter. These hyperparameters were investigated using season-based validation procedures to evaluate predictive performance while limiting the potential for information leakage.
+The final full-development specification retained five principal components, used a ridge regularization parameter of C = 30, and applied a temperature calibration parameter of 0.65. Once these parameters were established, the final model was fitted using the complete development dataset and frozen before generating the retrospective championship forecasts.
+
+
+
+
+## Parameter Estimates and Hyperparameters
+
+
+
+
+```{python}
+cb12_coefficients = pd.DataFrame({
+   "Term": ["Intercept"] + [
+       f"PC{i+1}" for i in range(selected_k)
+   ],
+   "Estimate": cb12_coef
+})
+
+
+print(
+   cb12_coefficients.round(6)
+   .to_string(index=False)
+)
+```
+
+After fitting the final CB12 model, we obtained an intercept and five coefficient estimates corresponding to the retained principal components. These coefficients represent the estimated relationship between each principal component and the pre-calibration log-odds of winning the national championship.
+Although these coefficients provide insight into the relationships within the transformed predictor space, they are difficult to interpret directly in a basketball context because each principal component represents a combination of multiple original predictors. Additionally, the direction of a principal component is dependent on the orientation of its corresponding component weights.
+
+
+
+
+### Back-Projected Predictor Coefficients
+
+
+$$
+\boldsymbol{\beta}_{\text{standardized}}
+=
+V_k^\top\boldsymbol{\beta}_{PC}
+$$
+
+
+```{python}
+# Convert PC slopes back to standardized predictor slopes
+standardized_coef = (
+   pca.components_[:selected_k].T
+   @ cb12_coef[1:]
+)
+
+
+# Convert standardized slopes to original measurement units
+native_coef = standardized_coef / scales
+
+
+predictor_coefficients = pd.DataFrame({
+   "Predictor": cb12_predictors,
+   "Standardized Coefficient": standardized_coef,
+   "Native Coefficient": native_coef,
+   "OR per SD": np.exp(standardized_coef)
+})
+
+
+print(
+   predictor_coefficients.round(4)
+   .to_string(index=False)
+)
+```
+
+To improve the interpretability of the final model, we transformed the estimated principal component coefficients back into the original predictor space. This was accomplished by multiplying the principal component coefficients by the transpose of the retained component-weight matrix.
+The resulting coefficients represent the relationship between each standardized original predictor and the fitted binary championship log-odds. We subsequently converted these coefficients back into their original measurement units, allowing us to interpret changes in basketball statistics such as free-throw percentage, AP ranking, and expected opponent difficulty.
+These transformed coefficients also allowed us to calculate odds ratios for meaningful basketball-specific comparisons. However, these estimates represent associations within the fitted model rather than causal relationships, and they apply to the binary championship odds before temperature calibration and tournament normalization.
+
+
+
+
+### Frozen Model Reproduction
+
+
+```{python}
+# Compare fitted preprocessing with original parameters
+frozen_pc = np.asarray(
+   frozen_cb12["pca"]["components"]
+)
+
+
+frozen_coef = np.asarray(
+   frozen_cb12["coefficients"]
+)
+
+
+# PC signs can differ without changing the model.
+# Compare back-projected slopes and binary logits.
+frozen_standardized_coef = (
+   frozen_pc.T @ frozen_coef[1:]
+)
+
+
+frozen_eta = (
+   frozen_coef[0]
+   + (
+       Z - np.asarray(frozen_cb12["pca"]["mean"])
+   ) @ frozen_standardized_coef
+)
+
+
+reproduced_eta = (
+   cb12_coef[0] + X_cb12 @ cb12_coef[1:]
+)
+
+
+verification = pd.Series({
+   "Median imputation matches": np.allclose(
+       medians, frozen_cb12["median"]
+   ),
+   "Means match": np.allclose(
+       means, frozen_cb12["mean"]
+   ),
+   "Scales match": np.allclose(
+       scales, frozen_cb12["scale"]
+   ),
+   "Maximum binary logit difference": np.max(
+       np.abs(reproduced_eta - frozen_eta)
+   ),
+   "Frozen predictions reproduced": np.allclose(
+       reproduced_eta,
+       frozen_eta,
+       atol=1e-5,
+       rtol=0
+   )
+})
+
+
+print(verification.to_string())
+```
+
+To verify the reproducibility of our final model, we compared the reconstructed preprocessing parameters and fitted model against the previously saved CB12 model specification. This comparison included the imputation medians, standardization parameters, principal component transformation, and resulting linear predictors.
+This verification process was intended to ensure that the model presented in this report corresponds to the original corrected CB12 specification used during our historical evaluation rather than a different model produced through subsequent changes to the modeling pipeline.
+
+
+
+
+# Evaluate
+
+
+## Validation Strategy
+
+
+We evaluated our models at the tournament-season level using leave-one-season-out cross-validation and forward validation. We also evaluated the frozen models retrospectively using the five tournaments from 2022 through 2026, which were excluded from the development dataset.
+
+| Validation Strategy | Tournaments Evaluated | Purpose |
+|---|---:|---|
+| Leave-One-Season-Out | 16 | Development validation |
+| Forward Validation | 8 | Chronological development validation |
+| Retrospective Evaluation | 5 | Evaluation of frozen models on 2022–2026 |
+
+
+
+
+### Leave-One-Season-Out Cross-Validation
+
+During each iteration, preprocessing, feature construction, model estimation, and applicable hyperparameter selection were performed without using the held-out tournament's outcomes. This gave a way to evaluate how effectively the model generalied to tournament fields outside its training sample while preserving the structure of each tournament.
+
+
+```{python}
+# Reconstruct the original LOSO validation splits
+loso_splits = [
+   (tuple(y for y in years if y != test_year), test_year)
+   for test_year in years
+]
+
+
+print("Number of LOSO folds:", len(loso_splits))
+
+
+# Visualize training and validation seasons
+loso_matrix = np.ones((len(years), len(years)))
+np.fill_diagonal(loso_matrix, 2)
+
+
+from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
+
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+
+ax.imshow(
+   loso_matrix,
+   cmap=ListedColormap(["steelblue", "darkorange"]),
+   vmin=1,
+   vmax=2,
+   aspect="auto"
+)
+
+
+ax.set_xticks(range(len(years)), years, rotation=45)
+ax.set_yticks(range(len(years)), years)
+
+
+ax.set(
+   title="Leave-One-Season-Out Cross-Validation",
+   xlabel="Tournament Season",
+   ylabel="Held-Out Season"
+)
+
+
+ax.legend(
+   handles=[
+       Patch(color="steelblue", label="Training"),
+       Patch(color="darkorange", label="Validation")
+   ],
+   loc="upper left",
+   bbox_to_anchor=(1, 1)
+)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+### Forward Validation
+
+We did forward validation with eight tournaments in the intial training window and progressively expanded the training dataset to predict each subsequent tournament. This resulted in eight validation folds, where each tournament was predicted using information learned exclusively from earlier seasons.
+
+This was really important given the changes in college basketball over time and provided a more realistic assessment of the model's ability to generalize.
+
+
+```{python}
+# Original eight-season initial training window
+warmup = 8
+
+
+forward_splits = [
+   (years[:i], years[i])
+   for i in range(warmup, len(years))
+]
+
+
+print("Number of forward folds:", len(forward_splits))
+
+
+forward_matrix = np.zeros(
+   (len(forward_splits), len(years))
+)
+
+
+for i, (train_years, test_year) in enumerate(forward_splits):
+   for j, year in enumerate(years):
+       if year in train_years:
+           forward_matrix[i, j] = 1
+       elif year == test_year:
+           forward_matrix[i, j] = 2
+
+
+fig, ax = plt.subplots(figsize=(10, 4))
+
+
+ax.imshow(
+   forward_matrix,
+   cmap=ListedColormap([
+       "lightgray", "steelblue", "darkorange"
+   ]),
+   vmin=0,
+   vmax=2,
+   aspect="auto"
+)
+
+
+ax.set_xticks(range(len(years)), years, rotation=45)
+
+
+ax.set_yticks(
+   range(len(forward_splits)),
+   [test for _, test in forward_splits]
+)
+
+
+ax.set(
+   title="Forward Validation",
+   xlabel="Tournament Season",
+   ylabel="Validation Season"
+)
+
+
+ax.legend(
+   handles=[
+       Patch(color="steelblue", label="Training"),
+       Patch(color="darkorange", label="Validation"),
+       Patch(color="lightgray", label="Not Used")
+   ],
+   loc="upper left",
+   bbox_to_anchor=(1, 1)
+)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+## Evaluation Metrics
+
+Due to the significant imbalance within our response variable, traditional classification accuracy would not provide a meaningful evaluation of model performance. A model that predicted every team to lose the national championship would achieve approximately 98.5% classification accuracy while failing to accomplish our business objective.
+
+Instead, our primary evaluation metric was championship log loss, which evaluates the probability assigned to the actual national champion in each tournament. This metric heavily penalizes models that assign low probabilities to eventual champions.
+
+We also incorporated the multiclass Brier score to evaluate the accuracy of the probability distribution across each tournament field. Additionally, we evaluated the predicted rank of the eventual champion and the percentage of champions captured within the model's top-ranked teams.
+
+These additional metrics were particularly relevant to our business objective of identifying a reliable shortlist of championship contenders rather than exclusively predicting one national champion.
+
+
+### Championship Log Loss
+
+
+$$
+L_{\text{champion}}
+=
+-\frac{1}{T}
+\sum_{t=1}^{T}
+\log(p_{c_t,t})
+$$
+
+
+### Multiclass Brier Score
+
+
+$$
+BS =
+\frac{1}{T}
+\sum_{t=1}^{T}
+\sum_{i \in F_t}
+(p_{it}-y_{it})^2
+$$
+
+
+### Top-K Championship Capture Rate
+
+
+$$
+\text{Capture@K}
+=
+\frac{1}{T}
+\sum_{t=1}^{T}
+\mathbb{1}(r_{c_t,t}\leq K)
+$$
+
+
+### Mean Champion Rank
+
+
+$$
+\overline{r}
+=
+\frac{1}{T}
+\sum_{t=1}^{T}
+r_{c_t,t}
+$$
+
+
+### Relative Log Loss Improvement
+
+
+$$
+\text{Improvement}
+=
+1-
+\frac{L_{\text{model}}}
+{L_{\text{baseline}}}
+$$
+
+
+
+
+## Model Comparisons and Selection
+
+
+
+
+### Corrected Development Model Comparison
+
+
+```{python}
+# Load existing corrected validation results
+validation = pd.read_csv(
+   raw / "phase14_revalidation_v1/"
+   "standalone_championship_leaderboard.csv"
+)
+
+
+# Retain the full development window
+calibrated = validation.loc[
+   (validation["window"] == "full")
+   & validation["model"].str.endswith("/calibrated")
+].copy()
+
+
+calibrated["Model"] = (
+   calibrated["model"]
+   .str.replace("/calibrated", "", regex=False)
+)
+
+
+comparison = calibrated.pivot(
+   index="Model",
+   columns="mode",
+   values="champ_loss"
+)
+
+
+comparison = comparison.rename(columns={
+   "loso": "LOSO",
+   "forward": "Forward"
+}).sort_values("LOSO")
+
+
+print(comparison.round(4).to_string())
+
+
+fig, ax = plt.subplots(figsize=(9, 6))
+
+
+comparison.plot(
+   kind="barh",
+   ax=ax,
+   color=["steelblue", "darkorange"]
+)
+
+
+ax.invert_yaxis()
+
+
+ax.set(
+   title="Corrected Development Model Comparison",
+   xlabel="Championship Log Loss (Lower Is Better)",
+   ylabel="Model"
+)
+
+
+ax.grid(axis="x", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+Throughout the process, we evaluated tons of model specifications with different combinations of predictors, regularization techniques, principal component transformations, and interaction effects. 
+
+Following our data remediation process, we reevaluated the primary championship models using the corrected dataset. CB12 achieved the lowest championship log loss among the nine primary calibrated models during leave-one-season-out cross-validation, with a log loss of approximately 1.740.
+
+Even though CB14 did do better in forward validation, CB12 showed the best performance overall. 
+
+
+### Supplementary Corrected Model Experiments
+
+
+```{python}
+supplementary = pd.read_csv(
+   root / "crystal_ball/results/"
+   "supplementary_adjem_comparison/model_comparison.csv"
+)
+
+
+supp_calibrated = supplementary.loc[
+   supplementary["variant"] == "calibrated"
+].copy()
+
+
+supp_comparison = supp_calibrated.pivot(
+   index="model",
+   columns="validation",
+   values="log_loss"
+).sort_values("loso")
+
+
+print(supp_comparison.round(4).to_string())
+
+
+fig, ax = plt.subplots(figsize=(9, 6))
+
+
+supp_comparison.plot(
+   kind="barh",
+   ax=ax
+)
+
+
+ax.invert_yaxis()
+
+
+ax.set(
+   title="Supplementary Model Comparisons",
+   xlabel="Championship Log Loss",
+   ylabel="Model"
+)
+
+
+ax.grid(axis="x", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+We also evaluated supplementary model specifications that incorporated alternative combinations of adjusted efficiency metrics and other basketball characteristics. These experiments allowed us to investigate whether additional information or alternative model structures could improve upon CB12.
+
+While several alternative models achieved better performance during forward validation, CB12 remained highly competitive and achieved the lowest leave-one-season-out log loss among the models included in the supplementary comparison.
+
+These results suggest that although CB12 was a strong overall specification, no single model consistently outperformed every alternative under all validation strategies.
+
+
+### CB12 vs. Seed Baseline
+
+
+```{python}
+benchmark = comparison.loc[
+   ["Seed", "CB12"]
+].T.copy()
+
+
+benchmark["Improvement (%)"] = (
+   1 - benchmark["CB12"] / benchmark["Seed"]
+) * 100
+
+
+print(benchmark.round(4).to_string())
+
+
+fig, ax = plt.subplots(figsize=(8, 5))
+
+
+benchmark[["Seed", "CB12"]].plot(
+   kind="bar",
+   ax=ax,
+   color=["gray", "steelblue"],
+   rot=0
+)
+
+
+ax.set(
+   title="CB12 vs. Seed-Only Baseline",
+   xlabel="Validation Strategy",
+   ylabel="Championship Log Loss"
+)
+
+
+ax.grid(axis="y", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+To determine whether our more complex model provided meaningful predictive value, we compared CB12 against a baseline logistic regression model that used only the natural logarithm of tournament seed.
+
+During leave-one-season-out cross-validation, CB12 achieved a championship log loss of 1.740 compared to 2.452 for the seed baseline, representing an improvement of approximately 29.1%. During forward validation, CB12 achieved a log loss of 1.849 compared to 2.600 for the baseline, representing an improvement of approximately 28.9%.
+
+These results demonstrate that incorporating additional information about team performance, national rankings, shooting, and tournament path difficulty provided predictive value beyond using tournament seed alone within the evaluated development samples.
+
+
+## Probability Calibration
+
+
+Although logistic regression produces estimated binary championship scores between zero and one, these scores do not necessarily sum to one across an NCAA tournament field. Because only one team can win the national championship, we normalized the scores to construct a probability distribution across all participating teams.
+
+We also incorporated temperature calibration to adjust the concentration of the predicted probabilities. A temperature below one increases the relative concentration of probability among higher-rated teams, while a temperature above one produces a more evenly distributed probability distribution.
+
+The final CB12 model utilized a temperature parameter of 0.65. This parameter was selected using development data rather than retrospective tournament outcomes.
+
+$$
+q_i = \frac{1}{1+\exp(-\eta_i)}
+$$
+
+
+$$
+p_{it}
+=
+\frac{q_{it}^{1/\tau}}
+{\displaystyle\sum_{j\in F_t}q_{jt}^{1/\tau}}
+$$
+
+
+$$
+\tau = 0.65
+$$
+
+
+
+
+```{python}
+cb12_calibration = validation.loc[
+   (validation["window"] == "full")
+   & validation["model"].isin([
+       "CB12/raw",
+       "CB12/calibrated"
+   ]),
+   [
+       "mode",
+       "model",
+       "champ_loss",
+       "champ_brier",
+       "temperature"
+   ]
+].copy()
+
+
+print(
+   cb12_calibration.round(4)
+   .to_string(index=False)
+)
+
+
+calibration_comparison = cb12_calibration.pivot(
+   index="mode",
+   columns="model",
+   values="champ_loss"
+)
+
+
+fig, ax = plt.subplots(figsize=(8, 4))
+
+
+calibration_comparison[
+   ["CB12/raw", "CB12/calibrated"]
+].plot(
+   kind="bar",
+   ax=ax,
+   color=["gray", "steelblue"],
+   rot=0
+)
+
+
+ax.set(
+   title="Effect of Championship Probability Calibration",
+   xlabel="Validation Strategy",
+   ylabel="Championship Log Loss"
+)
+
+
+ax.grid(axis="y", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+The calibration procedure improved CB12's championship log loss across the full leave-one-season-out and forward validation samples, although the improvement during forward validation was relatively small. Calibration also improved performance during the retrospective evaluation.
+
+Because the temperature transformation preserves the ordering of teams, its primary contribution was improving the distribution of championship probabilities rather than changing the predicted rankings of teams. The temperature used in individual validation folds was selected using the corresponding training data and was not necessarily equal to the final temperature of 0.65.
+
+
+### Championship Probability Reliability
+
+
+```{python}
+# Load original held-out championship predictions
+oof = pd.read_csv(
+   raw / "phase14_revalidation_v1/"
+   "oof_championship_probabilities.csv"
+)
+
+
+oof_cb12 = oof.loc[
+   (oof["window"] == "full")
+   & (oof["mode"] == "loso")
+   & (oof["model"] == "CB12/calibrated")
+].copy()
+
+
+oof_cb12 = oof_cb12.merge(
+   development[["season", "team_id", "y"]],
+   on=["season", "team_id"],
+   validate="one_to_one"
+)
+
+
+assert len(oof_cb12) == 1070
+
+
+# Verify normalized field probabilities
+assert np.allclose(
+   oof_cb12.groupby("season")["probability"].sum(),
+   1
+)
+
+
+# Group predictions into probability intervals
+oof_cb12["bin"] = pd.cut(
+   oof_cb12["probability"],
+   bins=[0, .01, .025, .05, .10, .20, .40, 1],
+   include_lowest=True
+)
+
+
+reliability = (
+   oof_cb12.groupby("bin", observed=True)
+   .agg(
+       Mean_Predicted=("probability", "mean"),
+       Observed_Rate=("y", "mean"),
+       Teams=("y", "size"),
+       Champions=("y", "sum")
+   )
+)
+
+
+print(reliability.round(4).to_string())
+
+
+fig, ax = plt.subplots(figsize=(6, 6))
+
+
+ax.plot(
+   [0, 1], [0, 1],
+   linestyle="--",
+   color="gray",
+   label="Perfect Calibration"
+)
+
+
+ax.scatter(
+   reliability["Mean_Predicted"],
+   reliability["Observed_Rate"],
+   s=30 + reliability["Teams"] * 0.4,
+   color="steelblue",
+   label="CB12 LOSO"
+)
+
+
+ax.set(
+   title="CB12 Championship Probability Reliability",
+   xlabel="Mean Predicted Probability",
+   ylabel="Observed Championship Rate",
+   xlim=(0, 1),
+   ylim=(0, 1)
+)
+
+
+ax.legend()
+ax.grid(alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+An ideally calibrated model would produce observed championship rates that closely correspond to its estimated probabilities. However, because our development dataset contains only 16 championship outcomes, the observed championship rates within individual probability groups are subject to considerable uncertainty. Therefore, the reliability diagram should be interpreted as a descriptive assessment rather than definitive evidence of perfect calibration.
+
+
+## Statistical Inference and Bootstrap Intervals
+
+
+
+
+### Tournament-Level Bootstrap
+
+
+| Parameter | Specification |
+|---|---|
+| Resampling unit | Entire tournament |
+| Original tournaments | 16 |
+| Bootstrap attempts | 2,000 |
+| Successful fits | 2,000 |
+| Failed fits | 0 |
+| Random seed | 560012 |
+| Principal components | 5 |
+| Ridge C | 30 |
+| Temperature | 0.65 |
+| Interval method | 2.5th and 97.5th percentiles |
+| Model specification | Fixed |
+| Re-estimated per draw | Imputation, standardization, PCA and ridge coefficients |
+| Held fixed | Ratings and reconstructed bracket features |
+
+We generated 2,000 bootstrap samples by sampling the 16 development tournaments with replacement. Within each bootstrap sample, we repeated the median imputation, standardization, principal component analysis, and ridge logistic regression estimation procedures while maintaining the selected CB12 model specification and reconstructed bracket features.
+
+All 2,000 bootstrap attempts successfully converged. We subsequently calculated the 2.5th and 97.5th percentiles of the back-projected coefficient estimates to construct empirical 95% bootstrap intervals.
+
+
+### Bootstrap Coefficient Intervals
+
+
+```{python}
+# Load previously computed tournament bootstrap results
+uncertainty = pd.read_csv(
+   root / "crystal_ball/results/"
+   "supplementary_cb12_uncertainty/"
+   "cb12_coefficient_intervals.csv"
+)
+
+
+coefficient_intervals = uncertainty[[
+   "predictor",
+   "common_sd_slope",
+   "common_sd_slope_p025",
+   "common_sd_slope_p975"
+]].copy()
+
+
+coefficient_intervals.columns = [
+   "Predictor",
+   "Estimate",
+   "Lower 95%",
+   "Upper 95%"
+]
+
+
+coefficient_intervals["Excludes Zero"] = (
+   (coefficient_intervals["Lower 95%"] > 0)
+   | (coefficient_intervals["Upper 95%"] < 0)
+)
+
+
+print(
+   coefficient_intervals.round(4)
+   .to_string(index=False)
+)
+```
+
+
+Six of the nine back-projected predictor coefficients produced intervals that excluded zero, suggesting that their estimated directions were relatively stable across the bootstrap samples.
+
+However, the intervals associated with the preseason-unranked top-two seed indicator, regional elite team count, and expected opponent difficulty included zero. This suggests that the direction and magnitude of these estimated relationships were less stable across different samples of NCAA tournaments.
+
+These intervals should be interpreted carefully because they are conditional on our selected model specification and reconstructed predictors. They do not account for uncertainty associated with the entire model selection and data reconstruction processes.
+
+
+
+```{python}
+fig, ax = plt.subplots(figsize=(9, 6))
+
+
+positions = np.arange(len(coefficient_intervals))
+
+
+for i, row in coefficient_intervals.iterrows():
+
+
+   color = (
+       "steelblue"
+       if row["Excludes Zero"]
+       else "gray"
+   )
+
+
+   ax.hlines(
+       i,
+       row["Lower 95%"],
+       row["Upper 95%"],
+       color=color,
+       linewidth=2
+   )
+
+
+   ax.scatter(
+       row["Estimate"],
+       i,
+       color=color,
+       s=45,
+       zorder=3
+   )
+
+
+ax.axvline(
+   0,
+   linestyle="--",
+   color="black",
+   linewidth=1
+)
+
+
+ax.set_yticks(
+   positions,
+   coefficient_intervals["Predictor"]
+)
+
+
+ax.invert_yaxis()
+
+
+ax.set(
+   title="CB12 Standardized Coefficient Intervals",
+   xlabel="Coefficient with 95% Bootstrap Interval"
+)
+
+
+ax.grid(axis="x", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+### Basketball-Specific Odds Ratios
+
+
+```{python}
+contrasts = uncertainty.loc[
+   uncertainty["contrast"].notna(),
+   [
+       "contrast",
+       "contrast_precalibration_odds_ratio",
+       "contrast_precalibration_odds_ratio_p025",
+       "contrast_precalibration_odds_ratio_p975"
+   ]
+].copy()
+
+
+contrasts.columns = [
+   "Contrast",
+   "Odds Ratio",
+   "Lower 95%",
+   "Upper 95%"
+]
+
+
+print(contrasts.round(3).to_string(index=False))
+
+
+fig, ax = plt.subplots(figsize=(9, 4))
+
+
+for i, (_, row) in enumerate(contrasts.iterrows()):
+
+
+   ax.hlines(
+       i,
+       row["Lower 95%"],
+       row["Upper 95%"],
+       linewidth=2,
+       color="steelblue"
+   )
+
+
+   ax.scatter(
+       row["Odds Ratio"],
+       i,
+       s=55,
+       color="steelblue",
+       zorder=3
+   )
+
+
+ax.axvline(
+   1,
+   linestyle="--",
+   color="black"
+)
+
+
+ax.set_yticks(
+   range(len(contrasts)),
+   contrasts["Contrast"]
+)
+
+
+ax.set_xscale("log")
+ax.invert_yaxis()
+
+
+ax.set(
+   title="CB12 Basketball-Specific Odds Ratios",
+   xlabel="Pre-Calibration Binary Odds Ratio (Log Scale)"
+)
+
+
+ax.grid(axis="x", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+Holding the other model predictors constant, increasing a team's free-throw percentage from 70% to 75% was associated with approximately 3.14 times the estimated binary championship odds. The corresponding bootstrap interval ranged from 1.46 to 12.27, suggesting a relatively stable positive relationship but considerable uncertainty regarding its magnitude.
+
+Similarly, improving a team's Week 6 AP ranking from 15th to 10th was associated with approximately 1.96 times the estimated championship odds, with a bootstrap interval ranging from 1.56 to 5.28.
+
+Facing expected tournament opponents with an adjusted efficiency margin two points lower was associated with approximately 1.49 times the estimated championship odds. However, the corresponding interval ranged from 0.97 to 3.01, indicating greater uncertainty regarding this relationship.
+
+These estimates represent associations rather than causal relationships. Additionally, they apply to the binary championship odds prior to temperature calibration and tournament-level normalization, rather than directly representing changes in final championship probability.
+
+
+## Corrected Historical Evaluation
+
+
+
+
+```{python}
+historical = pd.read_csv(
+   raw / "phase14_historical_evaluation_v1/"
+   "evaluation_release/standalone_leaderboard.csv"
+)
+
+
+historical_calibrated = historical.loc[
+   historical["treatment"] == "calibrated"
+].copy()
+
+
+historical_comparison = historical_calibrated[[
+   "model",
+   "champ_loss",
+   "champ_brier",
+   "mean_rank",
+   "top1",
+   "top5",
+   "top10"
+]].sort_values("champ_loss")
+
+
+print(
+   historical_comparison.round(4)
+   .to_string(index=False)
+)
+
+
+fig, ax = plt.subplots(figsize=(9, 5))
+
+
+colors = [
+   "steelblue" if model == "CB12" else "gray"
+   for model in historical_comparison["model"]
+]
+
+
+ax.barh(
+   historical_comparison["model"],
+   historical_comparison["champ_loss"],
+   color=colors
+)
+
+
+ax.invert_yaxis()
+
+
+ax.set(
+   title="Retrospective Model Performance (2022–2026)",
+   xlabel="Championship Log Loss",
+   ylabel="Model"
+)
+
+
+ax.grid(axis="x", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+CB12 achieved a championship log loss of approximately 1.481 compared to 2.508 for the seed baseline, representing an improvement of approximately 41.0%. Additionally, CB12 identified the eventual national champion within its five highest-ranked teams in all five tournaments and achieved an average champion rank of 2.2.
+
+Although these results provide additional evidence of the model's predictive capabilities, the evaluation was conducted using retrospectively reconstructed historical data. Therefore, these results should not be interpreted as equivalent to an independent prospective evaluation on future NCAA tournaments.
+
+
+## Overall Model Performance
+
+
+
+
+```{python}
+# Development results
+dev_seed = comparison.loc["Seed", "LOSO"]
+dev_cb12 = comparison.loc["CB12", "LOSO"]
+
+
+# Forward validation results
+forward_seed = comparison.loc["Seed", "Forward"]
+forward_cb12 = comparison.loc["CB12", "Forward"]
+
+
+# Historical results
+historical_index = historical_calibrated.set_index("model")
+
+
+hist_seed = historical_index.loc["Seed", "champ_loss"]
+hist_cb12 = historical_index.loc["CB12", "champ_loss"]
+
+
+# Combine non-overlapping development and historical seasons
+combined_seed = (16 * dev_seed + 5 * hist_seed) / 21
+combined_cb12 = (16 * dev_cb12 + 5 * hist_cb12) / 21
+
+
+overall = pd.DataFrame({
+   "Tournaments": [16, 8, 5, 21],
+   "Seed": [
+       dev_seed,
+       forward_seed,
+       hist_seed,
+       combined_seed
+   ],
+   "CB12": [
+       dev_cb12,
+       forward_cb12,
+       hist_cb12,
+       combined_cb12
+   ]
+}, index=[
+   "Development LOSO",
+   "Forward Validation",
+   "Retrospective",
+   "Combined"
+])
+
+
+overall["Improvement (%)"] = (
+   1 - overall["CB12"] / overall["Seed"]
+) * 100
+
+
+print(overall.round(4).to_string())
+
+
+fig, ax = plt.subplots(figsize=(10, 5))
+
+
+overall[["Seed", "CB12"]].plot(
+   kind="bar",
+   ax=ax,
+   color=["gray", "steelblue"],
+   rot=15
+)
+
+
+ax.set(
+   title="Overall Championship Prediction Performance",
+   xlabel="Evaluation Period",
+   ylabel="Championship Log Loss"
+)
+
+
+ax.grid(axis="y", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+Across the 16 leave-one-season-out development tournaments and five retrospective tournaments, CB12 achieved a combined championship log loss of approximately 1.678 compared to 2.466 for the seed baseline. This represents an overall improvement of approximately 31.9%.
+
+The combined evaluation excludes the forward validation results because those tournaments overlap with the leave-one-season-out development sample. Although this combined measurement provides a useful summary of historical performance, it does not represent 21 independent prospective predictions from a single frozen model.
+
+Overall, CB12 demonstrated meaningful improvements over the seed baseline across each full evaluation strategy. While several alternative models performed better under particular conditions, CB12 provided a strong combination of predictive performance, dimensionality reduction, and regularized parameter estimation.
+
+These results support the use of CB12 as a decision-support tool for identifying legitimate championship contenders rather than relying exclusively on tournament seed or attempting to predict a single guaranteed national champion.
+
+
+# Predict
+
+
+## Generating Championship Probabilities
+
+The resulting five principal components are applied to the fitted ridge logistic regression model to produce a binary championship score for each team. We subsequently apply temperature calibration and normalize these scores across the tournament field.
+
+The resulting probabilities represent the estimated likelihood of each team winning the national championship relative to the other participating teams. This allows us to rank the tournament field and identify teams with the highest estimated championship probabilities using information intended to be available before tournament play begins.
+
+
+### Championship Prediction Function
+
+
+```{python}
+from scipy.special import log_expit, logsumexp
+
+
+def predict_cb12(frame):
+   # Load the frozen model parameters
+   artifact = frozen_cb12
+
+
+   A = frame[artifact["features"]].to_numpy(float)
+
+
+   # Apply frozen median imputation
+   A = np.where(
+       np.isfinite(A),
+       A,
+       np.asarray(artifact["median"])
+   )
+
+
+   # Apply frozen standardization
+   A = (
+       A - np.asarray(artifact["mean"])
+   ) / np.asarray(artifact["scale"])
+
+
+   # Apply the frozen PCA transformation
+   pc = artifact["pca"]
+
+
+   scores = (
+       A - np.asarray(pc["mean"])
+   ) @ np.asarray(pc["components"]).T
+
+
+   # Calculate the linear predictor
+   coefficients = np.asarray(
+       artifact["coefficients"]
+   )
+
+
+   eta = (
+       coefficients[0]
+       + scores @ coefficients[1:]
+   )
+
+
+   # Temperature calibration
+   log_scores = log_expit(eta) / temperature
+
+
+   # Normalize across the tournament field
+   probabilities = np.exp(
+       log_scores - logsumexp(log_scores)
+   )
+
+
+   assert np.isclose(probabilities.sum(), 1)
+
+
+   return probabilities
+```
+
+
+
+
+## Applying the Asymmetric Loss Function
+
+Our original business objective was not exclusively to identify the single most likely national champion, but rather to develop a reliable shortlist of championship contenders. Missing the eventual national champion was considered more costly than incorrectly identifying a team as a potential contender.
+
+To reflect this objective, we assigned a cost of ten to false negatives and a cost of one to false positives. Under this asymmetric loss function, the expected loss of including a team is equal to one minus its championship probability, while the expected loss of excluding a team is equal to ten times its championship probability.
+
+Without a restriction on the number of selected teams, this loss function produces an inclusion threshold of approximately 9.09%. However, because our intended application is a concise list of five championship contenders, we select the five teams with the highest estimated championship probabilities to minimize expected loss under the fixed shortlist constraint.
+
+
+$$
+L = FP + 10FN
+$$
+
+
+$$
+E[L \mid \text{include}] = 1-p
+$$
+
+
+$$
+E[L \mid \text{exclude}] = 10p
+$$
+
+
+```{python}
+probability_grid = np.linspace(0, 1, 500)
+
+
+include_loss = 1 - probability_grid
+exclude_loss = 10 * probability_grid
+
+
+threshold = 1 / 11
+
+
+fig, ax = plt.subplots(figsize=(8, 5))
+
+
+ax.plot(
+   probability_grid,
+   include_loss,
+   label="Include Team"
+)
+
+
+ax.plot(
+   probability_grid,
+   exclude_loss,
+   label="Exclude Team"
+)
+
+
+ax.axvline(
+   threshold,
+   color="black",
+   linestyle="--",
+   label=f"Threshold = {threshold:.2%}"
+)
+
+
+ax.scatter(
+   threshold,
+   1 - threshold,
+   color="black",
+   zorder=3
+)
+
+
+ax.set(
+   title="Expected Asymmetric Decision Loss",
+   xlabel="Championship Probability",
+   ylabel="Expected Loss"
+)
+
+
+ax.legend()
+ax.grid(alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+### Five-Team Shortlist Decision Loss
+
+
+```{python}
+decision_table = pd.DataFrame({
+   "Outcome": [
+       "Champion Included",
+       "Champion Excluded"
+   ],
+   "False Positives": [4, 5],
+   "False Negatives": [0, 1]
+})
+
+
+decision_table["Total Loss"] = (
+   decision_table["False Positives"]
+   + 10 * decision_table["False Negatives"]
+)
+
+
+print(decision_table.to_string(index=False))
+```
+
+
+
+
+## Championship Shortlists
+
+Because only one team can win the national championship, a successful five-team shortlist contains four false positives and zero false negatives, resulting in a total decision loss of four. If the eventual champion is excluded, the shortlist contains five false positives and one false negative, resulting in a total decision loss of 15.
+
+This approach reflects our preference for reducing the likelihood of overlooking the eventual national champion while maintaining a manageable number of championship contenders.
+
+
+```{python}
+# Load archived frozen championship forecasts
+historical_forecasts = pd.read_csv(
+   raw / "phase14_historical_forecasts_v1/"
+   "forecast_release/"
+   "standalone_championship_probabilities.csv"
+)
+
+
+historical_cb12 = historical_forecasts.loc[
+   (historical_forecasts["model"] == "CB12")
+   & (
+       historical_forecasts["treatment"]
+       == "calibrated"
+   )
+].copy()
+
+
+# Load historical team names and outcome labels only
+identity = pd.read_csv(
+   root / "data/processed/champion_checklist_v3.csv",
+   usecols=[
+       "season",
+       "team_id",
+       "team",
+       "champion"
+   ]
+)
+
+
+identity = identity.loc[
+   identity["season"].between(2022, 2026)
+].copy()
+
+
+identity["champion"] = (
+   identity["champion"]
+   .astype(str)
+   .str.lower()
+   .map({
+       "true": 1,
+       "false": 0,
+       "1": 1,
+       "0": 0,
+       "1.0": 1,
+       "0.0": 0
+   })
+)
+
+
+historical_cb12 = historical_cb12.merge(
+   identity,
+   on=["season", "team_id"],
+   validate="one_to_one"
+)
+
+
+assert len(historical_cb12) == 340
+assert historical_cb12["champion"].notna().all()
+assert historical_cb12.groupby("season")[
+   "champion"
+].sum().eq(1).all()
+
+
+assert np.allclose(
+   historical_cb12.groupby("season")[
+       "p_champion"
+   ].sum(),
+   1
+)
+
+
+# Rank teams by championship probability
+historical_cb12 = historical_cb12.sort_values(
+   ["season", "p_champion", "team_id"],
+   ascending=[True, False, True]
+)
+
+
+historical_cb12["Rank"] = (
+   historical_cb12.groupby("season")
+   .cumcount() + 1
+)
+
+
+# Select the five highest-probability teams
+shortlists = historical_cb12.loc[
+   historical_cb12["Rank"] <= 5
+].copy()
+
+
+shortlists["Probability (%)"] = (
+   shortlists["p_champion"] * 100
+)
+
+
+shortlists["Champion"] = (
+   shortlists["champion"]
+   .map({1: "Yes", 0: "No"})
+)
+
+
+print(
+   shortlists[[
+       "season",
+       "Rank",
+       "team",
+       "Probability (%)",
+       "Champion"
+   ]].round(2).to_string(index=False)
+)
+```
+
+
+
+
+## Historical Prediction Examples
+
+The 2025 tournament provides a particularly useful example of our asymmetric decision-making approach. Although CB12 did not rank the eventual national champion first, it ranked the champion fourth, successfully including the team within its five-team championship shortlist.
+
+Under a traditional approach that exclusively selected the highest-ranked team, this prediction would have been considered unsuccessful. However, under our original business objective, the model successfully identified the eventual champion as a legitimate contender.
+
+### Historical Championship Rankings
+
+
+```{python}
+historical_champions = historical_cb12.loc[
+   historical_cb12["champion"] == 1
+].copy()
+
+
+historical_champions["Probability (%)"] = (
+   historical_champions["p_champion"] * 100
+)
+
+
+print(
+   historical_champions[[
+       "season",
+       "team",
+       "Rank",
+       "Probability (%)"
+   ]].round(2).to_string(index=False)
+)
+```
+
+
+### 2025 Championship Predictions
+
+
+```{python}
+example = (
+   historical_cb12.loc[
+       historical_cb12["season"] == 2025
+   ]
+   .head(10)
+   .copy()
+)
+
+
+colors = [
+   "darkorange" if y == 1 else "steelblue"
+   for y in example["champion"]
+]
+
+
+fig, ax = plt.subplots(figsize=(9, 5))
+
+
+ax.barh(
+   example["team"],
+   example["p_champion"] * 100,
+   color=colors
+)
+
+
+ax.invert_yaxis()
+
+
+ax.set(
+   title="2025 NCAA Championship Predictions",
+   xlabel="Predicted Championship Probability (%)",
+   ylabel="Team"
+)
+
+
+ax.legend(
+   handles=[
+       Patch(
+           color="darkorange",
+           label="Actual Champion"
+       ),
+       Patch(
+           color="steelblue",
+           label="Other Contenders"
+       )
+   ]
+)
+
+
+ax.grid(axis="x", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+```{python}
+fig, ax = plt.subplots(figsize=(9, 5))
+
+
+ax.plot(
+   historical_champions["season"],
+   historical_champions["Rank"],
+   marker="o",
+   linewidth=2
+)
+
+
+ax.axhline(
+   5,
+   linestyle="--",
+   color="darkorange",
+   label="Top-Five Threshold"
+)
+
+
+ax.set(
+   title="CB12 Rank of the Actual National Champion",
+   xlabel="Tournament Season",
+   ylabel="Predicted Rank",
+   xticks=historical_champions["season"],
+   yticks=range(1, 11),
+   ylim=(10.5, 0.5)
+)
+
+
+ax.legend()
+ax.grid(alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+## Interpretation of Predictions
+
+Across our combined historical evaluation, CB12 identified the eventual national champion as its highest-ranked team in nine of the 21 tournaments. However, when expanding the selection to the five highest-ranked teams, the model successfully captured 19 of the 21 national champions, representing a championship capture rate of approximately 90.5%.
+
+Additionally, all 21 national champions were ranked within the model's ten highest-probability teams. These results demonstrate that although identifying the exact national champion remains difficult, our model provides a useful method for narrowing the tournament field to a smaller group of legitimate championship contenders.
+
+Applying our asymmetric loss function to the five-team shortlist produced an average observed decision loss of approximately 5.05 across the 21 evaluated tournaments. The eventual national champion was excluded from the shortlist only twice.
+
+Ultimately, the primary value of CB12 is not its ability to guarantee the outcome of an NCAA tournament, but its ability to provide an objective and probabilistic framework for identifying championship contenders. This framework can supplement traditional college basketball analysis and provide additional information beyond tournament seed alone.
+
+
+```{python}
+# Rank champions using archived held-out forecasts
+development_rankings = oof_cb12.sort_values(
+   ["season", "probability", "team_id"],
+   ascending=[True, False, True]
+).copy()
+
+
+development_rankings["Rank"] = (
+   development_rankings.groupby("season")
+   .cumcount() + 1
+)
+
+
+development_champions = development_rankings.loc[
+   development_rankings["y"] == 1
+]
+
+
+dev_ranks = development_champions["Rank"]
+hist_ranks = historical_champions["Rank"]
+
+
+combined_ranks = pd.concat(
+   [dev_ranks, hist_ranks],
+   ignore_index=True
+)
+
+
+capture_rows = []
+
+
+for name, ranks in [
+   ("Development LOSO", dev_ranks),
+   ("Retrospective", hist_ranks),
+   ("Combined", combined_ranks)
+]:
+   capture_rows.append({
+       "Period": name,
+       "Tournaments": len(ranks),
+       "Top 1": (ranks <= 1).sum(),
+       "Top 5": (ranks <= 5).sum(),
+       "Top 10": (ranks <= 10).sum(),
+       "Top 5 Rate (%)": (
+           (ranks <= 5).mean() * 100
+       )
+   })
+
+
+capture = pd.DataFrame(capture_rows)
+
+
+print(capture.round(2).to_string(index=False))
+```
+
+
+
+
+
+
+```{python}
+capture_rates = pd.DataFrame({
+   "Development LOSO": [
+       (dev_ranks <= k).mean() * 100
+       for k in [1, 5, 10]
+   ],
+   "Retrospective": [
+       (hist_ranks <= k).mean() * 100
+       for k in [1, 5, 10]
+   ],
+   "Combined": [
+       (combined_ranks <= k).mean() * 100
+       for k in [1, 5, 10]
+   ]
+}, index=["Top 1", "Top 5", "Top 10"])
+
+
+fig, ax = plt.subplots(figsize=(9, 5))
+
+
+capture_rates.plot(
+   kind="bar",
+   ax=ax,
+   rot=0
+)
+
+
+ax.set(
+   title="Championship Capture Rate",
+   xlabel="Shortlist Size",
+   ylabel="Capture Rate (%)",
+   ylim=(0, 110)
+)
+
+
+ax.grid(axis="y", alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+
+
+### Observed Asymmetric Decision Loss
+
+
+```{python}
+loss_rows = []
+
+
+for name, ranks in [
+   ("Development LOSO", dev_ranks),
+   ("Retrospective", hist_ranks),
+   ("Combined", combined_ranks)
+]:
+
+
+   captured = ranks <= 5
+
+
+   fp = np.where(captured, 4, 5)
+   fn = np.where(captured, 0, 1)
+
+
+   losses = fp + 10 * fn
+
+
+   loss_rows.append({
+       "Period": name,
+       "Tournaments": len(ranks),
+       "Champions Missed": fn.sum(),
+       "False Positives": fp.sum(),
+       "Total Loss": losses.sum(),
+       "Mean Decision Loss": losses.mean()
+   })
+
+
+decision_performance = pd.DataFrame(loss_rows)
+
+
+print(
+   decision_performance.round(3)
+   .to_string(index=False)
+)
+```
+
+
+
+
+```{python}
+shortlist_sizes = np.arange(1, 17)
+
+
+expected_losses = []
+
+
+for k in shortlist_sizes:
+
+
+   season_losses = []
+
+
+   for season, field in historical_cb12.groupby("season"):
+
+
+       mass = (
+           field.nlargest(k, "p_champion")[
+               "p_champion"
+           ].sum()
+       )
+
+
+       # Expected FP = k - probability of capture
+       # Expected FN = 1 - probability of capture
+       expected_loss = (
+           k - mass + 10 * (1 - mass)
+       )
+
+
+       season_losses.append(expected_loss)
+
+
+   expected_losses.append(np.mean(season_losses))
+
+
+fig, ax = plt.subplots(figsize=(8, 5))
+
+
+ax.plot(
+   shortlist_sizes,
+   expected_losses,
+   marker="o"
+)
+
+
+ax.axvline(
+   5,
+   linestyle="--",
+   color="darkorange",
+   label="Selected Five-Team Shortlist"
+)
+
+
+ax.set(
+   title="Expected Decision Loss by Shortlist Size",
+   xlabel="Number of Shortlisted Teams",
+   ylabel="Mean Expected Decision Loss",
+   xticks=shortlist_sizes
+)
+
+
+ax.legend()
+ax.grid(alpha=0.15)
+
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+
+# Communicate 
+
+
+## Key Findings 
+
+
+## Business Recommendations
+Our recommendation is for betters and bracket makers to start with the Top 5 and compare it with the polls. The teams where they disagree are the interesting picks. 
+
+
+## Limitations
+There are some limits to our model. We only have 21 champions, so our results are uncertain. Our number one pick won less than half the time. We were missing free-throw data for some teams. And the game is changing, so older seasons may not predict future ones as well.
+
+
+
+
+## Future Research and Applications
+
+
+With more time, we would add more seasons, fill in the missing data (specifically free throw data). We would also re-check the model every March.
+
+
+We also realized that by using this model, the odds of creating a perfect bracket are strongly increased. As it stands now, the odds of creating a perfect bracket are about 1 in 9.21 quintillion. Using the Top 5 shortlist, the odds of creating a perfect bracket becomes 7.21 quadrillion, almost a 13x multiplier. While the odds of creating a perfect bracket are still very low, a 13x more likely chance is a major step in the right direction. With the current power of AI and how technology is advancing combined with more seasons to further advance our model, a potential perfect bracket could be closer than we originally thought.
+
+
+**Conclusion**
+
+
+In conclusion, we built an NCAA Men's Basketball "Crystal Ball" using a PCA + ridge logistic regression model. We started by exploring 324 possible predictors to see which stats best identify a national champion, using tournament data from 2005 to 2026 (excluding 2020). Because only 21 of about 1,410 tournament entries won the title, this is a rare-event problem, and we treated it that way throughout.
+We narrowed the 324 candidates to nine predictors covering rankings and resume, team performance, and tournament path. Many of them overlapped, for example seed and Week 6 AP rank (r = 0.70), so putting them all into a standard regression would have made the coefficients unstable. PCA solved this by compressing the nine predictors into five independent components that keep 83.49% of the variance. We then fit a ridge logistic regression on those components, because the ridge penalty keeps any one signal from dominating when there are only 21 champions to learn from.
+We ran over 10 different models and compared the leading six using two tests: leave-one-season-out validation (16 tournaments) and forward validation (8 tournaments), where each model is trained on past seasons and predicts later ones. We scored them on championship log loss, which rewards well-calibrated probabilities for rare events. PCA + ridge (CB12) had the lowest log loss in leave-one-season-out validation at 1.740, compared with 2.452 for the seed-only baseline, and it also beat the seed-only baseline in forward validation (1.849 vs. 2.600). Two other models were slightly better in forward validation, but the differences were small with only 8 tournaments, and under our Top 5 shortlist rule, where a missed champion costs 10 times a false inclusion, the leading models performed identically. We chose CB12 because it had the best overall probability quality while keeping a simple structure we could explain.
+The final model put the champion in its Top 10 in all 21 tournaments and in its Top 5 in 19 of 21 (90.5%), with about 31.9% lower prediction loss than a seed-only model. The clearest signals were early-season rank and free-throw shooting, and schedule difficulty was suggestive but not conclusive.
+The model narrows the field, but it doesn't supply a sure champion. Its #1 pick won only 9 of 21 times (43%), we only have 21 champions, and some free-throw data was missing, so our interval estimates are wide. We recommend using the Top 5 as a bracket shortlist and as a data check on subjective polls. With more time, we would add more seasons, impute the missing data, and test other methods such as LASSO, elastic net, or tree-based models.

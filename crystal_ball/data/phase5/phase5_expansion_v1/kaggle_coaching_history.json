@@ -1,0 +1,26 @@
+{
+  "mike_krzyzewski": {
+    "first_season": 1976,
+    "current_pre1985_team": "1181",
+    "current_first_season": 1981,
+    "source": "https://goduke.com/news/2013/3/5/206605967"
+  },
+  "jim_boeheim": {
+    "first_season": 1977,
+    "current_pre1985_team": "1393",
+    "current_first_season": 1977,
+    "source": "https://cuse.com/news/2005/9/13/Boeheimfeature9.13.05"
+  },
+  "jim_calhoun": {
+    "first_season": 1973,
+    "current_pre1985_team": "1318",
+    "current_first_season": 1973,
+    "source": "https://uconnhuskies.com/news/2012/9/13/Calhoun_Retirement_Announced"
+  },
+  "bob_knight": {
+    "first_season": 1966,
+    "current_pre1985_team": "1231",
+    "current_first_season": 1972,
+    "source": "https://iuhoosiers.com/news/2023/11/1/mens-basketball-coach-bob-knight-passes-away-at-83"
+  }
+}

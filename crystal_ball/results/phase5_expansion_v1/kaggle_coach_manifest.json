@@ -1,0 +1,10 @@
+{
+  "caveats": "Pre-1985 tournament accomplishments absent. On-court historical results intentionally unadjusted for vacatur.",
+  "counts": "Played NCAA games including opening round; stage appearances credited to active coach at event.",
+  "dates": "inclusive published assignment DayNum intervals, no same-day intraday inference",
+  "prior_history_start": 1985,
+  "prior_results_last_season": 2019,
+  "rows": 5527,
+  "scope": "Season y uses accomplishments from tournament editions strictly before y.",
+  "source": "https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data"
+}

@@ -1,0 +1,8 @@
+{
+  "bracket_sites": "Use independently announced sites or set-valued candidate sites with known provenance only.",
+  "candidate_only": true,
+  "city_scope": "Kaggle CityID records mapped with the strict game mask and confirmed identity.",
+  "external_geo_requests": 0,
+  "potential": "City-level straight-line average distance and time-zone difference require historically resolved arena and team origins.",
+  "unavailable": "Coordinates, arena elevations, day-to-day itineraries and completion timestamps are not supplied."
+}

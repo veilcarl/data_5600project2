@@ -1,0 +1,17 @@
+{
+  "2005": {
+    "scheduled_utc": "2005-03-13T23:00:00Z",
+    "source": "https://www.paramountpressexpress.com/cbs-entertainment/releases/?view=8121",
+    "provenance": "CBS 6 pm Eastern while US Eastern standard time was in effect."
+  },
+  "2013": {
+    "scheduled_utc": "2013-03-17T22:00:00Z",
+    "source": "https://guhoyas.com/news/2013/3/16/georgetown_men_s_basketball_to_appear_on_cbs_during_ncaa_selection_sunday.aspx",
+    "provenance": "Georgetown advertises 6 pm Selection Sunday show; NCAA media information corroborates the local time. Eastern daylight time in effect."
+  },
+  "2019": {
+    "scheduled_utc": "2019-03-17T22:00:00Z",
+    "source": "https://press.wbd.com/us/media-release/cbs-sports-and-turner-sports-prepare-madness-2019-ncaa-march-madness-selection-show?language_content_entity=en",
+    "provenance": "Publisher schedule 6 pm ET; daylight time in effect."
+  }
+}

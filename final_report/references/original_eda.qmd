@@ -1,0 +1,104 @@
+---
+title: "NCAA Crystal Ball"
+subtitle: "Phase 3 — Exploratory data analysis"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: true
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+# Scope and method
+
+Development tournaments only: 2005–2021 excluding 2020 (1,070 entrants, 16 champions). No 2022–2026 outcome analysis. Run `uv run python crystal_ball/scripts/03_exploratory_analysis.py` from the repository root before rendering. Outcomes are used only for exploration. All associations are descriptive; no independent-team p-values or causal claims. Roster screens require quality `ok` and appropriate lookback windows; raw stage medians and correlations use available cases. Main-bracket wins exclude play-in wins.
+
+```{python}
+from pathlib import Path
+import pandas as pd
+from IPython.display import display, Image
+r = next(p for p in [Path('../results/phase3'), Path('crystal_ball/results/phase3')] if p.exists())
+def table(name, columns=None, n=None):
+    d = pd.read_csv(r / (name + '.csv'))
+    if columns: d = d[columns]
+    display(d.round(4).head(n) if n else d.round(4))
+def plot(name):
+    display(Image(filename=str(r / 'figures' / (name + '.png'))))
+```
+
+# Championship profiles and advancement
+
+AdjEM, seed and WAB show the clearest raw advancement associations. Separate offense and defense coefficients deserve testing. The champions vary in their offensive/defensive profiles, so rigid thresholds are inappropriate.
+
+```{python}
+table('stage_profiles', ['rounds_won','teams','adj_em','adj_o','adj_d','tournament_seed','wab_z'])
+table('champion_profiles', ['season','team','tournament_seed','adj_em','adj_o','adj_d','ft_pct'])
+plot('02_advancement_profiles')
+plot('03_offense_defense')
+```
+
+# Seed and overperformance
+
+Expected wins are the mean main-bracket wins for the same seed in the other development seasons. This is a retrospective descriptive benchmark, not a forward prediction; extra play-in entrants remain in the denominator.
+
+```{python}
+table('seed_results')
+plot('01_seed_advancement')
+table('seed_overperformance', n=10)
+```
+
+# Correlation and identifiability
+
+Spearman correlation is computed with pairwise available cases. `correlation_pair_counts.csv` documents sample sizes. Near/exact linear dependencies should not be included together in ordinary unpenalized regression.
+
+```{python}
+plot('04_correlation')
+table('linear_dependencies')
+table('high_correlation_pairs', n=29)
+```
+
+# Predictor screening, nonlinear effects and early AP rank
+
+The partial rank statistic is correlation between residualized predictor and outcome ranks after linear adjustment for seed rank, AdjEM rank and year indicators. It is an exploratory screen, not conditional logistic inference or evidence of additional predictive value. Candidates are examined on their eligible samples. Multiple comparisons and overlapping teams/seasons require caution.
+
+```{python}
+s = pd.read_csv(r/'predictor_screen.csv').dropna(subset=['partial_rank_seed_adjem_year'])
+display(s.assign(abs_r=lambda x:x.partial_rank_seed_adjem_year.abs()).nlargest(15,'abs_r').round(4))
+plot('05_adjusted_screen')
+table('ap_poll_profiles')
+table('shooting_form_medians')
+table('quintile_profiles')
+plot('09_nonlinearity')
+```
+
+# Roster data and historical stability
+
+Continuity is not a direct measure of roster talent or depth. Row exclusions here are descriptive only; championship models must keep complete fields. The era comparison splits the development sample into two sets of eight tournaments; it cannot establish an NIL effect.
+
+```{python}
+table('roster_sensitivity')
+plot('08_roster_profiles')
+table('era_profiles')
+table('conference_profiles', n=10)
+```
+
+# Phase 2 model diagnosis
+
+Reconstruct the LASSO coefficients in every outer fold using the saved hyperparameters and the same preprocessing and convex optimizer. Selection means absolute coefficient greater than 1e-6; selection frequencies divide by all outer folds, not only folds where a conference category exists. Overlapping folds are not independent stability trials.
+
+```{python}
+plot('07_lasso_stability')
+st = pd.read_csv(r/'lasso_stability.csv')
+for mode in ['loso','forward']:
+    display(st[st.validation.eq(mode)].head(12).round(4))
+plot('06_model_failures')
+f = pd.read_csv(r/'baseline_failures.csv')
+display(f[f.validation.eq('forward')].nlargest(10,'log_loss').round(4))
+```
+
+# Reconcile and plan Phase 4
+
+Prioritize AP Week 6, free throws, turnover edge, opponent turnover rate, recent wins, WAB and schedule strength as additions to compact benchmarks. Test offense and defense separately and compare on identical season windows. Do not impose a hard AP cutoff or other outcome-derived eligibility rules. Investigate sensitivity to redundant inputs and regularization grids, particularly the 2015 chronological LASSO failure. Preserve roster and bracket engineering for Phases 5–6. Use nested season-level validation for feature/parameter selection and reserve the historical test for final secondary evaluation. Since all development seasons were explored, retrospective validation is not a pristine test of newly selected hypotheses; prospective performance remains important.

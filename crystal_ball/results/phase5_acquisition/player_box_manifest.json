@@ -1,0 +1,77 @@
+{
+  "old_player_sha256": "70faf59a644bcf834b549c0e1d14154e568c814d682ab2311fdf69a587da2b5e",
+  "old_team_sides_sha256": "fb5e055ac4c0be9b00f153a28aa2a1e302497c6bbcffebf1a3b3c48f4db99120",
+  "production_formula": "40*(PTS+REB+AST+STL+BLK-(FGA-FGM)-(FTA-FTM)-TOV)/MIN",
+  "production_source": "fixed box production, with no fitted parameters",
+  "raw_batches": [
+    {
+      "season": 2005,
+      "sha256": "418ef3a3c8f1dbafbb69549efec810b0de08ccc2c33a4963f36567df7187f157"
+    },
+    {
+      "season": 2006,
+      "sha256": "a9713c6a49f8eb659a528d59390c8e0dc32a11d850e1d74e7d050e02b76c4c6d"
+    },
+    {
+      "season": 2007,
+      "sha256": "ef43f72bac05fd0e5437187cce1842b627ba4eca961085c34f07200f18f376e2"
+    },
+    {
+      "season": 2008,
+      "sha256": "331f10f10c72c55b12e249ee72c6fda566f73e93b5c3a5d0b4cff96cd1113706"
+    },
+    {
+      "season": 2009,
+      "sha256": "dca2f14791f2f70bc3807b617c19a6a00187f8455aa0418202ea419bf30f6c98"
+    },
+    {
+      "season": 2010,
+      "sha256": "9b7160ed3cd7e0f103381433b1b6c7c0b7998d24a311c536a0484e4815adbf30"
+    },
+    {
+      "season": 2011,
+      "sha256": "51cd8da088cae32cf31519d3c76a229b9cfa8f745a96880cbf2a687780468cb8"
+    },
+    {
+      "season": 2012,
+      "sha256": "65aaeca73f91d1e8102fef0845d69a1a1ae6336bbc86f28c11b69e3da7f4deb9"
+    },
+    {
+      "season": 2013,
+      "sha256": "10df25a1c9462515ee684799984d8081ebb57fec81edcbf71eab51817a1b7ab4"
+    },
+    {
+      "season": 2014,
+      "sha256": "1396327e3e0ce4059765c003b0040dd558e42845ff266fadab9d76338151d229"
+    },
+    {
+      "season": 2015,
+      "sha256": "d5b85e3f52c168ec3d2a38f3eb93102b920aee2171b43b7a89fb73eebc2a5668"
+    },
+    {
+      "season": 2016,
+      "sha256": "2d5ace159f39fd943a81784220e8e015db87f1ec785dd6468c1333ffcc06ff25"
+    },
+    {
+      "season": 2017,
+      "sha256": "76f1bad3b1abe1aeff13271bddddeeb0b05d4903717581859bede0e655c36ad9"
+    },
+    {
+      "season": 2018,
+      "sha256": "1427e4003ae703ce0e8577226856995404c87481c30e48c4fb30e3fa7e2f810e"
+    },
+    {
+      "season": 2019,
+      "sha256": "2f917801ecc501aaf6548b7faffabe05ecf312f3c4081972bebf20012c259afa"
+    },
+    {
+      "season": 2020,
+      "sha256": "a27f421ede7a7c2340603b13a6b8a8088acc1b7b8357b405ca4f585e3ed4d052"
+    },
+    {
+      "season": 2021,
+      "sha256": "f2ca691160d4332767fbf2a2f4047766b626fa127156ad28494cceb3fab5c5a6"
+    }
+  ],
+  "team_box_export_sha256": "d3a4af81de3fe75440eee6cbb2fef72d7181607d1b9b57f6ebb30f917528e686"
+}

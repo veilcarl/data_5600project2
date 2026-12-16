@@ -1,0 +1,59 @@
+{
+  "entrants": 674,
+  "evidence_sha256": "526707705a3cad889a591dce708431394acfd84049965604cccf4fa7ea315f51",
+  "method": "Original announced pairings only. v3 seed and play-in parity and graph topology validated.",
+  "new_seasons": [
+    "2009",
+    "2011",
+    "2012",
+    "2016",
+    "2017",
+    "2018"
+  ],
+  "seasons_valid": 10,
+  "slots": 664,
+  "source_documents": {
+    "2009": {
+      "bytes": 846009,
+      "reuse": "Private research source evidence. Retain original publisher notices.",
+      "season": 2009,
+      "sha256": "1fef8ac936dc9b8ed6db3cdd7316a8803a10ee2c4bfcebeae6abea9cac2efda6",
+      "source": "https://www.cs.princeton.edu/courses/archive/spr09/cos444/slides/bracket2009.pdf"
+    },
+    "2011": {
+      "access": "browser_verified_local_tls_failed",
+      "bytes": 0,
+      "reuse": "Typed factual bracket layout reviewed in the browser. Local cache TLS certificate expired.",
+      "season": 2011,
+      "source": "https://newsnet.byu.edu/pdf/du20110314.pdf"
+    },
+    "2012": {
+      "bytes": 6295722,
+      "reuse": "Private research source evidence. Retain original publisher notices.",
+      "season": 2012,
+      "sha256": "99b5680723b8d3fe36022c5ff78d8b39ed8ad23b366dd5d3b4fd8323078628fa",
+      "source": "https://www.toledoblade.com/attachment/2012/03/11/NCAA-2012-mens-basketball-tournament-bracket.pdf"
+    },
+    "2016": {
+      "bytes": 155262,
+      "reuse": "Private research source evidence. Retain original publisher notices.",
+      "season": 2016,
+      "sha256": "6d2c7f5e5bd274237796c1d585edfabd0977d757f14046f4cc1097cd0f57dad1",
+      "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/texassports_com/documents/2016/3/13/NCAA_Bracket_2016.pdf"
+    },
+    "2017": {
+      "bytes": 131932,
+      "reuse": "Private research source evidence. Retain original publisher notices.",
+      "season": 2017,
+      "sha256": "c486f581368caa663e96efdf15dc75771153d30e21d2e6ad0bb439d9684c8e36",
+      "source": "https://i.turner.ncaa.com/sites/default/files/external/gametool/brackets/2017-march-madness-bracket-official.pdf"
+    },
+    "2018": {
+      "bytes": 100704,
+      "reuse": "Private research source evidence. Retain original publisher notices.",
+      "season": 2018,
+      "sha256": "c6ef51d05013749ae0fe4c340561baba0914b8f317fca9852e49c2ba71fc1eac",
+      "source": "https://arkansasrazorbacks.com/pdf/mbasketball/2017-18/ncaa-bracket.pdf"
+    }
+  }
+}

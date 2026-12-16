@@ -1,0 +1,377 @@
+PHASE 14R — CORRECTED DEVELOPMENT REVALIDATION (PRIVATE)
+Development only; no independent test claim. All calibration uses fresh inner-fold forecasts.
+Tilted game probabilities condition on the two teams meeting in a slot, not all prior results. Do not independently simulate from them.
+Nested blend minimizes inner championship loss within .002 round and .005 game loss of the calibrated base. Budgets are not guarantees on outer seasons.
+Legacy comparisons are diagnostic only; do not interpret differences as isolated leakage effects.
+
+corroborated forward: base and nested reconciliations
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB13/nested        5   0.547711    0.237376    1.692298    0.186098     0.074072     0.767558       0.709498 1.000000 0.850000          1.220000           0.730000
+efficiency+CB01/nested        5   0.548550    0.233411    1.704029    0.186104     0.072180     0.761087       0.703483 1.000000 0.900000          1.010000           0.650000
+    macfax+CB05/nested        5   0.551821    0.234712    1.871360    0.187470     0.073308     0.819135       0.706468 1.000000 0.850000          1.220000           0.650000
+    macfax+CB14/nested        5   0.550242    0.233938    1.908564    0.187524     0.072998     0.813879       0.706513 1.000000 0.500000          1.220000           0.850000
+            macfax/raw        5   0.546581    0.234194    2.021969    0.185474     0.073121     0.858082       0.706468 1.000000 0.000000          1.000000           1.000000
+ efficiency/calibrated        5   0.554194    0.235040    2.098148    0.188590     0.072415     0.843468       0.697512 1.000000 0.000000          1.010000           1.000000
+        efficiency/raw        5   0.550711    0.233736    2.108448    0.187406     0.072208     0.843585       0.697512 1.000000 0.000000          1.000000           1.000000
+     macfax/calibrated        5   0.553902    0.237982    2.148025    0.188832     0.074302     0.874239       0.706468 1.000000 0.000000          1.220000           1.000000
+    macfax+CB12/nested        5   0.556437    0.238284    2.150506    0.189963     0.074621     0.937822       0.700452 1.000000 0.600000          1.220000           0.840000
+Standalone championship models (not joint brackets):
+      window    mode           model  seasons  champ_loss  champ_brier  temperature  mean_rank     top5
+corroborated forward CB13/calibrated        5    1.571725     0.718530     0.730000   2.000000 1.000000
+corroborated forward        CB13/raw        5    1.653371     0.726859     1.000000   2.000000 1.000000
+corroborated forward CB01/calibrated        5    1.668336     0.756092     0.650000   2.400000 1.000000
+corroborated forward        CB14/raw        5    1.714147     0.781710     1.000000   2.800000 1.000000
+corroborated forward CB05/calibrated        5    1.719878     0.744948     0.650000   2.600000 1.000000
+corroborated forward        CB09/raw        5    1.748511     0.836152     1.000000   3.200000 1.000000
+corroborated forward CB09/calibrated        5    1.757321     0.868442     0.760000   3.200000 1.000000
+corroborated forward        CB12/raw        5    1.773144     0.836033     1.000000   3.400000 1.000000
+corroborated forward CB12/calibrated        5    1.798858     0.865095     0.840000   3.400000 1.000000
+corroborated forward CB14/calibrated        5    1.804336     0.833247     0.850000   2.800000 1.000000
+corroborated forward        CB01/raw        5    1.844144     0.780307     1.000000   2.400000 1.000000
+corroborated forward        CB05/raw        5    1.906412     0.782469     1.000000   2.600000 1.000000
+corroborated forward Seed/calibrated        5    1.915569     0.827582     0.680000   3.300000 0.850000
+corroborated forward        Seed/raw        5    1.972896     0.820933     1.000000   3.300000 0.850000
+corroborated forward        CB15/raw        5    2.020980     0.826435     1.000000   3.800000 0.800000
+corroborated forward CB15/calibrated        5    2.138694     0.866767     0.880000   3.800000 0.800000
+corroborated forward         B12/raw        5    2.188550     0.889303     1.000000   3.200000 0.800000
+corroborated forward  B12/calibrated        5    2.358092     1.025421     0.730000   3.200000 0.800000
+Best observed game_loss (exploratory):
+             model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB13/w1        5   0.546166    0.236100    1.571725    0.185676     0.073671     0.718530       0.709498 1.000000 1.000000          1.220000           0.730000
+        macfax/raw        5   0.546581    0.234194    2.021969    0.185474     0.073121     0.858082       0.706468 1.000000 0.000000          1.000000           1.000000
+ macfax+CB13/w0.75        5   0.547250    0.235959    1.669913    0.186036     0.073662     0.731850       0.712483 1.000000 0.750000          1.220000           0.730000
+macfax+CB13/nested        5   0.547711    0.237376    1.692298    0.186098     0.074072     0.767558       0.709498 1.000000 0.850000          1.220000           0.730000
+efficiency+CB01/w1        5   0.548212    0.233417    1.668336    0.185655     0.072226     0.756092       0.706513 1.000000 1.000000          1.010000           0.650000
+Best observed round_loss (exploratory):
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+        macfax+CB05/w1        5   0.549734    0.232989    1.719878    0.186819     0.072694     0.744948       0.709453 1.000000 1.000000          1.220000           0.650000
+ efficiency+CB01/w0.75        5   0.548796    0.233367    1.715645    0.185989     0.072116     0.756386       0.703483 1.000000 0.750000          1.010000           0.650000
+efficiency+CB01/nested        5   0.548550    0.233411    1.704029    0.186104     0.072180     0.761087       0.703483 1.000000 0.900000          1.010000           0.650000
+    efficiency+CB01/w1        5   0.548212    0.233417    1.668336    0.185655     0.072226     0.756092       0.706513 1.000000 1.000000          1.010000           0.650000
+  efficiency+CB01/w0.5        5   0.549778    0.233588    1.790189    0.186475     0.072111     0.771046       0.703483 1.000000 0.500000          1.010000           0.650000
+Best observed champ_loss (exploratory):
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+        macfax+CB13/w1        5   0.546166    0.236100    1.571725    0.185676     0.073671     0.718530       0.709498 1.000000 1.000000          1.220000           0.730000
+    efficiency+CB01/w1        5   0.548212    0.233417    1.668336    0.185655     0.072226     0.756092       0.706513 1.000000 1.000000          1.010000           0.650000
+     macfax+CB13/w0.75        5   0.547250    0.235959    1.669913    0.186036     0.073662     0.731850       0.712483 1.000000 0.750000          1.220000           0.730000
+    macfax+CB13/nested        5   0.547711    0.237376    1.692298    0.186098     0.074072     0.767558       0.709498 1.000000 0.850000          1.220000           0.730000
+efficiency+CB01/nested        5   0.548550    0.233411    1.704029    0.186104     0.072180     0.761087       0.703483 1.000000 0.900000          1.010000           0.650000
+Paired differences against each uncalibrated base:
+      window    mode                  model      reference     metric     delta       low     high  seasons_improved
+corroborated forward efficiency+CB01/nested efficiency/raw  game_loss -0.002162 -0.011404 0.006014                 2
+corroborated forward efficiency+CB01/nested efficiency/raw round_loss -0.000325 -0.006173 0.005524                 2
+corroborated forward efficiency+CB01/nested efficiency/raw champ_loss -0.404420 -1.092107 0.251633                 3
+corroborated forward  efficiency+CB01/w0.75 efficiency/raw  game_loss -0.001916 -0.008771 0.004377                 2
+corroborated forward  efficiency+CB01/w0.75 efficiency/raw round_loss -0.000369 -0.004575 0.004186                 2
+corroborated forward  efficiency+CB01/w0.75 efficiency/raw champ_loss -0.392804 -0.929248 0.145236                 3
+corroborated forward     efficiency+CB01/w1 efficiency/raw  game_loss -0.002500 -0.010818 0.005676                 2
+corroborated forward     efficiency+CB01/w1 efficiency/raw round_loss -0.000320 -0.006168 0.005529                 2
+corroborated forward     efficiency+CB01/w1 efficiency/raw champ_loss -0.440112 -1.127800 0.247575                 3
+corroborated forward     macfax+CB05/nested     macfax/raw  game_loss  0.005240 -0.002565 0.013045                 2
+corroborated forward     macfax+CB05/nested     macfax/raw round_loss  0.000518 -0.003188 0.004223                 2
+corroborated forward     macfax+CB05/nested     macfax/raw champ_loss -0.150610 -0.660388 0.359169                 3
+corroborated forward         macfax+CB05/w1     macfax/raw  game_loss  0.003153 -0.008014 0.013045                 2
+corroborated forward         macfax+CB05/w1     macfax/raw round_loss -0.001205 -0.007462 0.004223                 2
+corroborated forward         macfax+CB05/w1     macfax/raw champ_loss -0.302092 -0.923152 0.318968                 3
+corroborated forward     macfax+CB13/nested     macfax/raw  game_loss  0.001130 -0.009844 0.011653                 2
+corroborated forward     macfax+CB13/nested     macfax/raw round_loss  0.003182 -0.004343 0.010921                 2
+corroborated forward     macfax+CB13/nested     macfax/raw champ_loss -0.329671 -0.815790 0.039512                 4
+corroborated forward      macfax+CB13/w0.75     macfax/raw  game_loss  0.000668 -0.010291 0.012251                 2
+corroborated forward      macfax+CB13/w0.75     macfax/raw round_loss  0.001764 -0.005627 0.009156                 2
+corroborated forward      macfax+CB13/w0.75     macfax/raw champ_loss -0.352056 -0.760704 0.048800                 3
+corroborated forward         macfax+CB13/w1     macfax/raw  game_loss -0.000416 -0.011411 0.010580                 2
+corroborated forward         macfax+CB13/w1     macfax/raw round_loss  0.001906 -0.006895 0.010706                 2
+corroborated forward         macfax+CB13/w1     macfax/raw champ_loss -0.450245 -0.936364 0.006855                 4
+corroborated forward             macfax/raw     macfax/raw  game_loss  0.000000  0.000000 0.000000                 0
+corroborated forward             macfax/raw     macfax/raw round_loss  0.000000  0.000000 0.000000                 0
+corroborated forward             macfax/raw     macfax/raw champ_loss  0.000000  0.000000 0.000000                 0
+
+corroborated loso: base and nested reconciliations
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+efficiency+CB01/nested       10   0.550973    0.238518    1.880661    0.187979     0.073488     0.748595       0.698429 0.900000 1.000000          1.000000           0.680000
+    macfax+CB14/nested       10   0.544778    0.236774    1.936898    0.185849     0.073492     0.706498       0.697006 0.900000 0.750000          1.040000           0.955000
+    macfax+CB13/nested       10   0.544196    0.237420    1.959672    0.185841     0.073596     0.657466       0.699992 0.900000 0.775000          1.040000           1.015000
+    macfax+CB05/nested       10   0.547253    0.237201    2.057163    0.186839     0.073625     0.735381       0.700039 0.900000 0.825000          1.040000           0.665000
+            macfax/raw       10   0.549634    0.238615    2.185013    0.187914     0.074244     0.815226       0.695491 0.900000 0.000000          1.000000           1.000000
+     macfax/calibrated       10   0.550676    0.239240    2.216560    0.188073     0.074366     0.824664       0.695491 0.900000 0.000000          1.040000           1.000000
+        efficiency/raw       10   0.556723    0.240374    2.247299    0.190083     0.073845     0.836377       0.699969 0.900000 0.000000          1.000000           1.000000
+ efficiency/calibrated       10   0.556723    0.240374    2.247299    0.190083     0.073845     0.836377       0.699969 0.900000 0.000000          1.000000           1.000000
+    macfax+CB12/nested       10   0.548629    0.239560    2.547203    0.187435     0.074036     0.787792       0.696984 0.900000 0.700000          1.040000           1.155000
+Standalone championship models (not joint brackets):
+      window mode           model  seasons  champ_loss  champ_brier  temperature  mean_rank     top5
+corroborated loso CB01/calibrated       10    1.880661     0.748595     0.680000   3.100000 0.900000
+corroborated loso CB13/calibrated       10    1.882416     0.631191     1.015000   2.500000 0.900000
+corroborated loso        CB01/raw       10    1.903119     0.762747     1.000000   3.100000 0.900000
+corroborated loso        CB13/raw       10    1.958436     0.657780     1.000000   2.500000 0.900000
+corroborated loso CB05/calibrated       10    1.965553     0.709995     0.665000   2.900000 0.900000
+corroborated loso        CB05/raw       10    2.005531     0.753871     1.000000   2.900000 0.900000
+corroborated loso Seed/calibrated       10    2.120233     0.836198     0.930000   3.700000 0.825000
+corroborated loso        Seed/raw       10    2.181801     0.843948     1.000000   3.700000 0.825000
+corroborated loso  B12/calibrated       10    2.223846     0.849346     0.910000   3.500000 0.900000
+corroborated loso         B12/raw       10    2.223933     0.844719     1.000000   3.500000 0.900000
+corroborated loso        CB12/raw       10    2.361796     0.778080     1.000000   3.300000 0.900000
+corroborated loso        CB15/raw       10    2.364003     0.741111     1.000000   2.900000 0.900000
+corroborated loso        CB14/raw       10    2.419808     0.705239     1.000000   3.100000 0.900000
+corroborated loso CB12/calibrated       10    2.500330     0.776398     1.155000   3.300000 0.900000
+corroborated loso CB15/calibrated       10    2.565674     0.725152     0.950000   2.900000 0.900000
+corroborated loso        CB09/raw       10    2.703944     0.787047     1.000000   3.100000 0.900000
+corroborated loso CB14/calibrated       10    2.933208     0.689068     0.955000   3.100000 0.900000
+corroborated loso CB09/calibrated       10    3.381798     0.798720     1.035000   3.100000 0.900000
+Best observed game_loss (exploratory):
+             model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB13/w1       10   0.543397    0.237005    1.882416    0.185566     0.073500     0.631191       0.702977 0.900000 1.000000          1.040000           1.015000
+    macfax+CB14/w1       10   0.543650    0.239019    2.933208    0.185585     0.073363     0.689068       0.701484 0.900000 1.000000          1.040000           0.955000
+macfax+CB13/nested       10   0.544196    0.237420    1.959672    0.185841     0.073596     0.657466       0.699992 0.900000 0.775000          1.040000           1.015000
+ macfax+CB13/w0.75       10   0.544658    0.236961    1.838429    0.185836     0.073561     0.657247       0.701484 0.900000 0.750000          1.040000           1.015000
+macfax+CB14/nested       10   0.544778    0.236774    1.936898    0.185849     0.073492     0.706498       0.697006 0.900000 0.750000          1.040000           0.955000
+Best observed round_loss (exploratory):
+             model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB05/w1       10   0.546047    0.236079    1.965553    0.186505     0.073285     0.709995       0.698476 0.900000 1.000000          1.040000           0.665000
+ macfax+CB05/w0.75       10   0.546405    0.236349    1.928901    0.186546     0.073394     0.717352       0.700039 0.900000 0.750000          1.040000           0.665000
+macfax+CB14/nested       10   0.544778    0.236774    1.936898    0.185849     0.073492     0.706498       0.697006 0.900000 0.750000          1.040000           0.955000
+ macfax+CB14/w0.75       10   0.544851    0.236789    1.939535    0.185899     0.073472     0.703186       0.697006 0.900000 0.750000          1.040000           0.955000
+ macfax+CB13/w0.75       10   0.544658    0.236961    1.838429    0.185836     0.073561     0.657247       0.701484 0.900000 0.750000          1.040000           1.015000
+Best observed champ_loss (exploratory):
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+     macfax+CB13/w0.75       10   0.544658    0.236961    1.838429    0.185836     0.073561     0.657247       0.701484 0.900000 0.750000          1.040000           1.015000
+efficiency+CB01/nested       10   0.550973    0.238518    1.880661    0.187979     0.073488     0.748595       0.698429 0.900000 1.000000          1.000000           0.680000
+    efficiency+CB01/w1       10   0.550973    0.238518    1.880661    0.187979     0.073488     0.748595       0.698429 0.900000 1.000000          1.000000           0.680000
+        macfax+CB13/w1       10   0.543397    0.237005    1.882416    0.185566     0.073500     0.631191       0.702977 0.900000 1.000000          1.040000           1.015000
+      macfax+CB13/w0.5       10   0.545956    0.237372    1.901295    0.186238     0.073726     0.698177       0.698499 0.900000 0.500000          1.040000           1.015000
+Paired differences against each uncalibrated base:
+      window mode                  model      reference     metric     delta       low      high  seasons_improved
+corroborated loso efficiency+CB01/nested efficiency/raw  game_loss -0.005750 -0.010954 -0.000906                 8
+corroborated loso efficiency+CB01/nested efficiency/raw round_loss -0.001855 -0.006535  0.002292                 7
+corroborated loso efficiency+CB01/nested efficiency/raw champ_loss -0.366638 -0.834932  0.171684                 8
+corroborated loso     efficiency+CB01/w1 efficiency/raw  game_loss -0.005750 -0.011043 -0.000789                 8
+corroborated loso     efficiency+CB01/w1 efficiency/raw round_loss -0.001855 -0.006292  0.002408                 7
+corroborated loso     efficiency+CB01/w1 efficiency/raw champ_loss -0.366638 -0.821006  0.166477                 8
+corroborated loso      macfax+CB05/w0.75     macfax/raw  game_loss -0.003229 -0.008646  0.001982                 6
+corroborated loso      macfax+CB05/w0.75     macfax/raw round_loss -0.002266 -0.006142  0.001803                 6
+corroborated loso      macfax+CB05/w0.75     macfax/raw champ_loss -0.256111 -0.675397  0.179229                 6
+corroborated loso         macfax+CB05/w1     macfax/raw  game_loss -0.003587 -0.010311  0.003049                 6
+corroborated loso         macfax+CB05/w1     macfax/raw round_loss -0.002537 -0.007631  0.002579                 6
+corroborated loso         macfax+CB05/w1     macfax/raw champ_loss -0.219459 -0.797752  0.444708                 6
+corroborated loso     macfax+CB13/nested     macfax/raw  game_loss -0.005438 -0.011286 -0.000541                 6
+corroborated loso     macfax+CB13/nested     macfax/raw round_loss -0.001196 -0.006237  0.003669                 6
+corroborated loso     macfax+CB13/nested     macfax/raw champ_loss -0.225341 -0.811177  0.520785                 7
+corroborated loso      macfax+CB13/w0.75     macfax/raw  game_loss -0.004976 -0.010400 -0.000078                 6
+corroborated loso      macfax+CB13/w0.75     macfax/raw round_loss -0.001655 -0.005653  0.001943                 5
+corroborated loso      macfax+CB13/w0.75     macfax/raw champ_loss -0.346584 -0.779218  0.112412                 7
+corroborated loso         macfax+CB13/w1     macfax/raw  game_loss -0.006237 -0.012349 -0.001007                 6
+corroborated loso         macfax+CB13/w1     macfax/raw round_loss -0.001610 -0.006879  0.003412                 5
+corroborated loso         macfax+CB13/w1     macfax/raw champ_loss -0.302596 -0.906860  0.467861                 7
+corroborated loso     macfax+CB14/nested     macfax/raw  game_loss -0.004856 -0.011080  0.001445                 6
+corroborated loso     macfax+CB14/nested     macfax/raw round_loss -0.001842 -0.005734  0.002274                 6
+corroborated loso     macfax+CB14/nested     macfax/raw champ_loss -0.248115 -0.738596  0.281584                 6
+corroborated loso         macfax+CB14/w1     macfax/raw  game_loss -0.005983 -0.013452  0.001482                 7
+corroborated loso         macfax+CB14/w1     macfax/raw round_loss  0.000404 -0.006831  0.010134                 6
+corroborated loso         macfax+CB14/w1     macfax/raw champ_loss  0.748195 -0.843692  3.388884                 6
+
+full forward: base and nested reconciliations
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB14/nested        8   0.548651    0.236504    1.805724    0.185763     0.073283     0.758031       0.721478 0.875000 0.875000          1.137500           0.981250
+efficiency+CB01/nested        8   0.544631    0.233301    1.858452    0.184072     0.072197     0.774725       0.708362 0.875000 1.000000          1.162500           0.843750
+    macfax+CB12/nested        8   0.549719    0.236518    1.870105    0.185730     0.073391     0.805923       0.732672 0.875000 0.937500          1.137500           1.125000
+    macfax+CB13/nested        8   0.551856    0.238115    1.986558    0.187046     0.073871     0.793639       0.713987 0.875000 0.562500          1.137500           1.018750
+    macfax+CB05/nested        8   0.554369    0.237854    2.132756    0.187910     0.073592     0.811798       0.715853 0.875000 0.656250          1.137500           0.906250
+            macfax/raw        8   0.550387    0.236942    2.175293    0.187457     0.073480     0.843558       0.710227 0.875000 0.000000          1.000000           1.000000
+     macfax/calibrated        8   0.553827    0.238401    2.182585    0.187990     0.073871     0.858634       0.710227 0.875000 0.000000          1.137500           1.000000
+ efficiency/calibrated        8   0.551917    0.235707    2.471112    0.188139     0.072694     0.893910       0.695274 0.875000 0.000000          1.162500           1.000000
+        efficiency/raw        8   0.550639    0.235390    2.522964    0.188393     0.072669     0.901411       0.695274 0.875000 0.000000          1.000000           1.000000
+Standalone championship models (not joint brackets):
+window    mode           model  seasons  champ_loss  champ_brier  temperature  mean_rank     top5
+  full forward CB14/calibrated        8    1.747726     0.752670     0.981250   2.875000 0.875000
+  full forward        CB14/raw        8    1.833874     0.774970     1.000000   2.875000 0.875000
+  full forward CB12/calibrated        8    1.849165     0.799008     1.125000   3.000000 0.875000
+  full forward        CB12/raw        8    1.850069     0.804636     1.000000   3.000000 0.875000
+  full forward CB01/calibrated        8    1.858452     0.774725     0.843750   2.875000 0.875000
+  full forward        CB15/raw        8    1.897598     0.792612     1.000000   3.000000 0.875000
+  full forward CB15/calibrated        8    1.912360     0.802540     1.112500   3.000000 0.875000
+  full forward CB13/calibrated        8    1.926085     0.780227     1.018750   3.750000 0.875000
+  full forward CB09/calibrated        8    1.943295     0.798674     1.118750   3.000000 0.875000
+  full forward        CB09/raw        8    1.949447     0.807065     1.000000   3.000000 0.875000
+  full forward        CB01/raw        8    1.968912     0.799920     1.000000   2.875000 0.875000
+  full forward        CB13/raw        8    1.972214     0.772834     1.000000   3.750000 0.875000
+  full forward CB05/calibrated        8    2.095464     0.793119     0.906250   3.875000 0.875000
+  full forward        CB05/raw        8    2.173149     0.807653     1.000000   3.875000 0.875000
+  full forward  B12/calibrated        8    2.482163     0.908537     0.925000   5.250000 0.875000
+  full forward         B12/raw        8    2.545221     0.894105     1.000000   5.250000 0.875000
+  full forward Seed/calibrated        8    2.599538     0.866089     1.037500   6.000000 0.781250
+  full forward        Seed/raw        8    2.605433     0.867020     1.000000   6.000000 0.781250
+Best observed game_loss (exploratory):
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+efficiency+CB01/nested        8   0.544631    0.233301    1.858452    0.184072     0.072197     0.774725       0.708362 0.875000 1.000000          1.162500           0.843750
+    efficiency+CB01/w1        8   0.544631    0.233301    1.858452    0.184072     0.072197     0.774725       0.708362 0.875000 1.000000          1.162500           0.843750
+ efficiency+CB01/w0.75        8   0.545305    0.233536    1.961900    0.184640     0.072211     0.789952       0.706496 0.875000 0.750000          1.162500           0.843750
+  efficiency+CB01/w0.5        8   0.546657    0.233996    2.090285    0.185455     0.072299     0.814892       0.700871 0.875000 0.500000          1.162500           0.843750
+        macfax+CB14/w1        8   0.548184    0.236199    1.747726    0.185563     0.073219     0.752670       0.721478 0.875000 1.000000          1.137500           0.981250
+Best observed round_loss (exploratory):
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+efficiency+CB01/nested        8   0.544631    0.233301    1.858452    0.184072     0.072197     0.774725       0.708362 0.875000 1.000000          1.162500           0.843750
+    efficiency+CB01/w1        8   0.544631    0.233301    1.858452    0.184072     0.072197     0.774725       0.708362 0.875000 1.000000          1.162500           0.843750
+ efficiency+CB01/w0.75        8   0.545305    0.233536    1.961900    0.184640     0.072211     0.789952       0.706496 0.875000 0.750000          1.162500           0.843750
+  efficiency+CB01/w0.5        8   0.546657    0.233996    2.090285    0.185455     0.072299     0.814892       0.700871 0.875000 0.500000          1.162500           0.843750
+ efficiency+CB01/w0.25        8   0.548763    0.234700    2.253174    0.186577     0.072460     0.849544       0.697139 0.875000 0.250000          1.162500           0.843750
+Best observed champ_loss (exploratory):
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+        macfax+CB14/w1        8   0.548184    0.236199    1.747726    0.185563     0.073219     0.752670       0.721478 0.875000 1.000000          1.137500           0.981250
+    macfax+CB14/nested        8   0.548651    0.236504    1.805724    0.185763     0.073283     0.758031       0.721478 0.875000 0.875000          1.137500           0.981250
+     macfax+CB14/w0.75        8   0.548963    0.236433    1.825363    0.185887     0.073266     0.762204       0.721478 0.875000 0.750000          1.137500           0.981250
+        macfax+CB12/w1        8   0.549601    0.236297    1.849165    0.185683     0.073319     0.799008       0.732672 0.875000 1.000000          1.137500           1.125000
+efficiency+CB01/nested        8   0.544631    0.233301    1.858452    0.184072     0.072197     0.774725       0.708362 0.875000 1.000000          1.162500           0.843750
+Paired differences against each uncalibrated base:
+window    mode                  model      reference     metric     delta       low      high  seasons_improved
+  full forward efficiency+CB01/nested efficiency/raw  game_loss -0.006009 -0.011671  0.000271                 6
+  full forward efficiency+CB01/nested efficiency/raw round_loss -0.002089 -0.005713  0.001713                 5
+  full forward efficiency+CB01/nested efficiency/raw champ_loss -0.664512 -1.057738 -0.209603                 7
+  full forward  efficiency+CB01/w0.75 efficiency/raw  game_loss -0.005335 -0.009856 -0.000309                 7
+  full forward  efficiency+CB01/w0.75 efficiency/raw round_loss -0.001854 -0.004637  0.001209                 5
+  full forward  efficiency+CB01/w0.75 efficiency/raw champ_loss -0.561063 -0.914936 -0.187369                 7
+  full forward     efficiency+CB01/w1 efficiency/raw  game_loss -0.006009 -0.011364  0.000408                 6
+  full forward     efficiency+CB01/w1 efficiency/raw round_loss -0.002089 -0.005501  0.001822                 5
+  full forward     efficiency+CB01/w1 efficiency/raw champ_loss -0.664512 -1.058434 -0.230504                 7
+  full forward     macfax+CB12/nested     macfax/raw  game_loss -0.000668 -0.008857  0.006083                 3
+  full forward     macfax+CB12/nested     macfax/raw round_loss -0.000425 -0.005404  0.003981                 3
+  full forward     macfax+CB12/nested     macfax/raw champ_loss -0.305188 -0.748077  0.159161                 7
+  full forward     macfax+CB14/nested     macfax/raw  game_loss -0.001736 -0.006481  0.003476                 4
+  full forward     macfax+CB14/nested     macfax/raw round_loss -0.000439 -0.004168  0.003249                 4
+  full forward     macfax+CB14/nested     macfax/raw champ_loss -0.369568 -0.718942  0.041381                 6
+  full forward      macfax+CB14/w0.75     macfax/raw  game_loss -0.001424 -0.005539  0.003333                 4
+  full forward      macfax+CB14/w0.75     macfax/raw round_loss -0.000509 -0.003820  0.002889                 4
+  full forward      macfax+CB14/w0.75     macfax/raw champ_loss -0.349930 -0.665506  0.020900                 6
+  full forward         macfax+CB14/w1     macfax/raw  game_loss -0.002203 -0.007175  0.003347                 4
+  full forward         macfax+CB14/w1     macfax/raw round_loss -0.000744 -0.004794  0.003185                 4
+  full forward         macfax+CB14/w1     macfax/raw champ_loss -0.427566 -0.786333  0.026809                 6
+
+full loso: base and nested reconciliations
+                 model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB12/nested       16   0.535675    0.231724    1.771399    0.182373     0.072111     0.714767       0.719021 0.875000 0.953125          1.000000           0.900000
+    macfax+CB14/nested       16   0.536147    0.231717    1.893859    0.182619     0.072036     0.726639       0.718132 0.875000 0.968750          1.000000           0.868750
+    macfax+CB13/nested       16   0.537250    0.232366    1.937930    0.183174     0.072184     0.711909       0.717199 0.875000 0.953125          1.000000           0.875000
+efficiency+CB01/nested       16   0.538774    0.233458    1.975042    0.182881     0.072167     0.750729       0.708731 0.875000 1.000000          1.000000           0.781250
+    macfax+CB05/nested       16   0.538371    0.232258    2.046505    0.183362     0.071994     0.740361       0.718161 0.875000 0.828125          1.000000           0.790625
+     macfax/calibrated       16   0.541045    0.233882    2.222222    0.184420     0.072607     0.835828       0.714328 0.875000 0.000000          1.000000           1.000000
+            macfax/raw       16   0.541045    0.233882    2.222222    0.184420     0.072607     0.835828       0.714328 0.875000 0.000000          1.000000           1.000000
+        efficiency/raw       16   0.543711    0.235278    2.363636    0.185170     0.072612     0.846869       0.709781 0.812500 0.000000          1.000000           1.000000
+ efficiency/calibrated       16   0.543711    0.235278    2.363636    0.185170     0.072612     0.846869       0.709781 0.812500 0.000000          1.000000           1.000000
+Standalone championship models (not joint brackets):
+window mode           model  seasons  champ_loss  champ_brier  temperature  mean_rank     top5
+  full loso CB12/calibrated       16    1.739945     0.717998     0.900000   2.562500 0.875000
+  full loso        CB12/raw       16    1.804316     0.737370     1.000000   2.562500 0.875000
+  full loso        CB15/raw       16    1.860858     0.720668     1.000000   2.937500 0.812500
+  full loso        CB14/raw       16    1.876883     0.725089     1.000000   3.062500 0.875000
+  full loso CB09/calibrated       16    1.900394     0.744124     0.868750   3.062500 0.875000
+  full loso CB14/calibrated       16    1.908785     0.732497     0.868750   3.062500 0.875000
+  full loso        CB09/raw       16    1.911306     0.754499     1.000000   3.062500 0.875000
+  full loso CB15/calibrated       16    1.923897     0.717262     0.868750   2.937500 0.812500
+  full loso        CB01/raw       16    1.933250     0.761475     1.000000   3.187500 0.875000
+  full loso CB13/calibrated       16    1.958133     0.712039     0.875000   3.437500 0.875000
+  full loso CB01/calibrated       16    1.975042     0.750729     0.781250   3.187500 0.875000
+  full loso        CB13/raw       16    2.041458     0.739074     1.000000   3.437500 0.875000
+  full loso        CB05/raw       16    2.105971     0.756853     1.000000   3.312500 0.875000
+  full loso CB05/calibrated       16    2.146499     0.728038     0.790625   3.312500 0.875000
+  full loso Seed/calibrated       16    2.452395     0.860709     0.931250   5.250000 0.765625
+  full loso         B12/raw       16    2.472785     0.873636     1.000000   4.812500 0.812500
+  full loso        Seed/raw       16    2.474458     0.862936     1.000000   5.250000 0.765625
+  full loso  B12/calibrated       16    2.485875     0.880959     0.893750   4.812500 0.812500
+Best observed game_loss (exploratory):
+             model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB12/w1       16   0.535388    0.231631    1.739945    0.182211     0.072128     0.717998       0.719954 0.875000 1.000000          1.000000           0.900000
+macfax+CB12/nested       16   0.535675    0.231724    1.771399    0.182373     0.072111     0.714767       0.719021 0.875000 0.953125          1.000000           0.900000
+ macfax+CB12/w0.75       16   0.536060    0.231833    1.809556    0.182421     0.072113     0.727737       0.718088 0.875000 0.750000          1.000000           0.900000
+macfax+CB14/nested       16   0.536147    0.231717    1.893859    0.182619     0.072036     0.726639       0.718132 0.875000 0.968750          1.000000           0.868750
+    macfax+CB14/w1       16   0.536439    0.231865    1.908785    0.182718     0.072079     0.732497       0.718132 0.875000 1.000000          1.000000           0.868750
+Best observed round_loss (exploratory):
+             model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB12/w1       16   0.535388    0.231631    1.739945    0.182211     0.072128     0.717998       0.719954 0.875000 1.000000          1.000000           0.900000
+macfax+CB14/nested       16   0.536147    0.231717    1.893859    0.182619     0.072036     0.726639       0.718132 0.875000 0.968750          1.000000           0.868750
+macfax+CB12/nested       16   0.535675    0.231724    1.771399    0.182373     0.072111     0.714767       0.719021 0.875000 0.953125          1.000000           0.900000
+ macfax+CB12/w0.75       16   0.536060    0.231833    1.809556    0.182421     0.072113     0.727737       0.718088 0.875000 0.750000          1.000000           0.900000
+    macfax+CB14/w1       16   0.536439    0.231865    1.908785    0.182718     0.072079     0.732497       0.718132 0.875000 1.000000          1.000000           0.868750
+Best observed champ_loss (exploratory):
+             model  seasons  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy     top5   weight  game_temperature  champ_temperature
+    macfax+CB12/w1       16   0.535388    0.231631    1.739945    0.182211     0.072128     0.717998       0.719954 0.875000 1.000000          1.000000           0.900000
+macfax+CB12/nested       16   0.535675    0.231724    1.771399    0.182373     0.072111     0.714767       0.719021 0.875000 0.953125          1.000000           0.900000
+ macfax+CB12/w0.75       16   0.536060    0.231833    1.809556    0.182421     0.072113     0.727737       0.718088 0.875000 0.750000          1.000000           0.900000
+macfax+CB14/nested       16   0.536147    0.231717    1.893859    0.182619     0.072036     0.726639       0.718132 0.875000 0.968750          1.000000           0.868750
+  macfax+CB12/w0.5       16   0.537108    0.232252    1.904543    0.182799     0.072187     0.750621       0.720041 0.875000 0.500000          1.000000           0.900000
+Paired differences against each uncalibrated base:
+window mode              model  reference     metric     delta       low      high  seasons_improved
+  full loso macfax+CB12/nested macfax/raw  game_loss -0.005370 -0.009814 -0.001133                11
+  full loso macfax+CB12/nested macfax/raw round_loss -0.002158 -0.005335  0.000980                 9
+  full loso macfax+CB12/nested macfax/raw champ_loss -0.450823 -0.755660 -0.127439                12
+  full loso  macfax+CB12/w0.75 macfax/raw  game_loss -0.004985 -0.008518 -0.001406                12
+  full loso  macfax+CB12/w0.75 macfax/raw round_loss -0.002049 -0.004484  0.000287                 9
+  full loso  macfax+CB12/w0.75 macfax/raw champ_loss -0.412666 -0.660063 -0.151440                12
+  full loso     macfax+CB12/w1 macfax/raw  game_loss -0.005657 -0.009960 -0.001144                11
+  full loso     macfax+CB12/w1 macfax/raw round_loss -0.002252 -0.005444  0.000830                 9
+  full loso     macfax+CB12/w1 macfax/raw champ_loss -0.482277 -0.781980 -0.169158                12
+  full loso macfax+CB13/nested macfax/raw  game_loss -0.003795 -0.008229  0.000326                 8
+  full loso macfax+CB13/nested macfax/raw round_loss -0.001516 -0.004736  0.001473                 8
+  full loso macfax+CB13/nested macfax/raw champ_loss -0.284292 -0.599948  0.036080                11
+  full loso macfax+CB14/nested macfax/raw  game_loss -0.004898 -0.009759 -0.000301                 8
+  full loso macfax+CB14/nested macfax/raw round_loss -0.002165 -0.005205  0.000579                 8
+  full loso macfax+CB14/nested macfax/raw champ_loss -0.328363 -0.655134 -0.008567                 9
+
+Matched legacy vs corrected (full windows, championship loss):
+window    mode                  model     metric  seasons   legacy  corrected     delta
+  full forward efficiency+CB01/nested champ_loss        8 1.793164   1.858452  0.065288
+  full forward  efficiency+CB01/w0.75 champ_loss        8 1.907373   1.961900  0.054528
+  full forward     efficiency+CB01/w1 champ_loss        8 1.793164   1.858452  0.065288
+  full forward         efficiency/raw champ_loss        8 2.525400   2.522964 -0.002437
+  full forward     macfax+CB05/nested champ_loss        8 2.097509   2.132756  0.035247
+  full forward      macfax+CB05/w0.75 champ_loss        8 2.110184   2.090821 -0.019363
+  full forward         macfax+CB05/w1 champ_loss        8 2.099156   2.095464 -0.003692
+  full forward     macfax+CB12/nested champ_loss        8 1.682974   1.870105  0.187131
+  full forward      macfax+CB12/w0.75 champ_loss        8 1.697209   1.903774  0.206565
+  full forward         macfax+CB12/w1 champ_loss        8 1.653716   1.849165  0.195450
+  full forward     macfax+CB13/nested champ_loss        8 1.954736   1.986558  0.031822
+  full forward      macfax+CB13/w0.75 champ_loss        8 1.941039   1.956858  0.015818
+  full forward         macfax+CB13/w1 champ_loss        8 1.886887   1.926085  0.039198
+  full forward     macfax+CB14/nested champ_loss        8 1.588417   1.805724  0.217308
+  full forward      macfax+CB14/w0.75 champ_loss        8 1.662850   1.825363  0.162513
+  full forward         macfax+CB14/w1 champ_loss        8 1.566804   1.747726  0.180923
+  full forward             macfax/raw champ_loss        8 2.260519   2.175293 -0.085226
+  full    loso efficiency+CB01/nested champ_loss       16 1.874292   1.975042  0.100750
+  full    loso  efficiency+CB01/w0.75 champ_loss       16 1.939682   2.024649  0.084968
+  full    loso     efficiency+CB01/w1 champ_loss       16 1.874292   1.975042  0.100750
+  full    loso         efficiency/raw champ_loss       16 2.350941   2.363636  0.012695
+  full    loso     macfax+CB05/nested champ_loss       16 2.074793   2.046505 -0.028289
+  full    loso      macfax+CB05/w0.75 champ_loss       16 2.048271   2.061725  0.013454
+  full    loso         macfax+CB05/w1 champ_loss       16 2.112895   2.146499  0.033604
+  full    loso     macfax+CB12/nested champ_loss       16 1.733233   1.771399  0.038165
+  full    loso      macfax+CB12/w0.75 champ_loss       16 1.602874   1.809556  0.206682
+  full    loso         macfax+CB12/w1 champ_loss       16 1.661342   1.739945  0.078603
+  full    loso     macfax+CB13/nested champ_loss       16 1.969165   1.937930 -0.031236
+  full    loso      macfax+CB13/w0.75 champ_loss       16 1.969748   1.974179  0.004431
+  full    loso         macfax+CB13/w1 champ_loss       16 1.994582   1.958133 -0.036449
+  full    loso     macfax+CB14/nested champ_loss       16 1.702652   1.893859  0.191207
+  full    loso      macfax+CB14/w0.75 champ_loss       16 1.723232   1.941825  0.218593
+  full    loso         macfax+CB14/w1 champ_loss       16 1.681948   1.908785  0.226837
+  full    loso             macfax/raw champ_loss       16 2.242941   2.222222 -0.020720
+  full forward               CB01/raw champ_loss        8 1.926137   1.968912  0.042774
+  full forward               CB05/raw champ_loss        8 2.156618   2.173149  0.016532
+  full forward               CB09/raw champ_loss        8 1.676856   1.949447  0.272591
+  full forward               CB12/raw champ_loss        8 1.596720   1.850069  0.253349
+  full forward               CB13/raw champ_loss        8 1.917368   1.972214  0.054846
+  full forward               CB14/raw champ_loss        8 1.587592   1.833874  0.246282
+  full forward               CB15/raw champ_loss        8 1.632627   1.897598  0.264971
+  full    loso               CB01/raw champ_loss       16 1.856761   1.933250  0.076489
+  full    loso               CB05/raw champ_loss       16 2.060656   2.105971  0.045314
+  full    loso               CB09/raw champ_loss       16 1.679954   1.911306  0.231352
+  full    loso               CB12/raw champ_loss       16 1.629783   1.804316  0.174532
+  full    loso               CB13/raw champ_loss       16 1.981993   2.041458  0.059465
+  full    loso               CB14/raw champ_loss       16 1.668211   1.876883  0.208672
+  full    loso               CB15/raw champ_loss       16 1.657872   1.860858  0.202985
+
+Tilted sampler check:
+       max_error  champ_error
+count  24.000000    24.000000
+mean    0.008720     0.003945
+std     0.001342     0.001410
+min     0.006146     0.001928
+25%     0.007904     0.003073
+50%     0.008758     0.003690
+75%     0.009418     0.004922
+max     0.011099     0.007022

@@ -1,0 +1,18 @@
+{
+  "cutoff_sha256": "58accbd7a6720144e10664ad28e9679566829a23cb30295387b6e2a46467324e",
+  "known_differences": [
+    "mask-derived national averages instead of historical BPR/national settings",
+    "paired verified D1 boxes only",
+    "no elevation or BPR prior",
+    "WAB fixed documented fallback HCA and sigma",
+    "adjusted four factors initialized from national baselines",
+    "FFI uses current MacFax weights and research adjusted factors",
+    "replayed SOS and WAB use the same in-memory cutoff opponent ratings"
+  ],
+  "macfax_pure_replay_sha256": "e35b88ed4873d1aef72f7a6bd77503bda7bb2e53f912d95045b533e14029d333",
+  "publications": [
+    "ratings/strict_rating_prototype.csv",
+    "ratings/legacy_date_replay.csv"
+  ],
+  "status": "research_prototype_v3_parity_not_assumed"
+}

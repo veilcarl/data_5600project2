@@ -1,0 +1,1779 @@
+{
+  "canonical_artifacts": [
+    {
+      "bytes": 2098967,
+      "path": "data/raw/phase5_expansion_v1/ap/independent_ap_predictors.csv",
+      "sha256": "3ada7ebfd10ae5e2feacaa47d46c3e405199457c64b28bc0b76d6637a9550af0"
+    },
+    {
+      "bytes": 18377,
+      "path": "data/raw/phase5_expansion_v1/brackets/announced_evidence.json",
+      "sha256": "526707705a3cad889a591dce708431394acfd84049965604cccf4fa7ea315f51"
+    },
+    {
+      "bytes": 44752,
+      "path": "data/raw/phase5_expansion_v1/brackets/announced_identity.csv",
+      "sha256": "73cfa481958f5a1ec158697e66b6c69952df84985034f45b0564aade5096014d"
+    },
+    {
+      "bytes": 111931,
+      "path": "data/raw/phase5_expansion_v1/brackets/announced_nodes.csv",
+      "sha256": "4c84a771832f94348efb3093ea14b6c6954dc905541b696962c9747d1e06abaa"
+    },
+    {
+      "bytes": 93150,
+      "path": "data/raw/phase5_expansion_v1/brackets/announced_sites.csv",
+      "sha256": "3ac897ec5e558451e29b5bb424e7137268b2a48697b29d250213442144d26604"
+    },
+    {
+      "bytes": 136449,
+      "path": "data/raw/phase5_expansion_v1/brackets/announced_teams.csv",
+      "sha256": "61866083cf02020ab075cba2b0f3cac0b5c5c59096aaa54e2963ee0014a0e518"
+    },
+    {
+      "bytes": 299,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2009.json",
+      "sha256": "01398661b45bfd082eab370fc11bce36b63145182d1ec2694232f1c87aa42fc9"
+    },
+    {
+      "bytes": 846009,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2009.pdf",
+      "sha256": "1fef8ac936dc9b8ed6db3cdd7316a8803a10ee2c4bfcebeae6abea9cac2efda6"
+    },
+    {
+      "bytes": 247,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2011.json",
+      "sha256": "31519662966c0da59ecb1d6e039294ea9a83cf2f1ab961856e1590487173479c"
+    },
+    {
+      "bytes": 318,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2012.json",
+      "sha256": "d114813fc438c3c225cb745d51d06155ba2c5883e840fd3a5c23b2b4cfa5fc7a"
+    },
+    {
+      "bytes": 6295722,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2012.pdf",
+      "sha256": "99b5680723b8d3fe36022c5ff78d8b39ed8ad23b366dd5d3b4fd8323078628fa"
+    },
+    {
+      "bytes": 333,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2016.json",
+      "sha256": "ad584bc48d20d7de07f9c45ed53d2c3619e535af072a57550749e61e47776b02"
+    },
+    {
+      "bytes": 155262,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2016.pdf",
+      "sha256": "6d2c7f5e5bd274237796c1d585edfabd0977d757f14046f4cc1097cd0f57dad1"
+    },
+    {
+      "bytes": 331,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2017.json",
+      "sha256": "58303a4ce2b28b67d948393919043a3acf40ce4b2a42331a6a576e42fd4246b6"
+    },
+    {
+      "bytes": 131932,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2017.pdf",
+      "sha256": "c486f581368caa663e96efdf15dc75771153d30e21d2e6ad0bb439d9684c8e36"
+    },
+    {
+      "bytes": 290,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2018.json",
+      "sha256": "92f016fcc801fdd957a7f234ea99c601704ad81af820bdd0eba130fd87e0d26f"
+    },
+    {
+      "bytes": 100704,
+      "path": "data/raw/phase5_expansion_v1/brackets/documents/2018.pdf",
+      "sha256": "c6ef51d05013749ae0fe4c340561baba0914b8f317fca9852e49c2ba71fc1eac"
+    },
+    {
+      "bytes": 10111090,
+      "path": "data/raw/phase5_expansion_v1/cutoff/eligibility.csv",
+      "sha256": "58accbd7a6720144e10664ad28e9679566829a23cb30295387b6e2a46467324e"
+    },
+    {
+      "bytes": 64346,
+      "path": "data/raw/phase5_expansion_v1/cutoff/same_day_evidence.csv",
+      "sha256": "2c301dc55eb2282e1c307f5082181850e12ebffddec3cdf61a672a0e3e089805"
+    },
+    {
+      "bytes": 396108,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/bracket_seed_paths.csv",
+      "sha256": "452ec96a03ba704d4ec8a006d0fd9311abeff89f8005ae4b55ffc65fa10765a4"
+    },
+    {
+      "bytes": 175211,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/bracket_slots.csv",
+      "sha256": "9964f514d06e1b7cd5c71bd8c71e62df6908b845446653abbaab8b73139944b3"
+    },
+    {
+      "bytes": 61614,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/bracket_teams.csv",
+      "sha256": "4e262f92b7ea7a657aedd9217fee26090fc6a6633feea6da08b42a78fa9af400"
+    },
+    {
+      "bytes": 1235648,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/coach_features.csv",
+      "sha256": "3af912bfa4fc1650111fc0e753674393aef93e577de30e9dda8ffa7568cdb9d1"
+    },
+    {
+      "bytes": 851,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/coach_independent_pilot_comparison.csv",
+      "sha256": "83ce3d1f5cc4968e18030c2c6826f613b17ac7c27fe30126e87201e25f4e5c7d"
+    },
+    {
+      "bytes": 855,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/conference_administrative_evidence.csv",
+      "sha256": "94a4b8efe104c6b80b0e9abdd2ca795de51cf8023c2d9ce63b8319a6d0ae40d7"
+    },
+    {
+      "bytes": 11609,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/conference_crosswalk_validation.csv",
+      "sha256": "92227cf7d360784acd77586c608980f12f8fbf8f6d5e9b09f7dfe3c39e187cbf"
+    },
+    {
+      "bytes": 375153,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/conference_event_reconciliation.csv",
+      "sha256": "b16fe6beb5e82d3c55ca991dbc8a6a14600dd0990965c927b3e441c700acbb2b"
+    },
+    {
+      "bytes": 41600,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/conference_season_status.csv",
+      "sha256": "79ae6848a558125cc16b042f4c29a1544d708745bacd6608d1486c4c1d566d48"
+    },
+    {
+      "bytes": 588252,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/conference_team_features.csv",
+      "sha256": "f0b313788436a08539bd020a6f29c40da727a089eff97a16a539856294a1f016"
+    },
+    {
+      "bytes": 6657,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/dataset_file_inventory.csv",
+      "sha256": "1b852cf916435ed6f967ec36110cb8b1661e684a593fb4f5831ffa136c595e40"
+    },
+    {
+      "bytes": 33,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/dataset_missing_values.csv",
+      "sha256": "ffe41662ff3866f10ed37df83fd3869d8bc759acef75dcbbcb3166be1837cc28"
+    },
+    {
+      "bytes": 11201,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/dataset_season_inventory.csv",
+      "sha256": "620ac775fcfdcb29236493a930936fc85f4d0102638cf154f51d74f3948c603c"
+    },
+    {
+      "bytes": 3253,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/inspection/2026.json",
+      "sha256": "1f23f3ffb92b6dce262b417db721e50ee6ff2c70299339d69c13a0f19bf87346"
+    },
+    {
+      "bytes": 8745056,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/macfax_game_reconciliation.csv",
+      "sha256": "2bafa47fd477b7f4f3716e35e34f46cae73ab1875254e9eb4e6b79a65bc8707c"
+    },
+    {
+      "bytes": 1335428,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/consensus_features.csv",
+      "sha256": "059c3b5ea5449b121de1490ea265d1956d6e9284adc4f2b176b4c9b5ae48674d"
+    },
+    {
+      "bytes": 32676,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/system_all_edition_presence.csv",
+      "sha256": "3638a91621a8894253bf44dc09e7d657835666963ba9dd64d57a53b5f9f59589"
+    },
+    {
+      "bytes": 13710,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/system_continuity.csv",
+      "sha256": "832a4e4775895271307424c27c1c09e352d6ee3add8472fe7fb73071beefcd8a"
+    },
+    {
+      "bytes": 58616,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/system_snapshot_coverage.csv",
+      "sha256": "faa9adc3b112bf0dd92660b92a924a619954a3420c3bdcf511f3ff8f5634bab6"
+    },
+    {
+      "bytes": 558257,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2005.csv",
+      "sha256": "e75f1e35326c1ac1419f5cdceadcc774994a929c54dc33c7ba08c69fc910634b"
+    },
+    {
+      "bytes": 531889,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2006.csv",
+      "sha256": "3d2c108836a161f36ada775d1c01dd5f360e515bac259449dda9fcf4b4e3dbfe"
+    },
+    {
+      "bytes": 627756,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2007.csv",
+      "sha256": "69755612eeb94c6a9963c0310e3eef93cf8bcc79a18a6640e47dd275f94ccb27"
+    },
+    {
+      "bytes": 822437,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2008.csv",
+      "sha256": "2b8c500a4810aba8ca7ee248166a1385deb9b8c53c43155696c65f492abd9039"
+    },
+    {
+      "bytes": 832533,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2009.csv",
+      "sha256": "c2a25acfc7e8845917822d5092209a5d993d4361cef8c2567fba77ba9450bb25"
+    },
+    {
+      "bytes": 857957,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2010.csv",
+      "sha256": "afe5b77f7acdb48c97da0af99b8252f24a4458f7e6f96dced9bb227c359309f5"
+    },
+    {
+      "bytes": 860167,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2011.csv",
+      "sha256": "613647b0140dfed49ba58ed3039488868cd052d8df9f2d6a0ec580d147aa2640"
+    },
+    {
+      "bytes": 985902,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2012.csv",
+      "sha256": "06ba3ad344093c0b0b8813e80a6e43884a2c854118b11b1c89a53c9d9392bb99"
+    },
+    {
+      "bytes": 1079173,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2013.csv",
+      "sha256": "c0c4a1e55a91a8e090268207308f7582fa778878dac3284b6d0ca4cc8e1244a7"
+    },
+    {
+      "bytes": 1050042,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2014.csv",
+      "sha256": "7bf5ef8f05a5e5f2df4837670fef58c94e71963ea48b3428081526eceecc9f24"
+    },
+    {
+      "bytes": 967078,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2015.csv",
+      "sha256": "70c00b9542c5f9d252301a1fe966ffe26f4d2519f5cd4f077c265288ed56a7b5"
+    },
+    {
+      "bytes": 1048508,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2016.csv",
+      "sha256": "93c5e22ed247d177b3c2334352d654e74248e977ebfe3e5271064377a98af342"
+    },
+    {
+      "bytes": 1153404,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2017.csv",
+      "sha256": "6103010661536deaa1f71ab17f33759a74d08791fb4400752b34acbc63b66eac"
+    },
+    {
+      "bytes": 1071350,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2018.csv",
+      "sha256": "70ecd4d88d154eb3e4f05600ce55447ab6c0fe4f0307ed273ac418565d45d037"
+    },
+    {
+      "bytes": 1145079,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2019.csv",
+      "sha256": "fd4e2e3ae7b2838838a4839ca9da3b848e26fb3af484a75c0071552bcfeb7ee2"
+    },
+    {
+      "bytes": 683177,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/massey/systems/2021.csv",
+      "sha256": "51e1e34c250e58000de142a69c369b06989c405d4e60e1744807c7458d6d2707"
+    },
+    {
+      "bytes": 5344879,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/regular_game_facts.csv",
+      "sha256": "4e0bd04d4156f0101cb7b7a00d376d55d72a17c868d4f9364bfdb5fa4cf47bca"
+    },
+    {
+      "bytes": 304226,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/team_box_fill_candidates.csv",
+      "sha256": "7539b7fbe8d7f4c2eff2fe33931299cdfca407482aedd8ec76f6aa313a776126"
+    },
+    {
+      "bytes": 441979,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/team_crosswalk.csv",
+      "sha256": "29fc99ec60d56c5e276b3829471fba7b0c2d7d53c6ca0b26fa6ff3fa5cf27d8d"
+    },
+    {
+      "bytes": 290773,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/team_crosswalk_schedule_validation.csv",
+      "sha256": "b237444507bf142aea488e78d878f070c9529ce48f599f1c55fb2582de948190"
+    },
+    {
+      "bytes": 102,
+      "path": "data/raw/phase5_expansion_v1/kaggle/2026/unlinked_kaggle_d1_memberships.csv",
+      "sha256": "23b52305c75fc5078801d48124cdef03a993932907f831d932c2ea810a555fc9"
+    },
+    {
+      "bytes": 3082,
+      "path": "data/raw/phase5_expansion_v1/pilots/coach_selection_features.csv",
+      "sha256": "e8cb5209632615280a1c9a9cf71314bb2606416930d6461628d0efad6c0ba552"
+    },
+    {
+      "bytes": 418,
+      "path": "data/raw/phase5_expansion_v1/pilots/conference_followup.csv",
+      "sha256": "29b7973e7edc1f2e8f233b868a546fe5dc720762021ca80a88bc96f8e953ea12"
+    },
+    {
+      "bytes": 573501,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2005.csv",
+      "sha256": "2c0823a8f20fac276162da8ed65d984c65d3f83e5feaa535cd384a7d4239dab1"
+    },
+    {
+      "bytes": 542523,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2006.csv",
+      "sha256": "10d8a0c0c780a5beccfec7ba536d9882bb0dae3e81e85118662858efcb09e051"
+    },
+    {
+      "bytes": 547034,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2007.csv",
+      "sha256": "d7d3f65f61250b10be64ea617a052cfc03f1c9fce0ee0395b3fc6b3c42879933"
+    },
+    {
+      "bytes": 556997,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2008.csv",
+      "sha256": "c0834748aeb908726ef2a7d8a4a3aca14c3a85d4ed2bc12e46cae8084e2ec8a6"
+    },
+    {
+      "bytes": 561821,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2009.csv",
+      "sha256": "03e80d2c525feb4b317de71319deccb43b6652fcaabc39075b9e8dc02561e743"
+    },
+    {
+      "bytes": 568009,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2010.csv",
+      "sha256": "8406b6ecd98139cfd8a74ace7dd9c1ce6976384f96e6be9a6f4681fb3da74e6d"
+    },
+    {
+      "bytes": 559252,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2011.csv",
+      "sha256": "523f1d1a155426459407a144f6912bd89be2cb2fe7acdb42034b0cc55e1905c2"
+    },
+    {
+      "bytes": 557647,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2012.csv",
+      "sha256": "50d61576de95ac6a6149fda9fc1df9cdeb2a0da9798066593f9164a0ef322d8d"
+    },
+    {
+      "bytes": 561075,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2013.csv",
+      "sha256": "23310c035b108b36e21d8fece046ae9d3440a82d3786abcd4c4df145749e79c7"
+    },
+    {
+      "bytes": 576441,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2014.csv",
+      "sha256": "7d16d92556320f2ce0ff4958b8c1808c22746395cd2fafec9623912916ab4b76"
+    },
+    {
+      "bytes": 579874,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2015.csv",
+      "sha256": "1984485cefbe1a85793bb6f74745021f5ec7a0862612d6f9dbf3911bc797583e"
+    },
+    {
+      "bytes": 579017,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2016.csv",
+      "sha256": "f88a4c041abbc518bb3b4781b87b9186d288db77a4494ee927025494f7cbc1a0"
+    },
+    {
+      "bytes": 584456,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2017.csv",
+      "sha256": "8269e65e7675575c42543f2da31b1b5998e4522f16b3918c83d03ddeeedb076a"
+    },
+    {
+      "bytes": 569385,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2018.csv",
+      "sha256": "2b3da2647e15d4d1072cbdda0d6fb27b4dd633e920ea1ab093c7a621db93629e"
+    },
+    {
+      "bytes": 550145,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2019.csv",
+      "sha256": "c64ea5be90891e2fc2bcd8c6d97a148c6035cf9317df6dc633dc03a7c0a5e1b6"
+    },
+    {
+      "bytes": 549202,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2020.csv",
+      "sha256": "f2dabd8d165a11ba31665b046625819c6d3096531e2648bf4acfe279cb718416"
+    },
+    {
+      "bytes": 565051,
+      "path": "data/raw/phase5_expansion_v1/player/inputs/2021.csv",
+      "sha256": "a69b456e6c49a6ff2bb85fd8ea1fb3a4b14bb811ee476831a20be037111fc4be"
+    },
+    {
+      "bytes": 206,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2005_rows.csv",
+      "sha256": "77de2e273cbef26a124ae0932ec8f83a9be6b0faeb651c18cff26a37e53b630f"
+    },
+    {
+      "bytes": 68745,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2005_sides.csv",
+      "sha256": "5829ca5d3f890ca8faef8bdb86b44438e3089784d648cd752e4ac96c973f21ce"
+    },
+    {
+      "bytes": 123,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2006_rows.csv",
+      "sha256": "8082e99f4312ff97e9c70b34311e2aeca85bc2d3547cd52f63449f902fef7eb2"
+    },
+    {
+      "bytes": 32940,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2006_sides.csv",
+      "sha256": "f579df2f1aef99f55ee6c9eb428492e2cdc913a42fa5b22b7f8ed7071162dc4c"
+    },
+    {
+      "bytes": 167,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2007_rows.csv",
+      "sha256": "a034c497cadb18a7110c1d6c362d02e6a53e68c34367bc17f3c41dfefab17e0c"
+    },
+    {
+      "bytes": 39537,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2007_sides.csv",
+      "sha256": "c040a2c54a826a1567fc878b98778a6f951cfa7af88c665fdbd65d6a32885934"
+    },
+    {
+      "bytes": 212,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2008_rows.csv",
+      "sha256": "3e91a7f84fcc8900d327293372ef2db4a76e69fd7c17740c4ffda2ba432d357c"
+    },
+    {
+      "bytes": 16497,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2008_sides.csv",
+      "sha256": "a50e366285ba59a5d3f68b7591cfa1a3291f3cb28a6b3492e3fdf59432e93786"
+    },
+    {
+      "bytes": 123,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2009_rows.csv",
+      "sha256": "1ca479ac4b0b001f4c38a1c41668795700cbe192e84fb747a7be86144ccf98ac"
+    },
+    {
+      "bytes": 13632,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2009_sides.csv",
+      "sha256": "97b593ab3605a4ad0d85d396e7c11023ca33f26286b9724059034a41a04bdded"
+    },
+    {
+      "bytes": 79,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2010_rows.csv",
+      "sha256": "759658b4cbfbe3793bf277dd8d4405cbaae2fe7db875ed07d8f46e18b4dc6007"
+    },
+    {
+      "bytes": 12328,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2010_sides.csv",
+      "sha256": "08fb40ba0c3e1ca12e8beb14ba0e1d49a499b1c955b9195ae5258e155494d0dd"
+    },
+    {
+      "bytes": 79,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2011_rows.csv",
+      "sha256": "759658b4cbfbe3793bf277dd8d4405cbaae2fe7db875ed07d8f46e18b4dc6007"
+    },
+    {
+      "bytes": 7396,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2011_sides.csv",
+      "sha256": "0bd6625e4721b807aac7b077521fb9fcd7d8e64291b55519c8544d0f7ced6891"
+    },
+    {
+      "bytes": 79,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2012_rows.csv",
+      "sha256": "759658b4cbfbe3793bf277dd8d4405cbaae2fe7db875ed07d8f46e18b4dc6007"
+    },
+    {
+      "bytes": 72611,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2012_sides.csv",
+      "sha256": "87fbe2d78708508f01f884a1b81837974fbdb379fc11b81e6e67589992363ff7"
+    },
+    {
+      "bytes": 79,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2013_rows.csv",
+      "sha256": "759658b4cbfbe3793bf277dd8d4405cbaae2fe7db875ed07d8f46e18b4dc6007"
+    },
+    {
+      "bytes": 75886,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2013_sides.csv",
+      "sha256": "01f260e96682b83e1eec991bbeabf7240010c454490a25b3dc761b90799ab0fa"
+    },
+    {
+      "bytes": 337,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2014_rows.csv",
+      "sha256": "9939729ce9d22a7f09f038ba256bc878c1fcdcf82128dd726fb671c8dde11940"
+    },
+    {
+      "bytes": 3178,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2014_sides.csv",
+      "sha256": "73573a5aaa780c7df9e19bef1f5751c1cd64a4431877d966756920110e13fd4e"
+    },
+    {
+      "bytes": 122,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2015_rows.csv",
+      "sha256": "9bcb0bafbc08df83d28d9eda3df612a6c3da3dcf7276ba3abb67cea05f9e8ad0"
+    },
+    {
+      "bytes": 2543,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2015_sides.csv",
+      "sha256": "e6a381a5b54bc06386a07302483d167faa99fc1ebae424101de1eb82830f2444"
+    },
+    {
+      "bytes": 604,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2016_rows.csv",
+      "sha256": "e1e6beb68b32514e5edcfc44c7e53fe60587302de853d6504d3aa450972d6ace"
+    },
+    {
+      "bytes": 5629,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2016_sides.csv",
+      "sha256": "137a032f0d518a16f2257f9e50a7b932b4126c906dc39c20734680aea824aa65"
+    },
+    {
+      "bytes": 165,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2017_rows.csv",
+      "sha256": "04457615943b4fd934dd887f01036518f36249cdff78c5fdc2e92b2e8e0b2a1a"
+    },
+    {
+      "bytes": 5765,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2017_sides.csv",
+      "sha256": "e667dce66b1cf913af8105fa459f95617f17ade6960f1f9d8e79c2867bf09698"
+    },
+    {
+      "bytes": 616,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2018_rows.csv",
+      "sha256": "7b030f3a55cfc553942a256cbd273ff713512303dfaddb01a0f3bd8154c2a0cc"
+    },
+    {
+      "bytes": 28110,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2018_sides.csv",
+      "sha256": "31b40b1a658d07b238c63b94192ca7f30793ad1e96b420a7808aa0647e84ec55"
+    },
+    {
+      "bytes": 124,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2019_rows.csv",
+      "sha256": "600ce7241994d3533c1ffb1e2234da1c132cd12e1dece83f4f44e3ad3178ffb0"
+    },
+    {
+      "bytes": 56484,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2019_sides.csv",
+      "sha256": "5772544d2071d3c0c7d0f352023e019a44048227a32bbb5e13af66d83d2301ab"
+    },
+    {
+      "bytes": 924,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2020_rows.csv",
+      "sha256": "82b000fa2f7ffca85199efbc621420d7981478d3d335ebec1be579263e08d2f4"
+    },
+    {
+      "bytes": 66685,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2020_sides.csv",
+      "sha256": "bd76bc6c8b3cebcecba11cef40873efbcea066b3c43078e39857623d224fb854"
+    },
+    {
+      "bytes": 79,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2021_rows.csv",
+      "sha256": "759658b4cbfbe3793bf277dd8d4405cbaae2fe7db875ed07d8f46e18b4dc6007"
+    },
+    {
+      "bytes": 42471,
+      "path": "data/raw/phase5_expansion_v1/player/quarantine/2021_sides.csv",
+      "sha256": "b6982d78a9a65c5df95d561ded530c3df7209d27d51a1f05f8193c2e2f3e513b"
+    },
+    {
+      "bytes": 529198,
+      "path": "data/raw/phase5_expansion_v1/player/team_player_quality_coverage.csv",
+      "sha256": "30f38278b057c281e059ede518a61372f4ac32cbf921f88d1f101a7a583e5bbc"
+    },
+    {
+      "bytes": 1344458,
+      "path": "data/raw/phase5_expansion_v1/player/team_player_quality_features.csv",
+      "sha256": "44a4f105fcae3c5b659b7e7d09432c9b422212f549f580345b4d32f319f114d3"
+    },
+    {
+      "bytes": 1255335,
+      "path": "data/raw/phase5_expansion_v1/ratings/legacy_date_replay.csv",
+      "sha256": "6e373c9e2e1571270f2edf3dabd49e99d6dbf6c1c6fba0230476cfb5e35b53d6"
+    },
+    {
+      "bytes": 1254992,
+      "path": "data/raw/phase5_expansion_v1/ratings/strict_rating_prototype.csv",
+      "sha256": "4bd81c475f93e6f963fe0f2a2cc68bc6e71ffd1309464ed93cf7bf2b7d7a885e"
+    },
+    {
+      "bytes": 3169083,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2005.jsonl.gz",
+      "sha256": "836310c5ced754d7c7562c4fb9cbfaa47e91db658c387cb16180609e5f794225"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2005.jsonl.manifest.json",
+      "sha256": "cddf777756ef2c2083f1959d920f61ea41599352b3a6f3aa009fe9218075c91b"
+    },
+    {
+      "bytes": 4541794,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2006.jsonl.gz",
+      "sha256": "3fd80de5af90b65070b25dfaa18a91a39ed3dcb93f74965268b29ca29b4f6ae0"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2006.jsonl.manifest.json",
+      "sha256": "e0e612c85b154db54a222598b596592ae56677574cc56f3e9c71d6b2e43712c2"
+    },
+    {
+      "bytes": 5249876,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2007.jsonl.gz",
+      "sha256": "b3bdbd9aa373a1ffb00421ec50d1fdee8e5b2ece9d47c9c3f277188827d2b6ed"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2007.jsonl.manifest.json",
+      "sha256": "a898ffc6dd4938c6550026bc84446bb5fb656b01ec65a29cd169993aca1b3c73"
+    },
+    {
+      "bytes": 6488894,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2008.jsonl.gz",
+      "sha256": "a258ae829a8fc103fd8485cd01982e29af231ca347afb6f8641fb1eabb3f91db"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2008.jsonl.manifest.json",
+      "sha256": "450fe2956b7eba28eb10863d6742597f8b9be2d3a2ffe717f71830826691dc9a"
+    },
+    {
+      "bytes": 7506120,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2009.jsonl.gz",
+      "sha256": "d91006dcbe2000d1e76cd095c4edaaedacb4befcbe3a62d8105a07f8fde80460"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2009.jsonl.manifest.json",
+      "sha256": "38ee53dfd52312ba39e66404a3ffeb9568c873d958d2fbd5c84a69b45ecd9120"
+    },
+    {
+      "bytes": 7766775,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2010.jsonl.gz",
+      "sha256": "468ed6c9465e9d86ca37a9aadcddcbb5ff75e7eee90bdec403a7c4dbc5840103"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2010.jsonl.manifest.json",
+      "sha256": "b26ddd4c3abe29d35c5368d5d2fe9dbc63449989ebf6a7cc14c1cff4d411def1"
+    },
+    {
+      "bytes": 7488794,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2011.jsonl.gz",
+      "sha256": "b3fd3571169545c23b8b65691bfca3bdf40049cf6a87a5917b77eaf78ec0e6cd"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2011.jsonl.manifest.json",
+      "sha256": "8f84e1ab15e65a3854cabf6dc197eb1b3163460abeafaa48dd694380acca58b8"
+    },
+    {
+      "bytes": 6664259,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2012.jsonl.gz",
+      "sha256": "6fd4968efc6cedd1e04b6c2916ce0803c9f91a11728e4e27a0b8b556485d4d61"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2012.jsonl.manifest.json",
+      "sha256": "98b246efe560f24c0b8f9f3ad5d426e7a36100333f17093848f6231da73982da"
+    },
+    {
+      "bytes": 7083296,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2013.jsonl.gz",
+      "sha256": "301fe3bd52cb195d86247fba0980077ce3f719bed2d42b08565fc9883956f57b"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2013.jsonl.manifest.json",
+      "sha256": "f865cddc765f822959c4e5d8607c6d45226ba67b7f317ab1df9aa5b2d7deeba0"
+    },
+    {
+      "bytes": 9227308,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2014.jsonl.gz",
+      "sha256": "81b056ed97d11c7dd6557e7eb403ff5b561a5f7bfc6e44b7bcf79d3afa14aca6"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2014.jsonl.manifest.json",
+      "sha256": "ef2c1e3db0a8eed7d64369e0ce337a1f33672b8583c6a33ed8bcc67415191bca"
+    },
+    {
+      "bytes": 9207337,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2015.jsonl.gz",
+      "sha256": "f78565092b5fd1fc75763519a4a963a0cf7dbd008d894e396255a8db3888a647"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2015.jsonl.manifest.json",
+      "sha256": "e3985fd1115a59918298918a76c48641aa38b05e3472e45a193a44b917424f41"
+    },
+    {
+      "bytes": 9704867,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2016.jsonl.gz",
+      "sha256": "5ecda11db4c9d3bbeeb1816b4cd8f176340ce825e548341216deaffa3cb34bba"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2016.jsonl.manifest.json",
+      "sha256": "e0642f7066e48b52ab98e5df7b4daaa8ca66e20b3db2fc323a21c7a7a64969b3"
+    },
+    {
+      "bytes": 9812829,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2017.jsonl.gz",
+      "sha256": "bb495d468d44140405ece09aaf221a6e27e037d900defcde5ac261ce362b7f5c"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2017.jsonl.manifest.json",
+      "sha256": "01b27f8d213d124b5dbb83b126adb6a486453760fe741ff50090e76ef1bfeedf"
+    },
+    {
+      "bytes": 9892693,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2018.jsonl.gz",
+      "sha256": "dfb8215e42123396c0b9036a9d24a7fff249265a7c70fecaa207abd27e0a7cda"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2018.jsonl.manifest.json",
+      "sha256": "6d8920a85692304a27c0c56b30f83e1cc099617e390237399d68f0a1ed05054e"
+    },
+    {
+      "bytes": 9808953,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2019.jsonl.gz",
+      "sha256": "c91be18533822ac86ba88d0b98e7902d72e02c046695abc916446a4961ef1f63"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2019.jsonl.manifest.json",
+      "sha256": "9aa12b2fd52f506bccbb3a79223de1a9d57f1f60ec27891b9651086b4e5d81b4"
+    },
+    {
+      "bytes": 7423173,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2021.jsonl.gz",
+      "sha256": "4887572b9218a3c63cba5ea951e79dc128c72e4504b6d3b2de4e85c555b4ed9a"
+    },
+    {
+      "bytes": 246,
+      "path": "data/raw/phase5_expansion_v1/scoring/archive/2021.jsonl.manifest.json",
+      "sha256": "85e2c744a7292b25df4ce21844f21f67cde10f7e9b3800b779008ad024c4a1ea"
+    },
+    {
+      "bytes": 48290,
+      "path": "data/raw/phase5_expansion_v1/scoring/coverage_by_conference.csv",
+      "sha256": "7616d9ed154f1ef5603822c6254db9a85c0561758c712a5949a5ce0110b4d121"
+    },
+    {
+      "bytes": 48299,
+      "path": "data/raw/phase5_expansion_v1/scoring/coverage_by_opponent_conference.csv",
+      "sha256": "afc0d2f0f0e926547f2a66076f9ba07801b817cb42b92edd21003e27a7cfb635"
+    },
+    {
+      "bytes": 447150,
+      "path": "data/raw/phase5_expansion_v1/scoring/coverage_by_opponent_id.csv",
+      "sha256": "2e991bf02bd490fa03422e82735b31467c963d7710ce1938c0f306007dc5433a"
+    },
+    {
+      "bytes": 710407,
+      "path": "data/raw/phase5_expansion_v1/scoring/coverage_by_physical_venue.csv",
+      "sha256": "e5b1749f1908020c503b0460d76b22b3e7bed31c14fdc644b8d939071555feab"
+    },
+    {
+      "bytes": 2246,
+      "path": "data/raw/phase5_expansion_v1/scoring/coverage_by_provider.csv",
+      "sha256": "9ee9ea0318d4f07d6b59f1b5c28199577fbdbadc467b84af36da4b758736f1b2"
+    },
+    {
+      "bytes": 5023,
+      "path": "data/raw/phase5_expansion_v1/scoring/coverage_by_site.csv",
+      "sha256": "4385e267bcdf1c804d12ec0c92e950079346cace4c4e654c01deee1e3c049ab7"
+    },
+    {
+      "bytes": 4753184,
+      "path": "data/raw/phase5_expansion_v1/scoring/game_physical_venues.csv",
+      "sha256": "5d115a158507235db12a5094f742e7fc2c4b7a8b802a39736ca5417998ab96df"
+    },
+    {
+      "bytes": 17215800,
+      "path": "data/raw/phase5_expansion_v1/scoring/game_scoring_coverage.csv",
+      "sha256": "930ccdeaf55e9825430905c2fd942c4b616448acfb0f3358519c56dea34b053a"
+    },
+    {
+      "bytes": 3062738,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2005.jsonl.gz",
+      "sha256": "004b1f6dac5f138630de2c1be7c7947a7129ad66de639d8bf83c7b5d17f3416d"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2005.jsonl.manifest.json",
+      "sha256": "b04cacfc425fcd0e3692182998d27a61b13aad067ac3faa81438bff3c3ae9b1e"
+    },
+    {
+      "bytes": 4408666,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2006.jsonl.gz",
+      "sha256": "5974076ca7356196b150a925899c966e7995620e0dc56bd7c3585dda9635bd23"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2006.jsonl.manifest.json",
+      "sha256": "d3d544b8b7961a285c4cedb7f34ba221a4eb6b35f2c9f795707826383e506cbb"
+    },
+    {
+      "bytes": 5138942,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2007.jsonl.gz",
+      "sha256": "c3722e1ca88a6c55f37ad35a9e1491cf2d9652e4110255be2069fcb45c34f998"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2007.jsonl.manifest.json",
+      "sha256": "9f4d2394b84d0418cdf55d36a10cc62c42aa2323eda5fc0838d5f611d14853a5"
+    },
+    {
+      "bytes": 6355780,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2008.jsonl.gz",
+      "sha256": "cef79dc71b363c98310b88b2b87d6009892b293f94069875baf2b8a73f57eeed"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2008.jsonl.manifest.json",
+      "sha256": "f00576da45195753610dae00e6ac49e7f81c68cc5a21167c22cf4941009dc2bb"
+    },
+    {
+      "bytes": 7377817,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2009.jsonl.gz",
+      "sha256": "b084bba2c3bbb4e2f575ccf964b8052c05d843063426a5a7753f2e96c698519b"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2009.jsonl.manifest.json",
+      "sha256": "5da0aa9d4203797f6106770381228851934b502e1e177a73d4748ea8dc6f7c98"
+    },
+    {
+      "bytes": 7599322,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2010.jsonl.gz",
+      "sha256": "85592b058e4d0f21975e4639684b3186396e56a83c8542e960750e09b7110bf4"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2010.jsonl.manifest.json",
+      "sha256": "baf4368195845aebf6c8dc5ce2ebb0aff9802ebd420038a03a4f379d3b9dec3e"
+    },
+    {
+      "bytes": 7295203,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2011.jsonl.gz",
+      "sha256": "3861d412a1a669c418d94df23f99d101bb255499d40959b803f410c6d8633f75"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2011.jsonl.manifest.json",
+      "sha256": "f416f604d8afb3ed232cd8f6067951cb73e87cf6e2ba55ea6873416d66d26c1e"
+    },
+    {
+      "bytes": 6470412,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2012.jsonl.gz",
+      "sha256": "30f15f4e35ef2bea1d0383e812deabf92d7072ebee74d78c3bce0563756fee55"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2012.jsonl.manifest.json",
+      "sha256": "8f625f39d9886e57fb30a1d551511371a605a5f1e15a4fb9ea5f4b33e3ed1549"
+    },
+    {
+      "bytes": 6852293,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2013.jsonl.gz",
+      "sha256": "250ac99d0ab2fd4f0f07a9f1c9645a6f5acc7ee908bf9e4f5d58da53219b756b"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2013.jsonl.manifest.json",
+      "sha256": "dc0a47b4595b90d780e64e16a6d4e19929132949c203475c86404d0db7f0667d"
+    },
+    {
+      "bytes": 8949225,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2014.jsonl.gz",
+      "sha256": "0d2d10d73a60e59c38a69dcb8f1122827474ad5909050a4282e2bf4a0dc7f40c"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2014.jsonl.manifest.json",
+      "sha256": "bd5120f3e304e0f85d70f5aa38a1376de889e53d3d2a8bcf99e484af1c11ecb0"
+    },
+    {
+      "bytes": 8899280,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2015.jsonl.gz",
+      "sha256": "417bbf44881321f4eb310070feabff4ef8befd52a17aabe006436c95319bc290"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2015.jsonl.manifest.json",
+      "sha256": "240050cde5981a04fc9dde7453fcff9495bc7286e202d495600ba9dc374cc68c"
+    },
+    {
+      "bytes": 9386706,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2016.jsonl.gz",
+      "sha256": "fcad67fe5a3a568647e1322e0ad7a2c98e7f6e358991a699f2297df4a8c4e67e"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2016.jsonl.manifest.json",
+      "sha256": "17b9b2cf4e11ad17c1e0813eddf529fd4312498b35d84c6ddfc9eb95d4bffc9e"
+    },
+    {
+      "bytes": 9507096,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2017.jsonl.gz",
+      "sha256": "215d2297d83366c728d4ae53230787fc82100b5234988be971bf8ccf802eed92"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2017.jsonl.manifest.json",
+      "sha256": "b2c63531df24b7a613ceea87a79253e99bf27a3ce7a3de5f7cc89fc2a7fd3d20"
+    },
+    {
+      "bytes": 9497365,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2018.jsonl.gz",
+      "sha256": "e29ab35163bda3ac2500526855f93d194dc7c008c2c4ace8897d350722cf6d1a"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2018.jsonl.manifest.json",
+      "sha256": "886919bd9265e4328abfb6b8f26312576b9997daf556fb6a4c9ffd430a5aa393"
+    },
+    {
+      "bytes": 9486378,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2019.jsonl.gz",
+      "sha256": "59a9fdfd9a55dfeb0bb0b2cb3e4d5efb315a14f21d0639c22d41caf0dae7d0ab"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2019.jsonl.manifest.json",
+      "sha256": "256cc7e51db09499debbeaa3678e47a8c2dd2c5d2922671e11b041ad1204543c"
+    },
+    {
+      "bytes": 6835518,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2021.jsonl.gz",
+      "sha256": "e9890d592677f539beb8c345acd2df587f922cf8b5f5941a04b0b9dd1d100e05"
+    },
+    {
+      "bytes": 276,
+      "path": "data/raw/phase5_expansion_v1/scoring/live/2021.jsonl.manifest.json",
+      "sha256": "bf49721cecec10b583e6f353a57847972fd57627993cd298d232dd36d180f09d"
+    },
+    {
+      "bytes": 40160,
+      "path": "data/raw/phase5_expansion_v1/scoring/prior_numeric_conflicts.csv",
+      "sha256": "85d7bf0c1a927856674926a7919ea0934c12710921f13ecbeaeec17350a66f3d"
+    },
+    {
+      "bytes": 3669,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2005.conflicts.csv",
+      "sha256": "b1c3b257a3d295c149ce36c9aaf8c8f2e58011e2090c8647f23558514134e5b5"
+    },
+    {
+      "bytes": 892092,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2005.csv",
+      "sha256": "0ae41a1f2b4ee4a4d6da87e5e3299b2e72675d5fc8506d9cbe95721eb0801d36"
+    },
+    {
+      "bytes": 441,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2005.json",
+      "sha256": "dd9f5fa92b945819bd6188befa7bef00815c7235e62c590d5e3b97b92f538de1"
+    },
+    {
+      "bytes": 4052,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2006.conflicts.csv",
+      "sha256": "fdd36c7f1d7566593ae789548f3c4b40b991031bc806320a9b717b058767fe75"
+    },
+    {
+      "bytes": 871008,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2006.csv",
+      "sha256": "1ca8a0fe0f8fac1416b0bedd937df03ec15a218ba959bfecdc1f4e984ab8d645"
+    },
+    {
+      "bytes": 479,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2006.json",
+      "sha256": "47e0ecea96d6fe31605042a1ba5cd31ce96d7d6e075ef1c9ce2644796f3df052"
+    },
+    {
+      "bytes": 3927,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2007.conflicts.csv",
+      "sha256": "f4db65b8e1e10fe915cd89667685f518c8ae076d1a5e3ad00b9a0ae3cfca0941"
+    },
+    {
+      "bytes": 905183,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2007.csv",
+      "sha256": "e3f2e4466756a7e2ee1580febe9ea761673cb95fd5330d0b08bbc69c4744a894"
+    },
+    {
+      "bytes": 480,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2007.json",
+      "sha256": "0baa047a035985acff3607af8a8eb31c48f0338b4b2292755e995dd2ab785724"
+    },
+    {
+      "bytes": 3930,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2008.conflicts.csv",
+      "sha256": "621ce1370a05631e57f5a08a78faa7148b51474d9df16a7479d35efa38f7e9a7"
+    },
+    {
+      "bytes": 854275,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2008.csv",
+      "sha256": "385fcb1bcd95634e9abfe1cc37cadf2d6632b719e23649cce7a77a0ff83958f2"
+    },
+    {
+      "bytes": 480,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2008.json",
+      "sha256": "be0770dbdd04bd9179ac2e99146d2d65db8337da28ed375eccc10119106cb504"
+    },
+    {
+      "bytes": 4303,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2009.conflicts.csv",
+      "sha256": "bb75932886211ab39c2ac8f2841cf812293f6f5e772481e668241ac3d9aaa70e"
+    },
+    {
+      "bytes": 890341,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2009.csv",
+      "sha256": "12629407209db70c5cd359e50b09274f825acf04d2b800da3828d0d9e83e2666"
+    },
+    {
+      "bytes": 480,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2009.json",
+      "sha256": "a411515c8b319e22862329056d384f6b5225d1e4a92d1d83e3a3a202ef26ec1a"
+    },
+    {
+      "bytes": 3926,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2010.conflicts.csv",
+      "sha256": "d6a57778e031abfe1a9099fb9ef60135dcd6247250a1507b948ab38586ed95b2"
+    },
+    {
+      "bytes": 876194,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2010.csv",
+      "sha256": "2ecc6585dc012d520a08c4624553cb286dbe60648006a8f43c6bdcde2fae18fc"
+    },
+    {
+      "bytes": 480,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2010.json",
+      "sha256": "706609db4c35379c5061d59a884e0ce32a13064f4b3d916492c5f1bed8d7b44a"
+    },
+    {
+      "bytes": 4053,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2011.conflicts.csv",
+      "sha256": "9c24fc9941824898d96e7f57464df8125327b895cbb35cdc9867f478a6e3eaf0"
+    },
+    {
+      "bytes": 896388,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2011.csv",
+      "sha256": "12bf7f00c5ee6cec6c3aa73236a410931534e6c15fda5e1b8f4e108bd57fc3c9"
+    },
+    {
+      "bytes": 480,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2011.json",
+      "sha256": "b96d3808149d60d1c8659c1ccfac4e96ae5bc4969f11e67fd23355346f3c4b58"
+    },
+    {
+      "bytes": 4054,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2012.conflicts.csv",
+      "sha256": "80bcd39e8a9d6d4a657d2be188222107d6d850e01068b01b5257aab3fb34f623"
+    },
+    {
+      "bytes": 886109,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2012.csv",
+      "sha256": "095091a434e6c6f2b03caefb7e39083e21bcf4f85e8c042de761a9af2feccc3e"
+    },
+    {
+      "bytes": 480,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2012.json",
+      "sha256": "ff1decf55f01ca31903104f6001e1285af8f40ddae6549b5ca397cedf57c701a"
+    },
+    {
+      "bytes": 4172,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2013.conflicts.csv",
+      "sha256": "393f814d3e918388b34a10a70d99aa6e9c33b07aacc821f7e36d75d3b98619bb"
+    },
+    {
+      "bytes": 881237,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2013.csv",
+      "sha256": "f45edd581b2b039c9b04380cd1629535943ab35e84bd4b7f94713f8ba2594577"
+    },
+    {
+      "bytes": 480,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2013.json",
+      "sha256": "a3c0d056ab7daf23b26e33a4308847d85a2a690e974ca17b1a4fa2c721f27d6a"
+    },
+    {
+      "bytes": 4053,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2014.conflicts.csv",
+      "sha256": "fec741966f129b554e164634afaea68c798e2ba114754033629d9a76c9e00d0d"
+    },
+    {
+      "bytes": 837735,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2014.csv",
+      "sha256": "5f0d6dd77b19baf46169a4f0aa2d21d8592a0ba5d4ce62f91621f5397bfb2209"
+    },
+    {
+      "bytes": 479,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2014.json",
+      "sha256": "13e45bc4a0e9d0c61d8d138edc7df681b4e9adaa3c9cf81507d8d367085a76f1"
+    },
+    {
+      "bytes": 4179,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2015.conflicts.csv",
+      "sha256": "d56d7a81dd9e9941c5db617c1c36d5cc3de48b5eb63788b885e77f471c220cb1"
+    },
+    {
+      "bytes": 882215,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2015.csv",
+      "sha256": "89dd305d48802937cc447174732b32231e360e0109472064bbb16a71db1569fe"
+    },
+    {
+      "bytes": 479,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2015.json",
+      "sha256": "3a3a71778639344bc07a69fade668c659630a124c68ac6423e07a5fabc4c5cb2"
+    },
+    {
+      "bytes": 4051,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2016.conflicts.csv",
+      "sha256": "674d70d14178242ea9959d4c93f656eee9dbc30b7e496d184a2e5aff72720a6c"
+    },
+    {
+      "bytes": 829910,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2016.csv",
+      "sha256": "199c9cdfee551cc3ca6ccc6f7fddf5d1000de54354249e9cc99fec993a2dead8"
+    },
+    {
+      "bytes": 479,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2016.json",
+      "sha256": "b714ad29d3a4dbed44d06d96c98caaa42e045201777ddaf3a002e79b4773e99a"
+    },
+    {
+      "bytes": 4054,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2017.conflicts.csv",
+      "sha256": "0db09c965d11784ead824c602eb2ff5947e011e40178a8c8d16e5bb1262abd46"
+    },
+    {
+      "bytes": 830061,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2017.csv",
+      "sha256": "174dce6b2a016980c87c77c2dda24f1087c30bb2aaaf6f3eb2399a6b4327e45b"
+    },
+    {
+      "bytes": 479,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2017.json",
+      "sha256": "990f239a070929dd91f7324d249d6674522f31b88a9f1b044f277c6993cdfcdd"
+    },
+    {
+      "bytes": 4300,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2018.conflicts.csv",
+      "sha256": "56d6b71de814273a7844a0496e71cd4e1613d42dc7a0ccd0335b7e83ac3c56ea"
+    },
+    {
+      "bytes": 845277,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2018.csv",
+      "sha256": "f61ffdd3db6ebaf94e9679fbb99eb6762f084396a26b12eeaeacfb37a1b1dc5e"
+    },
+    {
+      "bytes": 479,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2018.json",
+      "sha256": "5e4000bd923ed81e97db6820682675a86492a9586f91f8b3b60d438ed200b898"
+    },
+    {
+      "bytes": 3804,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2019.conflicts.csv",
+      "sha256": "4a2dd64dd4c66444f445371b773395d3ce8b832200af7f3f68288adf853d8b83"
+    },
+    {
+      "bytes": 905613,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2019.csv",
+      "sha256": "b546bfd1f2bb5113d1b2eb675772830318b64e6ec37fa1808d1c2f9052f467ea"
+    },
+    {
+      "bytes": 479,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2019.json",
+      "sha256": "f64400f056c8b59d239aa6a1cb9ef02a0b52fa37c1e389060c9e13258f4a607d"
+    },
+    {
+      "bytes": 2681,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2021.conflicts.csv",
+      "sha256": "5214c4843c2563c7ea81b10c0c36b6e0e600656bb67fb0a58dff92cb7eb587c7"
+    },
+    {
+      "bytes": 663355,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2021.csv",
+      "sha256": "7b9d839f41b5eb9d10bb9c460979b0ba219432175abc766137b7ed92dbfdff77"
+    },
+    {
+      "bytes": 479,
+      "path": "data/raw/phase5_expansion_v1/scoring/replay/2021.json",
+      "sha256": "309d265485850d7e1e5cb0baec0918ebf91c42939e2b1474ad648dc5d6afde5f"
+    },
+    {
+      "bytes": 447146,
+      "path": "data/raw/phase5_expansion_v1/scoring/team_kill_shot_coverage.csv",
+      "sha256": "7e2c05bd2417d07fa99ff45a32a4dc6786d0ad23814d722e09bc7927423fac46"
+    },
+    {
+      "bytes": 1229503,
+      "path": "data/raw/phase5_expansion_v1/scoring/team_kill_shot_features.csv",
+      "sha256": "b1464a3fa132e91f2d1de64f1687ab2699ddadab6931ec78856dbca1d9be48b2"
+    },
+    {
+      "bytes": 209478,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2005.csv.gz",
+      "sha256": "87588d61e173f41fd5194522001768d145b958091a4263ed76c4ae012af1f242"
+    },
+    {
+      "bytes": 268,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2005.json",
+      "sha256": "6e7817d5851117d8a8eff762937ccbdf5c822029e9d0bc21dd7a0fcb25a4a47e"
+    },
+    {
+      "bytes": 220091,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2006.csv.gz",
+      "sha256": "3dbe6e687f7071aa4f75ddab0bc96c83c9a7f2ea21ae2c6c04985150fabac4be"
+    },
+    {
+      "bytes": 268,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2006.json",
+      "sha256": "060d0e857e21f4274b03b9991a0200203c33412f996e7996c938ec39f4b49923"
+    },
+    {
+      "bytes": 234457,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2007.csv.gz",
+      "sha256": "a5459a8e318c2ee28c69e23b525b89c1b539488f1eb66ab035b1e4903aa88fa3"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2007.json",
+      "sha256": "5ad8073b5200eabfdfd40d48b30b8b8881f35ff9b9da601d34831c6c48c71c15"
+    },
+    {
+      "bytes": 237484,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2008.csv.gz",
+      "sha256": "96967e812235eee61fd9175c3176b011f8484f35fdf2fcb9cad1f15515b3808f"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2008.json",
+      "sha256": "8aa409d9376779d51c363860be7f212a8729ba1f40f98997b692984a2236188f"
+    },
+    {
+      "bytes": 248249,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2009.csv.gz",
+      "sha256": "88e70c7d578a534a4113eccdaaa944b284c4fc8c30d1c88ea274945075a268b4"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2009.json",
+      "sha256": "0f1f206591092c232c3cd6490174576757852b116e30688e44fd925d1de88c29"
+    },
+    {
+      "bytes": 248944,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2010.csv.gz",
+      "sha256": "f63384749095e9a1968fd766121060b2b6d2769b6099e880a2adfbfeeb8c55d0"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2010.json",
+      "sha256": "60e29b4e15baac36dc0299df6c1fb324061e11013ef2547a287fc5b425f24833"
+    },
+    {
+      "bytes": 248431,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2011.csv.gz",
+      "sha256": "c6b65abc015b1f6594a39bb4c08f6c2dcfb3b88d44bb7e57f866d149805751bc"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2011.json",
+      "sha256": "f278ff273e87b7a208aa8d03ab47f89552f7ade425e2d44f0fe3e08ad9075d3a"
+    },
+    {
+      "bytes": 232489,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2012.csv.gz",
+      "sha256": "3de4160cc18a09e5c844cdd7e05c38ff98f655b80176a538c2e68deed7d5e0aa"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2012.json",
+      "sha256": "9431f9d8576130d3c379dff883ee1f027cfe684d9b99a7d6eddaf219aa1515f9"
+    },
+    {
+      "bytes": 234257,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2013.csv.gz",
+      "sha256": "c19986ee2561a104e5e476a41168836880b189d1d1aabe0e6c59deb7165b0729"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2013.json",
+      "sha256": "1e8c76e6509edc7b8578d9ae35ec7dcfd310508f2c1630a346e9b86fb185b9c8"
+    },
+    {
+      "bytes": 253618,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2014.csv.gz",
+      "sha256": "7e1348567d97f6178e279dc08dfe427861dae60a31cbb18d8f6f19d5c936905f"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2014.json",
+      "sha256": "37afe8c1ba980f4dc8a61e002e7eb82e11edef942a07a0bf1cecd3dd2ac74e38"
+    },
+    {
+      "bytes": 252303,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2015.csv.gz",
+      "sha256": "6d10ad62835bc9ad9e9a1820268b354dfee49c8b018dd940692998b8edb7c909"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2015.json",
+      "sha256": "c5885045928c22718808341d0af9d0e4304bbb27dd7fd4be82b36f3b22ba7221"
+    },
+    {
+      "bytes": 254957,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2016.csv.gz",
+      "sha256": "946dd360acc07d558af9498fb012d682eb99133372c2811ee217ca308883f28e"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2016.json",
+      "sha256": "dfcbd67d5b1b8bb18d0bca97f69e85bc424130618082501b775ae18b231b89d5"
+    },
+    {
+      "bytes": 255824,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2017.csv.gz",
+      "sha256": "233a339f9637454e7b50cd96192ec965c025fc499dc3c09d01657eca1f07756b"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2017.json",
+      "sha256": "6b7b4febaecd67c5a7e9bea82b428adbc3294de1649756ed6b342f3d6c23379c"
+    },
+    {
+      "bytes": 256394,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2018.csv.gz",
+      "sha256": "b064bab1c33c6d456585ef3203c94607b9c0a9dfcfbecdf2da5884cfe5b69a60"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2018.json",
+      "sha256": "683afe1b0403ee8ea9893b870f9d60d613263ca38c9234f1f39c34a914dd1945"
+    },
+    {
+      "bytes": 258512,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2019.csv.gz",
+      "sha256": "57cd495b55cb9cc83a88228687b2f5b719f99aa204a28805ae0ec4cecb5bf2fd"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2019.json",
+      "sha256": "18cb70aff8c8d6f151763b15671ef2ce2a30aa7d32731e94b0c3c81ceabf75b9"
+    },
+    {
+      "bytes": 251839,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2020.csv.gz",
+      "sha256": "c0d7a51e07726575d11e60906a152140514ea068590040eb51f1ff63fb547812"
+    },
+    {
+      "bytes": 269,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2020.json",
+      "sha256": "0cbdb84fb6626aca290cc659f75774e9cd5a09ec37cce6c079fab36c2429a993"
+    },
+    {
+      "bytes": 180934,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2021.csv.gz",
+      "sha256": "ebbe6151b80d3f39cb4f600f4496a9b381e8aa94e6289ddabde76d28fac60732"
+    },
+    {
+      "bytes": 268,
+      "path": "data/raw/phase5_expansion_v1/team_boxes/2021.json",
+      "sha256": "09c54fe0348b6920a85272a49c47f305a338ebe010bc95526efc8f74e6887979"
+    },
+    {
+      "bytes": 34661,
+      "path": "data/raw/phase5_expansion_v1/derived_table_schemas.csv",
+      "sha256": "e114b237e89cd1e6ed6a27a14b0b80ed59d22018291557ba26393ed16253b1c3"
+    },
+    {
+      "bytes": 604,
+      "path": "data/phase5/phase5_expansion_v1/bracket_documents.json",
+      "sha256": "0337b43428590ec4b0723085d2ed0cf7697c267a88fd03ea149c56de53147a0b"
+    },
+    {
+      "bytes": 1284,
+      "path": "data/phase5/phase5_expansion_v1/bracket_source_checks.json",
+      "sha256": "34987c638ddbab020f066d497ed06e47d59c42cd411c3bfb47e88e0203ec1923"
+    },
+    {
+      "bytes": 1705,
+      "path": "data/phase5/phase5_expansion_v1/conference_event_adjudications.json",
+      "sha256": "ca44b7956a893bc32b64cb4dfb71c8203dc08afbb510baab4eff53b853d1be0f"
+    },
+    {
+      "bytes": 5353,
+      "path": "data/phase5/phase5_expansion_v1/cutoff_evidence.json",
+      "sha256": "4136efa20a06114a274da343c5140922e772ca2ffc1749d88cbd4144fb3c0c11"
+    },
+    {
+      "bytes": 805,
+      "path": "data/phase5/phase5_expansion_v1/kaggle_coaching_history.json",
+      "sha256": "c1deedaa6215706ba897b425504cb562e5043912cad632cd6473f12092245918"
+    },
+    {
+      "bytes": 1138,
+      "path": "data/phase5/phase5_expansion_v1/kaggle_team_alias_review.json",
+      "sha256": "155634e10a8912cd8c712dccae44c318bf22b475b39bb34528bd485c571533a4"
+    },
+    {
+      "bytes": 947,
+      "path": "data/phase5/phase5_expansion_v1/noncompetitive_finals.json",
+      "sha256": "8176071f3dc4242d123fb914737768d11f030095fdea066d6839db995bc5c01a"
+    },
+    {
+      "bytes": 358,
+      "path": "data/phase5/phase5_expansion_v1/pilot_followup_sources.json",
+      "sha256": "8cdb59008cafa4290f1a2e6b59425ad06f71bb2fffb7477acd23e222f57b1277"
+    },
+    {
+      "bytes": 850,
+      "path": "data/phase5/phase5_expansion_v1/resource_measurements.json",
+      "sha256": "dd7b6e2baf7aef27a8dc9ff5ff2662c908cc9bc724a067906214949c3701bbc0"
+    },
+    {
+      "bytes": 1504,
+      "path": "results/phase5_expansion_v1/announced_bracket_coverage.csv",
+      "sha256": "08d2409d40ec74939654475e4b97337c84e0de8395f5500dfba2570495b7631c"
+    },
+    {
+      "bytes": 2419,
+      "path": "results/phase5_expansion_v1/announced_bracket_manifest.json",
+      "sha256": "23f047ca6edc5982bba01ef56012b7617e3196e17dfb6f079c337ec4929534b7"
+    },
+    {
+      "bytes": 642,
+      "path": "results/phase5_expansion_v1/ap_predictor_coverage.csv",
+      "sha256": "ae4d14f1f99605189a2529d5be7749654c92925756a13fe204e9132e9daa007f"
+    },
+    {
+      "bytes": 524,
+      "path": "results/phase5_expansion_v1/ap_predictor_manifest.json",
+      "sha256": "c38bb6bf8b8ee0799b410d4825cab044028ab2dd5f90ef62392665d9e661c7c6"
+    },
+    {
+      "bytes": 493,
+      "path": "results/phase5_expansion_v1/conference_coach_pilot_followup.csv",
+      "sha256": "e825f552461cc6aeadad35ab750c62854df4d54892c354f5c1700f40bb34f097"
+    },
+    {
+      "bytes": 800,
+      "path": "results/phase5_expansion_v1/confirmed_noncompetitive_finals.csv",
+      "sha256": "fa4ec5efb2c1a4b6b3b2048648c599f90cd2cfa67a909807cbcfa029fcb72ff6"
+    },
+    {
+      "bytes": 425,
+      "path": "results/phase5_expansion_v1/cutoff_manifest.json",
+      "sha256": "5c3cbbf977cd45d656dbb81da5f69f65087e8abe400fc8b6388b330fe0b5279b"
+    },
+    {
+      "bytes": 501,
+      "path": "results/phase5_expansion_v1/cutoff_season_coverage.csv",
+      "sha256": "e171270bb5567fb52926ff2ae4d2d6904d0c74dce0878b003ccab42bd2cbeb88"
+    },
+    {
+      "bytes": 10852,
+      "path": "results/phase5_expansion_v1/expansion_source_provenance.csv",
+      "sha256": "fccc896d1532c315dd9566c88f0928dd22c7974d88bb341f95da1023a11c148c"
+    },
+    {
+      "bytes": 284,
+      "path": "results/phase5_expansion_v1/kaggle_bracket_manifest.json",
+      "sha256": "a04c28a9e05b765b19bb18544f54257fecd7a780445d1dcccf3077fb03fa98d2"
+    },
+    {
+      "bytes": 971,
+      "path": "results/phase5_expansion_v1/kaggle_bracket_validation.csv",
+      "sha256": "10887c6f830179bdf10bfffd7affc751367d4929f726b8d50c254f7a7e5a8b1d"
+    },
+    {
+      "bytes": 573,
+      "path": "results/phase5_expansion_v1/kaggle_coach_coverage.csv",
+      "sha256": "82ba71d85a44ae31fa382d1d822a3951e7138faf0108c87f14369a5be53ab338"
+    },
+    {
+      "bytes": 596,
+      "path": "results/phase5_expansion_v1/kaggle_coach_manifest.json",
+      "sha256": "a706a35d26c47260412e0d84f48eb5f6de86942243520d0ad6e282771bc0ee21"
+    },
+    {
+      "bytes": 613,
+      "path": "results/phase5_expansion_v1/kaggle_coach_prior_round_reconciliation.csv",
+      "sha256": "171cf6c5d8b9e4218fa313b696dd9fd554299bc769e4c2ba9a96abc4b47b1faf"
+    },
+    {
+      "bytes": 589,
+      "path": "results/phase5_expansion_v1/kaggle_conference_coverage.csv",
+      "sha256": "e3d1278251493078cbdfadb6b8436b120c4c2883a8a0a662563bd945580f4bcb"
+    },
+    {
+      "bytes": 648,
+      "path": "results/phase5_expansion_v1/kaggle_conference_manifest.json",
+      "sha256": "153f6acbd463e918225a4e40b64af091f403f474113db1cf9b1bc0eb118ca8c4"
+    },
+    {
+      "bytes": 464,
+      "path": "results/phase5_expansion_v1/kaggle_crosswalk_coverage.csv",
+      "sha256": "66d9a16edb46477e4e111cd941537554b4a492b787590d550c907beeb1cbdb90"
+    },
+    {
+      "bytes": 669,
+      "path": "results/phase5_expansion_v1/kaggle_dataset_manifest.json",
+      "sha256": "f72e4acdc1d3e087ae6ffab7d0074a6a76eb07187f8a62170c4f1ecbdfdb4797"
+    },
+    {
+      "bytes": 1395,
+      "path": "results/phase5_expansion_v1/kaggle_game_coverage.csv",
+      "sha256": "efc83eb61c8a2a49372a6ccd4184214fdacd2d4a2b6447f7c89c5dbb0c642cdc"
+    },
+    {
+      "bytes": 435,
+      "path": "results/phase5_expansion_v1/kaggle_game_manifest.json",
+      "sha256": "2335aa14b058ba859a03e1dd1ff075ed227a6c21ee357f26627771cdfded9c8e"
+    },
+    {
+      "bytes": 431,
+      "path": "results/phase5_expansion_v1/kaggle_geography_feasibility.csv",
+      "sha256": "b96bffa7c4098e5a06a20d3b5d6e77c94c047cbfb360e6eb257e14451001e6ce"
+    },
+    {
+      "bytes": 528,
+      "path": "results/phase5_expansion_v1/kaggle_geography_manifest.json",
+      "sha256": "3a29a63c4b06ce7bb9d725a99f47e88d515446ffc8ee2507076dcc9664b7e6bf"
+    },
+    {
+      "bytes": 326,
+      "path": "results/phase5_expansion_v1/kaggle_massey_catalog_manifest.json",
+      "sha256": "ad7e9e727c2213965e4f6304fd57ca99a55621f67df64558e768109da49b4dbf"
+    },
+    {
+      "bytes": 1161,
+      "path": "results/phase5_expansion_v1/kaggle_massey_manifest.json",
+      "sha256": "2a1fdc0b5b6d3344098af45b93a655c78a85c95fcbb0dadd4a6e7f5cac04ec78"
+    },
+    {
+      "bytes": 1494,
+      "path": "results/phase5_expansion_v1/kaggle_massey_panel_coverage.csv",
+      "sha256": "48befe48d595b23bb47c8ee4dd4d8dc98468c564adc1f0a98841dfd5075d970a"
+    },
+    {
+      "bytes": 10307,
+      "path": "results/phase5_expansion_v1/kill_shot_replay_manifest.json",
+      "sha256": "54a05c9eab5f8f48e872020c568826b63c4368a137f45d42b435166dd64860c3"
+    },
+    {
+      "bytes": 452,
+      "path": "results/phase5_expansion_v1/physical_venue_coverage.csv",
+      "sha256": "5c859c0858403ac6bbcde7d4b4552483155fad6b37712dba99e13ef397cee62f"
+    },
+    {
+      "bytes": 637,
+      "path": "results/phase5_expansion_v1/player_quality_gate_sensitivity.csv",
+      "sha256": "a2b8813b6c32d3ad92deb19d17001ea139e316460c8e96c48d5543081da06da2"
+    },
+    {
+      "bytes": 2429,
+      "path": "results/phase5_expansion_v1/player_quality_manifest.json",
+      "sha256": "b2e960d9c4c230c5759e3eb4a149d82f9143dfef796cc7f788b21774f95f191c"
+    },
+    {
+      "bytes": 1422,
+      "path": "results/phase5_expansion_v1/player_quality_national_coverage.csv",
+      "sha256": "6add923db1220890a9d9da52a71ebf02b4f55215d805af3d9d464b1375a26434"
+    },
+    {
+      "bytes": 21146,
+      "path": "results/phase5_expansion_v1/rating_parity_audit.csv",
+      "sha256": "8f8d2129c623353ff13bf2917461652702afd2f327e94522f0182e90d371a045"
+    },
+    {
+      "bytes": 791,
+      "path": "results/phase5_expansion_v1/rating_prototype_manifest.json",
+      "sha256": "80c64df2675c8e74c3ba119e3c1e835924fbb669337a4934bb15b1c2679c571c"
+    },
+    {
+      "bytes": 2847,
+      "path": "results/phase5_expansion_v1/rating_prototype_priors.csv",
+      "sha256": "b6e697f12170e099a942fb02ee7dfe58c6e46d4f31e41f08331668e6baf2945d"
+    },
+    {
+      "bytes": 10143,
+      "path": "results/phase5_expansion_v1/scoring_failures.csv",
+      "sha256": "236617e5ce137c94f9c70271926dfb969d51c216f7b2ccbc09b26f587d83478d"
+    },
+    {
+      "bytes": 1874,
+      "path": "results/phase5_expansion_v1/scoring_legacy_date_coverage.csv",
+      "sha256": "f6d8871384c957998d05c283463ccb93b97ad9d474ba7655ea029bdd300615c2"
+    },
+    {
+      "bytes": 1881,
+      "path": "results/phase5_expansion_v1/scoring_season_coverage.csv",
+      "sha256": "9c2af9a3b89eb76e805c85631d71dd03d145515ae2460f4ed9bb54d382b64805"
+    },
+    {
+      "bytes": 1325,
+      "path": "results/phase5_expansion_v1/scoring_snapshot_coverage.csv",
+      "sha256": "f6fe8e4032853760563cddc929d90cf0a2afb07cc7491c24270682345822bec4"
+    },
+    {
+      "bytes": 3739,
+      "path": "scripts/phase5_expansion_v1/ap_predictors.py",
+      "sha256": "a825edf83955311ffbdf5560d35dd48d05dc25a1f99e04c7e036c5e3e49a6eee"
+    },
+    {
+      "bytes": 1734,
+      "path": "scripts/phase5_expansion_v1/bracket_documents.py",
+      "sha256": "478cebf7e6e39cabe267a208af58fae7b6bb5595fd0952a45c5005c18dd55848"
+    },
+    {
+      "bytes": 2524,
+      "path": "scripts/phase5_expansion_v1/brackets.py",
+      "sha256": "c527e6a0d9b4b7d0ed9102e0f62fabe2eacf93f47a743f711a41d18d26943af5"
+    },
+    {
+      "bytes": 8725,
+      "path": "scripts/phase5_expansion_v1/cutoff.py",
+      "sha256": "d69c4dc29cff08461e911c2f68d7b2a2b98cb46c4b5d33688c60cf585d777145"
+    },
+    {
+      "bytes": 8686,
+      "path": "scripts/phase5_expansion_v1/finalize.py",
+      "sha256": "4b6adc03ad9a74c6f40653da81007bf90f6631fe5ea947513bfc3e7386955440"
+    },
+    {
+      "bytes": 1904,
+      "path": "scripts/phase5_expansion_v1/inspect_kaggle_local.py",
+      "sha256": "5b29d871fb2e876d4cf2c32f0fd730661b8da7d9cace37977f87e118226c0d90"
+    },
+    {
+      "bytes": 7236,
+      "path": "scripts/phase5_expansion_v1/kaggle_brackets.py",
+      "sha256": "ecdda5c540c595dbebeb055b2082e5bf34e5a3e91329eaa38f6ad43093a15cc0"
+    },
+    {
+      "bytes": 8934,
+      "path": "scripts/phase5_expansion_v1/kaggle_coaches.py",
+      "sha256": "e6d0ae1781b2209aa3081cf3053bbdca9f21cd50dbd73e77611dc83865e86bec"
+    },
+    {
+      "bytes": 11825,
+      "path": "scripts/phase5_expansion_v1/kaggle_conference.py",
+      "sha256": "f24c708be94739bf5f87ced300da69ce93c46fbd8cf53f31aa400505b0e47c2a"
+    },
+    {
+      "bytes": 5346,
+      "path": "scripts/phase5_expansion_v1/kaggle_core.py",
+      "sha256": "76a2b04c5d880776c530f1f9ff54b1a3921c20fc056b7cdee77187635b61dd1d"
+    },
+    {
+      "bytes": 9193,
+      "path": "scripts/phase5_expansion_v1/kaggle_games.py",
+      "sha256": "2c8ae12a2f65fe323bbbb9021e90f06d9fd643e72269dc08a0ef2ba6d1afd6c4"
+    },
+    {
+      "bytes": 3504,
+      "path": "scripts/phase5_expansion_v1/kaggle_identity_audit.py",
+      "sha256": "7d67bf0efddec246c54c7abf1d95ab43a072cc0904ce455fab97ab864a9d3688"
+    },
+    {
+      "bytes": 5124,
+      "path": "scripts/phase5_expansion_v1/kaggle_inventory.py",
+      "sha256": "0c708a0213c7d2e20949a6a94404764c501e0dbbe77944b5514d8dd15227bcb2"
+    },
+    {
+      "bytes": 1406,
+      "path": "scripts/phase5_expansion_v1/massey_catalog.py",
+      "sha256": "4bb03470493a9616b0f85f87eb0385b4fc3feb815f85c49ffd6f0ea299b6c6c0"
+    },
+    {
+      "bytes": 11098,
+      "path": "scripts/phase5_expansion_v1/massey_ordinals.py",
+      "sha256": "9aef9c3be62cac763be06c9691f154718836a84f922c840aa57eba9911fdb6b9"
+    },
+    {
+      "bytes": 1544,
+      "path": "scripts/phase5_expansion_v1/paths.py",
+      "sha256": "1ef795b1a8239f2e1b0ea1ce5cd3144030e81e8d5322715d5da9a291637cba6b"
+    },
+    {
+      "bytes": 2942,
+      "path": "scripts/phase5_expansion_v1/pilot_followup.py",
+      "sha256": "6c881e0fb61ec2807d583ac985b6fd9d35d55477af557049c82a7c0e3cc281d1"
+    },
+    {
+      "bytes": 17958,
+      "path": "scripts/phase5_expansion_v1/player_quality.py",
+      "sha256": "1333d53483e536db760174571a743f5c1501e47c61864cce0fb360c7744032a1"
+    },
+    {
+      "bytes": 11801,
+      "path": "scripts/phase5_expansion_v1/rating_prototype.py",
+      "sha256": "81f3b07ea98dc54b083779435e61cebae8a5c10c8725099e625be8fc1f179dc5"
+    },
+    {
+      "bytes": 9657,
+      "path": "scripts/phase5_expansion_v1/replay.py",
+      "sha256": "2412067a86f2d0a3727b18ba7d85f31c7ad45ef79b4fe21bfa6212d9d7365fbb"
+    },
+    {
+      "bytes": 1256,
+      "path": "scripts/phase5_expansion_v1/scoring.sql",
+      "sha256": "e60a04aa0a88f152c9bd704c17dde0e6b45ddd7644fbe333c32df7176bfccc09"
+    },
+    {
+      "bytes": 8777,
+      "path": "scripts/phase5_expansion_v1/scoring_features.py",
+      "sha256": "482cd2eda2909d50080b0b2a4926f041beb6bef3117ffd79eb8a164ebe2f1f57"
+    },
+    {
+      "bytes": 5058,
+      "path": "scripts/phase5_expansion_v1/scoring_payloads.py",
+      "sha256": "85a6ffad906631015f2454f248142b519e6375aaf656c11e0948be82d28f8760"
+    },
+    {
+      "bytes": 1950,
+      "path": "scripts/phase5_expansion_v1/team_boxes.py",
+      "sha256": "73df49f67149509f8a139848d90ef1b09db6259c1d681eb94a793a5ca8f4f251"
+    },
+    {
+      "bytes": 1299,
+      "path": "scripts/phase5_expansion_v1/team_boxes.sql",
+      "sha256": "31794be86f14511a5a4dde4a560e7ffa668c5f7744a4cc0e3e15b42b9ba00397"
+    },
+    {
+      "bytes": 2570,
+      "path": "scripts/phase5_expansion_v1/venue_coverage.py",
+      "sha256": "770c35c065d24c2a408e830df8a2a69e5f6319c4d3ed248cfc0f8522537f1c80"
+    },
+    {
+      "bytes": 4948,
+      "path": "tests/phase5_expansion_v1/test_expansion.py",
+      "sha256": "b69d01eefbbafa612ba6c70c8753fd385e814ebb342aec15c90722f1b72bb9d6"
+    }
+  ],
+  "date": "2026-11-27",
+  "development": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021
+  ],
+  "external_scoring_downloads": 0,
+  "historical_results_use": "1985\u20132019 prior NCAA rounds for the cohort-specific coaches only.",
+  "modeling_dataset_sha256": "a3552be6ec23fdca798838df04557a001aa78ce9254b8af82c2b623b1206f11a",
+  "no_championship_model_fitting": true,
+  "path_schema": "data/raw/phase5_expansion_v1/derived_table_schemas.csv",
+  "previous_acquisition_manifest_sha256": "425542174c00b0a76d7054e378c689163a626b40d6a291c1fcebe3024f59f898",
+  "private_working_bytes_including_drafts": 404663830,
+  "reserved_outcomes_used": false,
+  "team_game_scope_sha256": "d3a4af81de3fe75440eee6cbb2fef72d7181607d1b9b57f6ebb30f917528e686",
+  "verified": {
+    "kaggle_bracket_entries": 1070,
+    "kaggle_coach_rows": 5527,
+    "legacy_games": 81926,
+    "massey_panel_rows": 11054,
+    "prior_artifacts_hash_verified": 162,
+    "scoring_numeric_conflicts": 483,
+    "scoring_valid": 47498,
+    "strict_games": 81746,
+    "team_player_ap_and_rating_rows": 5531
+  },
+  "version": "phase5_expansion_v1"
+}

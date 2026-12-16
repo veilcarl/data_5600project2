@@ -1,0 +1,6 @@
+season,conference,official_tournament_games,controls,joined,classification_agreement,round_verified_by_metadata,round_unresolved_in_metadata,contested_score_agreement,advancement_only_games,official_champion,automatic_bid_team,status
+2005,Big Ten,10,1,11,11,1,9,10,0,Illinois,Illinois,pilot_complete
+2013,WCC,8,1,9,9,8,0,8,0,Gonzaga,Gonzaga,pilot_complete
+2021,ACC,14,1,14,14,13,1,11,2,Georgia Tech,Georgia Tech,pilot_complete
+2005,Ivy,0,0,0,0,0,0,0,0,,Penn,no_tournament_regular_season_automatic_bid
+2021,Ivy,0,0,0,0,0,0,0,0,,,no_winter_competition_and_no_AQ

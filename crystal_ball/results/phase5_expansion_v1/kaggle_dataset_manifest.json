@@ -1,0 +1,14 @@
+{
+  "data_page": "https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data",
+  "edition": "march-machine-learning-mania-2026",
+  "files": 35,
+  "files_with_scoped_row_audit": 16,
+  "input_location": "data/raw/phase5/kaggle/2026",
+  "no_network_download_by_agent": true,
+  "prior_tournament_outcome_last_season": 2019,
+  "reserved_outcomes_semantically_read": false,
+  "rights": "The rules list CC BY 4.0 and academic use and restrict competition data sharing. Private/local under the accepted rules.",
+  "rule_page": "https://www.kaggle.com/competitions/march-machine-learning-mania-2026/rules",
+  "source_bytes": 181009577,
+  "user_supplied": true
+}

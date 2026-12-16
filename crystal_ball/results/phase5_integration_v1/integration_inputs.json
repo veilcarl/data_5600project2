@@ -1,0 +1,36 @@
+{
+  "expansion_artifacts": 347,
+  "expansion_sha256": "ce9d25e10f16dc1a8f46b546671ce6b13e17e99b3000c9e2bbbdc864b7e71456",
+  "game_scope_sha256": "d3a4af81de3fe75440eee6cbb2fef72d7181607d1b9b57f6ebb30f917528e686",
+  "inputs": {
+    "data/raw/phase5_expansion_v1/derived_table_schemas.csv": "e114b237e89cd1e6ed6a27a14b0b80ed59d22018291557ba26393ed16253b1c3",
+    "data/raw/phase5_integration_v1/massey_sensitivity.csv": "9f00e1019c59a9b205e55b37c6347d331cdbda585b74f4e5a3854c98d8e6ef2b",
+    "data/raw/phase5_integration_v1/player_sensitivity.csv": "2e80a4f170f0af2f774612771b0d44b4a1bcd38f9eb5587e130f0a8c236de1c3",
+    "data/raw/phase5_integration_v1/snapshot_features.csv": "45d1af735c9b2fa527832f19a1e34373c469f5abac365ac826d94026d376b3ca",
+    "results/phase5_diagnostics/diagnostic_features.csv": "d68eae6760685d57ce40211cd34a073efcb7dc8ff9ef867dc620e1cacaf472ae"
+  },
+  "labels_present": false,
+  "predictors": 165,
+  "predictors_sha256": "0835ddf719a30771fabf890d7ef69b8ee6a5bf32caee2707d21cf845db3751b5",
+  "rows": 1070,
+  "schema_tables": 146,
+  "v3_sha256": "a3552be6ec23fdca798838df04557a001aa78ce9254b8af82c2b623b1206f11a",
+  "years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021
+  ]
+}

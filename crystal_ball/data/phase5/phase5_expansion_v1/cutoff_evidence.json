@@ -1,0 +1,128 @@
+{
+  "broadcast": {
+    "2006": {
+      "scheduled_utc": "2006-03-12T23:00:00Z",
+      "source": "https://mgoblue.com/news/2006/3/9/Michigan_Ousted_from_Big_Ten_Tournament_by_Gophers"
+    },
+    "2007": {
+      "scheduled_utc": "2007-03-11T22:00:00Z",
+      "source": "https://www.chron.com/sports/article/tv-calendar-1533211.php"
+    },
+    "2008": {
+      "scheduled_utc": "2008-03-16T22:00:00Z",
+      "source": "https://news.drake.edu/2008/03/13/drake-to-host-ncaa-tournament-selection-show-celebration/"
+    },
+    "2009": {
+      "scheduled_utc": "2009-03-15T22:00:00Z",
+      "source": "https://mgoblue.com/news/2009/3/14/Wolverines_Open_Crisler_Arena_Doors_for_NCAA_Selection_Show"
+    },
+    "2010": {
+      "scheduled_utc": "2010-03-14T22:00:00Z",
+      "source": "https://ncaanewsarchive.s3.amazonaws.com/2010/d1/selection_shows_tip_off_the_madness.html"
+    },
+    "2011": {
+      "scheduled_utc": "2011-03-13T22:00:00Z",
+      "source": "https://s3.amazonaws.com/sidearm.sites/ivyleague.sidearmsports.com/documents/2017/7/31/2010_11_MBB_Playoff_Release.pdf"
+    },
+    "2012": {
+      "scheduled_utc": "2012-03-11T22:00:00Z",
+      "source": "https://guhoyas.com/news/2012/3/10/georgetown_men_s_basketball_to_appear_on_cbs_during_ncaa_selection_sunday.aspx"
+    },
+    "2014": {
+      "scheduled_utc": "2014-03-16T22:00:00Z",
+      "source": "https://ufdcimages.uflib.ufl.edu/UF/00/02/84/23/01505/03-16-2014.pdf"
+    },
+    "2015": {
+      "scheduled_utc": "2015-03-15T22:00:00Z",
+      "source": "https://fansided.com/2015/03/15/printable-ncaa-tournament-2015-bracket-fill-in-your-own-on-selection-sunday/"
+    },
+    "2016": {
+      "scheduled_utc": "2016-03-13T21:30:00Z",
+      "source": "https://www.foxsports.com/stories/college-basketball/what-time-is-selection-sunday-and-what-tv-channel"
+    },
+    "2017": {
+      "scheduled_utc": "2017-03-12T21:30:00Z",
+      "source": "https://president.uiowa.edu/sites/president.uiowa.edu/files/2021-09/Minutes_of_March_7_2017_0.pdf"
+    },
+    "2018": {
+      "scheduled_utc": "2018-03-11T22:00:00Z",
+      "source": "https://www.cbssports.com/college-basketball/news/ncaa-tournament-selection-sunday-show-revamps-format-to-reveal-all-68-teams-before-bracket/"
+    },
+    "2021": {
+      "scheduled_utc": "2021-03-14T22:00:00Z",
+      "source": "https://press.wbd.com/us/media-release/cbs-sports-and-turner-sports-announce-2021-ncaa-division-i-mens-basketball?language_content_entity=en"
+    }
+  },
+  "finals": {
+    "300720277": {
+      "final_known_by_utc": "2010-03-14T04:29:00Z",
+      "home_score": 60,
+      "away_score": 58,
+      "source": "https://wvusports.com/news/2010/3/14/16242_131442593842791181",
+      "evidence_type": "timestamped official final recap",
+      "timezone": "America/New_York",
+      "city": "New York",
+      "state": "NY"
+    },
+    "401120706": {
+      "final_known_by_utc": "2019-03-17T03:00:00Z",
+      "home_score": 73,
+      "away_score": 63,
+      "source": "https://goduke.com/news/2019/3/16/211795899",
+      "evidence_type": "timestamped official final recap",
+      "timezone": "America/New_York",
+      "city": "Charlotte",
+      "state": "NC"
+    },
+    "401287123": {
+      "final_known_by_utc": "2021-03-14T19:26:56Z",
+      "home_score": 85,
+      "away_score": 72,
+      "source": "https://patriotleague.org/news/2021/3/14/no-2-colgate-defeats-no-9-loyola-maryland-to-punch-ticket-to-ncaa-mens-basketball-tournament.aspx",
+      "evidence_type": "timestamped official final recap",
+      "timezone": "America/New_York",
+      "city": "Hamilton",
+      "state": "NY"
+    },
+    "401287161": {
+      "final_known_by_utc": "2021-03-14T19:22:00Z",
+      "home_score": 80,
+      "away_score": 79,
+      "source": "https://rolltide.com/news/2021/3/14/mens-basketball-sec-tournament-champions-alabamas-record-breaking-season-continues-with-2021-sec-tournament-championship-defeating-lsu-80-79",
+      "evidence_type": "timestamped official final recap",
+      "timezone": "America/Chicago",
+      "city": "Nashville",
+      "state": "TN"
+    },
+    "401296293": {
+      "final_known_by_utc": "",
+      "home_score": 91,
+      "away_score": 88,
+      "source": "https://fightingillini.com/documents/download/2021/3/20/ILLINI_MBB_2021_NCAATourn_SecondRound_Notes.pdf",
+      "evidence_type": "official game-book start plus elapsed duration places nominal finish at cutoff, minute precision",
+      "timezone": "America/Indiana/Indianapolis",
+      "city": "Indianapolis",
+      "state": "IN"
+    },
+    "401301257": {
+      "final_known_by_utc": "2021-03-14T05:00:00Z",
+      "home_score": 75,
+      "away_score": 80,
+      "source": "https://theacc.com/news/2021/3/13/mens-basketball-georgia-tech-crowned-2021-new-york-life-acc-tournament-champions.aspx",
+      "evidence_type": "league final recap dated March 13 local; upper bound is end of publication day",
+      "timezone": "America/New_York",
+      "city": "Greensboro",
+      "state": "NC"
+    },
+    "401301780": {
+      "final_known_by_utc": "2021-03-14T21:45:00Z",
+      "home_score": 91,
+      "away_score": 54,
+      "source": "https://uhcougars.com/news/2021/3/14/mens-basketball-houston-wins-american-conference-tournament-title",
+      "evidence_type": "timestamped official final recap",
+      "timezone": "America/Chicago",
+      "city": "Fort Worth",
+      "state": "TX"
+    }
+  }
+}

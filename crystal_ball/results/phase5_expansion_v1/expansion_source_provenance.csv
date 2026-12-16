@@ -1,0 +1,63 @@
+package,source,use,access_status
+scoring,local:MacFax PostgreSQL Unix socket,Read-only season extracts and team box sums,verified
+scoring,local:data/raw/macfax.dump,October 30 archive streamed locally without database target,verified
+ratings,local:MacFax backend/backtesting/rating_replay.py,Pure in-memory algorithm only,verified
+AP,https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/D1.pdf,Previously verified independent AP fields and original local source notices,verified
+AP,https://www.ncaa.org/terms-of-service/,Private noncommercial coursework with applicable source restrictions,reviewed
+Kaggle crosswalk,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data,Authorized account-owner files kept private; no agent download or integration,files_verified
+Kaggle brackets,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data,Authorized account-owner files kept private; no agent download or integration,files_verified
+Kaggle coaches,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data,Authorized account-owner files kept private; no agent download or integration,files_verified
+Kaggle conference,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data,Authorized account-owner files kept private; no agent download or integration,files_verified
+Kaggle location,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data,Authorized account-owner files kept private; no agent download or integration,files_verified
+Kaggle Massey,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/data,Authorized account-owner files kept private; no agent download or integration,files_verified
+Kaggle terms,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/rules,"2026 rules list CC BY 4.0, academic use and competition-specific data sharing restrictions",verified
+Massey publication,https://www.kaggle.com/competitions/march-machine-learning-mania-2026/discussion/680419,Publisher disclosure on delayed final-week rankings,verified
+Massey conventions,https://www.kaggle.com/competitions/march-machine-learning-mania-2023/data,Historical DayNum definition and approximation of release days,verified
+Cutoff broadcast,https://mgoblue.com/news/2006/3/9/Michigan_Ousted_from_Big_Ten_Tournament_by_Gophers,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://www.chron.com/sports/article/tv-calendar-1533211.php,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://news.drake.edu/2008/03/13/drake-to-host-ncaa-tournament-selection-show-celebration/,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://mgoblue.com/news/2009/3/14/Wolverines_Open_Crisler_Arena_Doors_for_NCAA_Selection_Show,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://ncaanewsarchive.s3.amazonaws.com/2010/d1/selection_shows_tip_off_the_madness.html,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://s3.amazonaws.com/sidearm.sites/ivyleague.sidearmsports.com/documents/2017/7/31/2010_11_MBB_Playoff_Release.pdf,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://guhoyas.com/news/2012/3/10/georgetown_men_s_basketball_to_appear_on_cbs_during_ncaa_selection_sunday.aspx,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://ufdcimages.uflib.ufl.edu/UF/00/02/84/23/01505/03-16-2014.pdf,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://fansided.com/2015/03/15/printable-ncaa-tournament-2015-bracket-fill-in-your-own-on-selection-sunday/,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://www.foxsports.com/stories/college-basketball/what-time-is-selection-sunday-and-what-tv-channel,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://president.uiowa.edu/sites/president.uiowa.edu/files/2021-09/Minutes_of_March_7_2017_0.pdf,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://www.cbssports.com/college-basketball/news/ncaa-tournament-selection-sunday-show-revamps-format-to-reveal-all-68-teams-before-bracket/,Conservative national announcement broadcast threshold,verified
+Cutoff broadcast,https://press.wbd.com/us/media-release/cbs-sports-and-turner-sports-announce-2021-ncaa-division-i-mens-basketball?language_content_entity=en,Conservative national announcement broadcast threshold,verified
+Cutoff finals,https://wvusports.com/news/2010/3/14/16242_131442593842791181,timestamped official final recap,verified
+Cutoff finals,https://goduke.com/news/2019/3/16/211795899,timestamped official final recap,verified
+Cutoff finals,https://patriotleague.org/news/2021/3/14/no-2-colgate-defeats-no-9-loyola-maryland-to-punch-ticket-to-ncaa-mens-basketball-tournament.aspx,timestamped official final recap,verified
+Cutoff finals,https://rolltide.com/news/2021/3/14/mens-basketball-sec-tournament-champions-alabamas-record-breaking-season-continues-with-2021-sec-tournament-championship-defeating-lsu-80-79,timestamped official final recap,verified
+Cutoff finals,https://fightingillini.com/documents/download/2021/3/20/ILLINI_MBB_2021_NCAATourn_SecondRound_Notes.pdf,"official game-book start plus elapsed duration places nominal finish at cutoff, minute precision",verified
+Cutoff finals,https://theacc.com/news/2021/3/13/mens-basketball-georgia-tech-crowned-2021-new-york-life-acc-tournament-champions.aspx,league final recap dated March 13 local; upper bound is end of publication day,verified
+Cutoff finals,https://uhcougars.com/news/2021/3/14/mens-basketball-houston-wins-american-conference-tournament-title,timestamped official final recap,verified
+Cutoff exceptions,https://meacsports.com/news/2018/2/24/meac-mens-basketball-recap-feb-24.aspx,unplayed_to_completion_forfeit,verified
+Cutoff exceptions,https://theacc.com/news/2021/3/11/duke-vs-florida-state-acc-mens-basketball-tournament-quarterfinal-game-canceled.aspx,canceled_no_contest,verified
+Cutoff exceptions,https://big12sports.com/news/2021/3/12/mens-basketball-texas-vs-kansas-big-12-championship-semifinal-game-has-been-canceled.aspx,canceled_no_contest,verified
+Cutoff exceptions,https://static.meacsports.com/custompages/Records/Men%27s%20Basketball%20Record%20Book.pdf,canceled_no_contest,verified
+Cutoff exceptions,https://theacc.com/news/2021/3/12/virginia-vs-georgia-tech-acc-mens-basketball-tournament-quarterfinal-game-canceled.aspx,canceled_no_contest,verified
+Conference exceptions,https://theacc.com/news/2021/3/11/duke-vs-florida-state-acc-mens-basketball-tournament-quarterfinal-game-canceled.aspx,Verified no-contest advancement edge without a played game,verified
+Conference exceptions,https://theacc.com/news/2021/3/12/virginia-vs-georgia-tech-acc-mens-basketball-tournament-quarterfinal-game-canceled.aspx,Verified no-contest advancement edge without a played game,verified
+Conference exceptions,https://static.meacsports.com/custompages/Records/Men%27s%20Basketball%20Record%20Book.pdf,Verified no-contest advancement edge without a played game,verified
+Conference exceptions,https://big12sports.com/news/2021/3/12/mens-basketball-texas-vs-kansas-big-12-championship-semifinal-game-has-been-canceled.aspx,Verified no-contest advancement edge without a played game,verified
+Conference exceptions,https://mvc-sports.com/news/2021/3/5/arch-madness-mvc-statement-on-cancelation-of-uni-drake-mens-basketball-game.aspx,Verified no-contest advancement edge without a played game,verified
+Conference bids,https://big12sports.com/news/2021/3/14/mens-basketball-big-12-places-70-of-teams-in-ncaa-championship.aspx,Independent 2021 big_twelve automatic qualification,verified
+Conference bids,https://mvc-sports.com/news/2021/3/7/loyola-chicago-claims-2021-arch-madness-championship.aspx,Independent 2021 mvc automatic qualification,verified
+Coach history,https://goduke.com/news/2013/3/5/206605967,Pre-1985 dated Division I head-coaching appointment,verified
+Coach history,https://cuse.com/news/2005/9/13/Boeheimfeature9.13.05,Pre-1985 dated Division I head-coaching appointment,verified
+Coach history,https://uconnhuskies.com/news/2012/9/13/Calhoun_Retirement_Announced,Pre-1985 dated Division I head-coaching appointment,verified
+Coach history,https://iuhoosiers.com/news/2023/11/1/mens-basketball-coach-bob-knight-passes-away-at-83,Pre-1985 dated Division I head-coaching appointment,verified
+Announced brackets,https://www.cs.princeton.edu/courses/archive/spr09/cos444/slides/bracket2009.pdf,Independently verified pre-play 2009 topology,verified
+Announced brackets,https://newsnet.byu.edu/pdf/du20110314.pdf,Independently verified pre-play 2011 topology,verified
+Announced brackets,https://www.toledoblade.com/attachment/2012/03/11/NCAA-2012-mens-basketball-tournament-bracket.pdf,Independently verified pre-play 2012 topology,verified
+Announced brackets,https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/texassports_com/documents/2016/3/13/NCAA_Bracket_2016.pdf,Independently verified pre-play 2016 topology,verified
+Announced brackets,https://i.turner.ncaa.com/sites/default/files/external/gametool/brackets/2017-march-madness-bracket-official.pdf,Independently verified pre-play 2017 topology,verified
+Announced brackets,https://arkansasrazorbacks.com/pdf/mbasketball/2017-18/ncaa-bracket.pdf,Independently verified pre-play 2018 topology,verified
+Announced brackets,https://ohiostatebuckeyes.com/news/2006/3/12/ohio-state-receives-no-2-seed-in-ncaa-mens-basketball-tournament,2006 Dated field release with unvalidated linked PDF. Kaggle topology validated.,candidate
+Announced brackets,https://utahutes.com/documents/download/2006/11/28/0607-mg-09.pdf,2007 Preannouncement blank template. Kaggle topology validated.,candidate
+Announced brackets,https://ufdcimages.uflib.ufl.edu/UF/00/02/82/95/00530/00003-19-2008.pdf,2008 Printed field after the opening round; as-announced full field and site review pending. Kaggle topology validated.,candidate
+Announced brackets,https://blogs.uww.edu/library/archives/4398,2010 Dated viewing guide with schedule; full dated field not confirmed. Kaggle topology validated.,candidate
+Announced brackets,https://portugal.theoffside.com/college-basketball/2014/3/16/5498732/2014-march-madness-bracket-ncaa-tournament,2014 Dated contemporary full field publication candidate; exact announcement provenance and sites not independently joined.,candidate
+Announced brackets,https://www.theguardian.com/sport/live/2015/mar/15/ncaa-mens-basketball-championship-selection-show-live,2015 Contemporaneous report; linked current NCAA printable file contains results and remains unsuitable for direct predictor parsing.,candidate

@@ -1,0 +1,44 @@
+{
+  "archive_cache_sha256": "8b49bb9e7cba6b6dd008ae20e60e7265c3693f4bf11c95609d70d614729e935a",
+  "games": 60,
+  "phase5_game_export_sha256": "d3a4af81de3fe75440eee6cbb2fef72d7181607d1b9b57f6ebb30f917528e686",
+  "result_counts": {
+    "invalid": 6,
+    "missing": 27,
+    "valid": 27
+  },
+  "scoring_fetches": 0,
+  "seed": "crystal-ball-kill-shot-pilot-v1",
+  "strata": {
+    "2005": [
+      4,
+      2,
+      0,
+      0
+    ],
+    "2006\u20132009": [
+      4,
+      2,
+      6,
+      2
+    ],
+    "2010\u20132014": [
+      5,
+      3,
+      8,
+      4
+    ],
+    "2015\u20132019": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "2021": [
+      2,
+      1,
+      5,
+      2
+    ]
+  }
+}

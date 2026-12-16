@@ -1,0 +1,7 @@
+model,category,reference,window,validation,seasons,log_loss,brier,mean_champion_rank,top1,top5,top10,mean_log_loss_delta,median_log_loss_delta,seasons_improved,delta_lo,delta_hi
+balanced_top_five_four_day,post_screen_timing,P03_raw_trap+top2_unranked,full,forward,8,1.8523110562553127,0.7630120324859869,3.0,3.0,7.0,7.0,-0.07382598343881705,-0.08879036927437878,6,-0.12214524730931453,-0.024769400586233753
+P03_raw_trap+top2_unranked,post_screen_timing,P03_raw_trap+top2_unranked,full,forward,8,1.9261370396941297,0.7823329650121794,3.25,2.0,7.0,7.0,0.0,0.0,0,0.0,0.0
+balanced_top_five_seven_day,post_screen_timing,balanced_top_five_four_day,full,forward,8,1.9476350342133093,0.7881273543304284,3.125,2.0,7.0,7.0,0.09532397795799658,0.0797219277263056,1,0.043675137107481415,0.1482497435781841
+P03_raw_trap+top2_unranked,post_screen_timing,P03_raw_trap+top2_unranked,full,loso,16,1.856761146218979,0.7441435918163956,3.0625,6.0,14.0,15.0,0.0,0.0,0,0.0,0.0
+balanced_top_five_four_day,post_screen_timing,P03_raw_trap+top2_unranked,full,loso,16,1.9122553706315386,0.737964298978173,3.0625,6.0,13.0,15.0,0.055494224412559724,-0.09572773825495351,11,-0.08952837368014656,0.24116046688958587
+balanced_top_five_seven_day,post_screen_timing,balanced_top_five_four_day,full,loso,16,1.9260613715684285,0.7560068015499161,3.0625,6.0,14.0,15.0,0.013806000936889502,0.08978281027749069,4,-0.11172296110845072,0.1165762374897317

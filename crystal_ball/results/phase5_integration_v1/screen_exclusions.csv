@@ -1,0 +1,6 @@
+feature,baseline,reason
+coach_exact_years,all,descriptive only: incomplete independent verification or sparse support
+coach_first_actual,all,descriptive only: incomplete independent verification or sparse support
+coach_interim,all,descriptive only: incomplete independent verification or sparse support
+conf_aq,all,descriptive only: incomplete independent verification or sparse support
+conf_byes,all,descriptive only: incomplete independent verification or sparse support

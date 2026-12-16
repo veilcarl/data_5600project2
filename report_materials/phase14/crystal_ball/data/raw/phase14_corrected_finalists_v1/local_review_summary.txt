@@ -1,0 +1,120 @@
+PHASE 14R — CORRECTED FINALIST FREEZE (PRIVATE)
+Development only. Original artifacts preserved. Historical release and evaluation remain closed.
+Provisional lane choices: A_primary and L_primary; PCA challenger retained at three pre-evaluated weights.
+
+      window    mode        finalist  game_loss  round_loss  champ_loss  game_brier  round_brier  champ_brier  game_accuracy  mean_rank     top5   weight
+corroborated forward           A_PCA   0.552157    0.237722    1.855575    0.188280     0.074361     0.837037       0.700452   3.400000 1.000000 0.750000
+corroborated forward A_PCA_full_tilt   0.552926    0.238414    1.798858    0.188745     0.074685     0.865095       0.700452   3.400000 1.000000 1.000000
+corroborated forward    A_PCA_nested   0.556437    0.238284    2.150506    0.189963     0.074621     0.937822       0.700452   3.600000 1.000000 0.600000
+corroborated forward     A_full_tilt   0.550023    0.236494    1.804336    0.187373     0.073675     0.833247       0.706513   2.800000 1.000000 1.000000
+corroborated forward       A_primary   0.550242    0.233938    1.908564    0.187524     0.072998     0.813879       0.706513   3.000000 1.000000 0.500000
+corroborated forward     A_reference   0.548550    0.233411    1.704029    0.186104     0.072180     0.761087       0.703483   2.400000 1.000000 0.900000
+corroborated forward       L_compact   0.551821    0.234712    1.871360    0.187470     0.073308     0.819135       0.706468   2.600000 1.000000 0.850000
+corroborated forward       L_primary   0.547711    0.237376    1.692298    0.186098     0.074072     0.767558       0.709498   2.000000 1.000000 0.850000
+corroborated forward    R_efficiency   0.550711    0.233736    2.108448    0.187406     0.072208     0.843585       0.697512   2.600000 1.000000 0.000000
+corroborated forward        R_macfax   0.546581    0.234194    2.021969    0.185474     0.073121     0.858082       0.706468   2.400000 1.000000 0.000000
+corroborated    loso           A_PCA   0.548779    0.238287    2.132649    0.187486     0.073956     0.771088       0.698476   3.700000 0.900000 0.750000
+corroborated    loso A_PCA_full_tilt   0.548476    0.239334    2.500330    0.187475     0.073987     0.776398       0.693976   3.300000 0.900000 1.000000
+corroborated    loso    A_PCA_nested   0.548629    0.239560    2.547203    0.187435     0.074036     0.787792       0.696984   3.000000 0.900000 0.700000
+corroborated    loso     A_full_tilt   0.543650    0.239019    2.933208    0.185585     0.073363     0.689068       0.701484   3.100000 0.900000 1.000000
+corroborated    loso       A_primary   0.544778    0.236774    1.936898    0.185849     0.073492     0.706498       0.697006   3.200000 0.900000 0.750000
+corroborated    loso     A_reference   0.550973    0.238518    1.880661    0.187979     0.073488     0.748595       0.698429   3.100000 0.900000 1.000000
+corroborated    loso       L_compact   0.547253    0.237201    2.057163    0.186839     0.073625     0.735381       0.700039   3.000000 0.900000 0.825000
+corroborated    loso       L_primary   0.544196    0.237420    1.959672    0.185841     0.073596     0.657466       0.699992   2.500000 0.900000 0.775000
+corroborated    loso    R_efficiency   0.556723    0.240374    2.247299    0.190083     0.073845     0.836377       0.699969   3.700000 0.900000 0.000000
+corroborated    loso        R_macfax   0.549634    0.238615    2.185013    0.187914     0.074244     0.815226       0.695491   4.000000 0.900000 0.000000
+        full forward           A_PCA   0.550142    0.236519    1.903774    0.186079     0.073365     0.801451       0.728912   2.750000 0.875000 0.750000
+        full forward A_PCA_full_tilt   0.549601    0.236297    1.849165    0.185683     0.073319     0.799008       0.732672   3.000000 0.875000 1.000000
+        full forward    A_PCA_nested   0.549719    0.236518    1.870105    0.185730     0.073391     0.805923       0.732672   2.875000 0.875000 0.937500
+        full forward     A_full_tilt   0.548184    0.236199    1.747726    0.185563     0.073219     0.752670       0.721478   2.875000 0.875000 1.000000
+        full forward       A_primary   0.548651    0.236504    1.805724    0.185763     0.073283     0.758031       0.721478   3.375000 0.875000 0.875000
+        full forward     A_reference   0.544631    0.233301    1.858452    0.184072     0.072197     0.774725       0.708362   2.875000 0.875000 1.000000
+        full forward       L_compact   0.554369    0.237854    2.132756    0.187910     0.073592     0.811798       0.715853   3.750000 0.875000 0.656250
+        full forward       L_primary   0.551856    0.238115    1.986558    0.187046     0.073871     0.793639       0.713987   4.125000 0.875000 0.562500
+        full forward    R_efficiency   0.550639    0.235390    2.522964    0.188393     0.072669     0.901411       0.695274   5.125000 0.875000 0.000000
+        full forward        R_macfax   0.550387    0.236942    2.175293    0.187457     0.073480     0.843558       0.710227   4.250000 0.875000 0.000000
+        full    loso           A_PCA   0.536060    0.231833    1.809556    0.182421     0.072113     0.727737       0.718088   2.875000 0.875000 0.750000
+        full    loso A_PCA_full_tilt   0.535388    0.231631    1.739945    0.182211     0.072128     0.717998       0.719954   2.562500 0.875000 1.000000
+        full    loso    A_PCA_nested   0.535675    0.231724    1.771399    0.182373     0.072111     0.714767       0.719021   2.937500 0.875000 0.953125
+        full    loso     A_full_tilt   0.536439    0.231865    1.908785    0.182718     0.072079     0.732497       0.718132   3.062500 0.875000 1.000000
+        full    loso       A_primary   0.536147    0.231717    1.893859    0.182619     0.072036     0.726639       0.718132   3.437500 0.875000 0.968750
+        full    loso     A_reference   0.538774    0.233458    1.975042    0.182881     0.072167     0.750729       0.708731   3.187500 0.875000 1.000000
+        full    loso       L_compact   0.538371    0.232258    2.046505    0.183362     0.071994     0.740361       0.718161   3.750000 0.875000 0.828125
+        full    loso       L_primary   0.537250    0.232366    1.937930    0.183174     0.072184     0.711909       0.717199   3.750000 0.875000 0.953125
+        full    loso    R_efficiency   0.543711    0.235278    2.363636    0.185170     0.072612     0.846869       0.709781   4.625000 0.812500 0.000000
+        full    loso        R_macfax   0.541045    0.233882    2.222222    0.184420     0.072607     0.835828       0.714328   4.062500 0.875000 0.000000
+
+Final configuration (no coefficients):
+                       base champion weight game_temperature champ_temperature
+A_primary            macfax     CB14    1.0             1.25              0.65
+A_full_tilt          macfax     CB14    1.0             1.25              0.65
+A_PCA                macfax     CB12   0.75             1.25              0.65
+A_PCA_nested         macfax     CB12    1.0             1.25              0.65
+A_PCA_full_tilt      macfax     CB12    1.0             1.25              0.65
+L_primary            macfax     CB13    1.0             1.25              0.65
+L_compact            macfax     CB05    1.0             1.25              0.65
+A_reference      efficiency     CB01    1.0              1.1              0.65
+R_efficiency     efficiency     None    0.0              1.0               1.0
+R_macfax             macfax     None    0.0              1.0               1.0
+
+{
+  "protocol_sha256": "8672348d633cc3026b91e516e33d55b8ba42855596e5c07dc0dc48ff18684d84",
+  "fitted_parameters_sha256": "e2d6c6d21e99d91ae646e3307957e70bcb593b8fb9506ca0e1e71e798b61574d",
+  "historical_research_contract_sha256": "ef27b7347956cebd51f443c416f490a66c00c939d0f7a96b419477e72af191c9",
+  "remediation_release_sha256": "1da0b7cfa22bd7e2c17b5570cc027c03891469f9c1f1cef41f5fb8acd4d912fa",
+  "revalidation_manifest_sha256": "2856027910ee13600e376bc5635dac1a340060fa0d5119f2b8717250cd7c8908",
+  "revalidation_score_hashes": {
+    "season_scores.csv": "0f429fe0c4550b0707c17d82e85bfb8ed1759d890a77a86c5a5f44c5adc67ffd",
+    "standalone_championship_scores.csv": "01f34572ae1b2355528ba1d25d118c78cb0d1657e18f989d616008c29859ae56"
+  },
+  "training_seasons": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021
+  ],
+  "training_entrants": 1070,
+  "finalists": 10,
+  "development_scores": 390,
+  "standalone_artifacts": 9,
+  "artifact_replay_checks": 11,
+  "artifact_replay_max_error": 3.3306690738754696e-16,
+  "calibration_years": [
+    2018,
+    2019,
+    2021
+  ],
+  "optimization_audit": {
+    "fits": 37,
+    "newton_polished": 0,
+    "max_gradient": 8.588321294931978e-08
+  },
+  "champion_optimization_audit": {
+    "ridge_fits": 1068,
+    "max_gradient": 9.950476331788138e-08
+  },
+  "learned_pairwise_scopes": 16,
+  "historical_source_certified": false,
+  "evaluation_ready": false,
+  "historical_candidate_table_read": false,
+  "historical_predictions_generated": false,
+  "reserved_outcomes_used": false,
+  "old_fitted_parameters_reused": false,
+  "python": "3.14.3 (main, Mar  3 2026, 14:59:53) [Clang 21.1.4 ]",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+}

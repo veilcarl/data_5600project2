@@ -1,0 +1,6 @@
+PHASE 14D — FROZEN FORECASTS (PRIVATE, NO OUTCOMES)
+5 editions; 340 entrants; 10 named finalists / 8 distinct configurations.
+3400 advancement, 6120 standalone, 113900 feasible slot matchup rows.
+40 simulation checks; 800000 draws.
+Maximum simulation error 0.011575348; maximum mass error 2.1316282e-14.
+Historical source remains uncertified. No historical outcomes read. No model refits. Original intakes closed.
